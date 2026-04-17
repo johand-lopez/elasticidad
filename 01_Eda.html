@@ -383,7 +383,7 @@ document.write(`
 <h1>1. Analisis Exploratorio de Datos (EDA)<a class="headerlink" href="#analisis-exploratorio-de-datos-eda" title="Permalink to this heading">#</a></h1>
 <section id="prediccion-del-modulo-de-elasticidad-del-concreto">
 <h2>Prediccion del Modulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
-<p><strong>Johan Diaz</strong> - Bajo revision del Ph.D. Lihki Rubio - Barranquilla, Colombia - 2026</p>
+<p><strong>Johan Diaz</strong> - Bajo revision del Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
 <p>Este notebook constituye la primera etapa del flujo de trabajo: el analisis exploratorio
 de datos (EDA). Su proposito es caracterizar estadisticamente el dataset antes de cualquier
@@ -1109,9 +1109,7 @@ forma: son esparses por diseno del experimento, no por dependencia lineal con ot
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Variables criticas:&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">criticos</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">&#39;Variable&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2">  VIF = </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">&#39;VIF&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Estas variables se conservan para modelos basados en arboles&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  (invariantes a multicolinealidad). Para Ridge y SVR se debe&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  tener precaucion en la interpretacion de los coeficientes.&quot;</span><span class="p">)</span>
+
 
 <span class="c1"># Guardar ambas tablas</span>
 <span class="n">datos_vif</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;04a_VIF_calculado.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1170,10 +1168,6 @@ VIF 5-10 (multicolinealidad moderada)  : 1 variables
     AGR                   VIF = 21.26
     AGN                   VIF = 21.01
     TMA                   VIF = 18.65
-
-  Estas variables se conservan para modelos basados en arboles
-  (invariantes a multicolinealidad). Para Ridge y SVR se debe
-  tener precaucion en la interpretacion de los coeficientes.
 
 Tabla VIF guardada         -&gt; 01_EDA/04a_VIF_calculado.csv
 Variables excluidas guardadas -&gt; 01_EDA/04b_variables_baja_varianza.csv
@@ -1332,11 +1326,6 @@ Tabla guardada -&gt; 01_EDA/05_correlaciones_spearman.csv
 <p>Las variables <code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">SM</span></code> y <code class="docutils literal notranslate"><span class="pre">AM</span></code> presentan correlaciones superiores
 a r = 0.95 entre si, lo que indica con alta probabilidad que son calculadas a
 partir de una fuente comun.</p>
-<p><strong>Pregunta critica para los autores del dataset:</strong>
-Estas variables son calculadas exclusivamente a partir de la composicion de la
-mezcla (pre-ensayo), o incorporan alguna medicion post-ensayo?</p>
-<p>Si la respuesta es post-ensayo, deben excluirse cambiando <code class="docutils literal notranslate"><span class="pre">EXCLUDE_DERIVED</span> <span class="pre">=</span> <span class="pre">True</span></code>
-en la Seccion 1 de este notebook.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_derivadas</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RM&#39;</span><span class="p">,</span> <span class="s1">&#39;HM&#39;</span><span class="p">,</span> <span class="s1">&#39;LM&#39;</span><span class="p">,</span> <span class="s1">&#39;SM&#39;</span><span class="p">,</span> <span class="s1">&#39;AM&#39;</span><span class="p">]</span>
@@ -1358,8 +1347,6 @@ en la Seccion 1 de este notebook.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">df_pares</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Pares con r &gt; 0.90: </span><span class="si">{</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">df_pares</span><span class="p">[</span><span class="s1">&#39;Pearson r&#39;</span><span class="p">])</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.90</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Estado actual: EXCLUDE_DERIVED =&quot;</span><span class="p">,</span> <span class="n">EXCLUDE_DERIVED</span><span class="p">)</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">EXCLUDE_DERIVED</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Variables conservadas. Pendiente confirmacion de los autores.&quot;</span><span class="p">)</span>
 
 <span class="n">df_pares</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;06_correlaciones_derivadas.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tabla guardada -&gt; 01_EDA/06_correlaciones_derivadas.csv&quot;</span><span class="p">)</span>
@@ -1384,7 +1371,6 @@ SM vs AM     0.2291 0.000000
 Pares con r &gt; 0.90: 3
 
 Estado actual: EXCLUDE_DERIVED = False
-Variables conservadas. Pendiente confirmacion de los autores.
 Tabla guardada -&gt; 01_EDA/06_correlaciones_derivadas.csv
 </pre></div>
 </div>
@@ -1417,7 +1403,6 @@ se implementaran en <code class="docutils literal notranslate"><span class="pre"
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">con_atip</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;Variable&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;N atipicos&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> registros (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;</span><span class="si">% a</span><span class="s1">tipicos&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">%)&quot;</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Variables excluidas del VIF por baja varianza: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cols_baja_var</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">cols_baja_var</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">cols_baja_var</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
@@ -1465,8 +1450,6 @@ RESUMEN DE HALLAZGOS DEL EDA
     AM                  : 34 registros (6.32%)
     Filler              : 96 registros (17.84%)
     Elasticidad         : 1 registros (0.19%)
-
-  Variables excluidas del VIF por baja varianza: 0
 
   Multicolinealidad (VIF &gt; 10): 14 variables
     Cemento             : VIF = inf

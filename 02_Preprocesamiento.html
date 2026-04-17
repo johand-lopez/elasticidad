@@ -1,0 +1,1589 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>2. Preprocesamiento &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '02_Preprocesamiento';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. Modelos Clasicos de Machine Learning" href="03_Modelos_ML.html" />
+    <link rel="prev" title="1. Analisis Exploratorio de Datos (EDA)" href="01_Eda.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/Logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="_static/Logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Predicción del Módulo de Elasticidad del Concreto mediante Machine Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Analisis Exploratorio de Datos (EDA)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Preprocesamiento</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_Redes_Neuronales.html">4. Redes Neuronales Artificiales (ANN)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Metodos de Conjunto (Ensemble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_Comparacion_final.html">6. Comparación Final de Modelos</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F02_Preprocesamiento.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/02_Preprocesamiento.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2. Preprocesamiento</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">Decisiones tomadas con base en el EDA y Revisión Técnica</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Seccion 2 — Carga y verificacion de integridad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Seccion 3 - Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#razon-de-la-inclusion">Razón de la inclusión</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Seccion 3.2 - Validación Estadística de la Ingeniería de Características</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Seccion 4 — Separacion de features y target</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Seccion 5 — Division train/test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Seccion 6 — Decisión sobre outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Seccion 7 — Escalado de variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Seccion 8 — Verificacion del escalado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Seccion 9 — Analisis del impacto del escalado en variables con ceros</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Seccion 10 — Resumen comparativo del preprocesamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Seccion 11 — Exportacion de todos los artefactos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Seccion 12 — Reporte final del preprocesamiento</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="preprocesamiento">
+<h1>2. Preprocesamiento<a class="headerlink" href="#preprocesamiento" title="Permalink to this heading">#</a></h1>
+<section id="prediccion-del-modulo-de-elasticidad-del-concreto">
+<h2>Predicción del Módulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
+<p><strong>Johan Díaz</strong> - Bajo revisión del Ph.D. Lihki Rubio - Barranquilla, Colombia - 2026</p>
+<hr class="docutils" />
+<p>Este notebook implementa todas las decisiones de preprocesamiento derivadas del análisis exploratorio (<code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code>) y la revisión técnica metodológica. Su propósito es transformar el dataset crudo en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
+<ol class="arabic simple">
+<li><p><strong>Prevención de Data Leakage:</strong> El escalado y las transformaciones se aprenden exclusivamente del conjunto de entrenamiento.</p></li>
+<li><p><strong>Estabilidad Numérica:</strong> Implementación de un escalado robusto ante valores extremos.</p></li>
+<li><p><strong>Enriquecimiento Técnico:</strong> Creación de variables basadas en la física del concreto (Ingeniería de Características).</p></li>
+<li><p><strong>Reducción de Redundancia:</strong> Eliminación de variables con multicolinealidad perfecta (VIF infinito).</p></li>
+</ol>
+<section id="decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">
+<h3>Decisiones tomadas con base en el EDA y Revisión Técnica<a class="headerlink" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica" title="Permalink to this heading">#</a></h3>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Decisión</p></th>
+<th class="head text-left"><p>Justificación Técnica</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>No eliminar outliers</strong></p></td>
+<td class="text-left"><p>Los valores son físicamente posibles. Se opta por <strong>RobustScaler</strong> para mitigar su impacto sin perder información.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Exclusión de variables</strong></p></td>
+<td class="text-left"><p>Se eliminó <code class="docutils literal notranslate"><span class="pre">TC</span></code> por VIF infinito y variables derivadas (<code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, etc.) por redundancia estadística.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Feature Engineering</strong></p></td>
+<td class="text-left"><p>Creación de 3 ratios técnicos (<code class="docutils literal notranslate"><span class="pre">WC_Ratio_Total</span></code>, <code class="docutils literal notranslate"><span class="pre">Fino_Grueso</span></code>, <code class="docutils literal notranslate"><span class="pre">Pct_Reciclado</span></code>) para capturar leyes físicas del material.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Split antes del escalado</strong></p></td>
+<td class="text-left"><p>Corrección del error crítico de <em>Data Leakage</em>. El escalador solo “ve” los datos de entrenamiento.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Escalado Robusto</strong></p></td>
+<td class="text-left"><p>Uso de <strong>RobustScaler</strong> (Mediana/IQR) para evitar que los outliers compriman la distribución de los datos.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Métricas: MAE y RMSE</strong></p></td>
+<td class="text-left"><p>Justificadas por la normalidad del target (<span class="math notranslate nohighlight">\(p = 0.061\)</span>) y la necesidad de penalizar errores grandes.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="seccion-1-configuracion-global">
+<h2>Seccion 1 — Configuracion global<a class="headerlink" href="#seccion-1-configuracion-global" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dependencias</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
+<span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span> <span class="nn">sklearn.preprocessing</span> <span class="kn">import</span> <span class="n">RobustScaler</span>
+<span class="kn">import</span> <span class="nn">joblib</span>
+<span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">spearmanr</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+
+<span class="n">RANDOM_STATE</span>    <span class="o">=</span> <span class="mi">42</span>
+<span class="n">TEST_SIZE</span>       <span class="o">=</span> <span class="mf">0.20</span>
+<span class="n">EXCLUDE_DERIVED</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+
+<span class="c1"># Rutas</span>
+<span class="n">DIR_EDA</span>     <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\01_EDA&quot;</span>
+<span class="n">DIR_SALIDAS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\02_Preprocesamiento&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">RUTA_ENTRADA</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_EDA</span><span class="p">,</span> <span class="s1">&#39;df_limpio.csv&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Entrada  : </span><span class="si">{</span><span class="n">RUTA_ENTRADA</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Salidas  : </span><span class="si">{</span><span class="n">DIR_SALIDAS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RANDOM_STATE    = </span><span class="si">{</span><span class="n">RANDOM_STATE</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;TEST_SIZE       = </span><span class="si">{</span><span class="n">TEST_SIZE</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">TEST_SIZE</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span><span class="si">}</span><span class="s2">% prueba / </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">TEST_SIZE</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span><span class="si">}</span><span class="s2">% entrenamiento)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EXCLUDE_DERIVED = </span><span class="si">{</span><span class="n">EXCLUDE_DERIVED</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Entrada  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\01_EDA\df_limpio.csv
+Salidas  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\02_Preprocesamiento
+RANDOM_STATE    = 42
+TEST_SIZE       = 0.2  (20% prueba / 80% entrenamiento)
+EXCLUDE_DERIVED = True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-2-carga-y-verificacion-de-integridad">
+<h2>Seccion 2 — Carga y verificacion de integridad<a class="headerlink" href="#seccion-2-carga-y-verificacion-de-integridad" title="Permalink to this heading">#</a></h2>
+<p>Se carga el dataset exportado por el notebook anterior y se verifica que
+su estado sea el esperado: 539 registros, 19 variables, sin nulos ni
+duplicados residuales.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RUTA_ENTRADA</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== VERIFICACION DE INTEGRIDAD ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Dimensiones       : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> registros x </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> variables&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Valores faltantes : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Duplicados        : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Columnas          : </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">dup</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">dup</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  AVISO: </span><span class="si">{</span><span class="n">dup</span><span class="si">}</span><span class="s2"> duplicado(s) residual(es) detectado(s). Eliminando...&quot;</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Nuevo total: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> filas&quot;</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">19</span><span class="p">,</span>                  <span class="sa">f</span><span class="s2">&quot;Se esperaban 19 columnas, se encontraron </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="k">assert</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>       <span class="s2">&quot;Se detectaron valores faltantes inesperados&quot;</span>
+<span class="k">assert</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>         <span class="s2">&quot;Aun hay duplicados tras la limpieza&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Dataset verificado correctamente.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Total de registros para modelado: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== VERIFICACION DE INTEGRIDAD ===
+
+  Dimensiones       : 538 registros x 19 variables
+  Valores faltantes : 0
+  Duplicados        : 0
+  Columnas          : [&#39;Cemento&#39;, &#39;Agua&#39;, &#39;AFN&#39;, &#39;AFR&#39;, &#39;AGN&#39;, &#39;AGR&#39;, &#39;wb&#39;, &#39;Superplastificante&#39;, &#39;HS&#39;, &#39;MCS&#39;, &#39;TMA&#39;, &#39;TC&#39;, &#39;RM&#39;, &#39;HM&#39;, &#39;LM&#39;, &#39;SM&#39;, &#39;AM&#39;, &#39;Filler&#39;, &#39;Elasticidad&#39;]
+
+  Dataset verificado correctamente.
+  Total de registros para modelado: 538
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-3-ingenieria-de-caracteristicas-feature-engineering">
+<h2>Seccion 3 - Ingeniería de Características (Feature Engineering)<a class="headerlink" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering" title="Permalink to this heading">#</a></h2>
+<p>En esta etapa, se trasciende el análisis de variables crudas para incorporar <strong>conocimiento de dominio de la ingeniería civil</strong> al modelo. Un algoritmo de aprendizaje automático no posee nociones intrínsecas de la física de materiales; por ello, es fundamental proporcionarle indicadores que gobiernen el comportamiento estructural del concreto.</p>
+<p>La literatura técnica y la práctica experimental demuestran que el Módulo de Elasticidad (<span class="math notranslate nohighlight">\(E\)</span>) no depende únicamente de las cantidades absolutas de los materiales, sino de sus <strong>proporciones relativas</strong> e interacciones físico-químicas.</p>
+<p>A continuación, se describen las nuevas variables generadas y su justificación técnica:</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Variable</p></th>
+<th class="head text-left"><p>Cálculo Matemático</p></th>
+<th class="head text-left"><p>Justificación Técnica</p></th>
+<th class="head text-left"><p>Propósito del Predictor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>WC_Ratio_Total</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{Agua}{\sum Materiales \, Cementantes}\)</span></p></td>
+<td class="text-left"><p>Define la porosidad de la pasta. Se incluyen cemento, <em>filler</em>, humo de sílice y metacaolín como matriz cementante total.</p></td>
+<td class="text-left"><p>A menor relación agua/cementante, menor porosidad y, por consiguiente, mayor rigidez estructural (<span class="math notranslate nohighlight">\(E\)</span>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Fino_Grueso_Ratio</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{AFN + AFR}{\sum Agregados}\)</span></p></td>
+<td class="text-left"><p>Representa la fracción de agregado fino respecto al esqueleto granular total.</p></td>
+<td class="text-left"><p>Define la compacidad de la mezcla. Una proporción óptima de finos garantiza un mejor empaquetamiento y mayor rigidez (<span class="math notranslate nohighlight">\(E\)</span>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Pct_Reciclado</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{AFR + AGR}{\sum Agregados}\)</span></p></td>
+<td class="text-left"><p>Cuantifica el grado de sustitución de materiales naturales por materiales procedentes de procesos de reciclaje.</p></td>
+<td class="text-left"><p>Captura el efecto de la mayor porosidad y debilidad de la zona de transición interfacial típica de los agregados reciclados.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="razon-de-la-inclusion">
+<h3>Razón de la inclusión<a class="headerlink" href="#razon-de-la-inclusion" title="Permalink to this heading">#</a></h3>
+<p>La inclusión de estos ratios permite que el modelo capture <strong>relaciones no lineales</strong> que los ingredientes crudos por sí solos ocultan. Sin estas variables, el modelo tendría que “deducir” las leyes de la física de materiales mediante fuerza bruta computacional; con ellas, el modelo recibe señales directas de los mecanismos que realmente afectan la elasticidad, mejorando su capacidad de generalización y reduciendo el error en mezclas no vistas previamente.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;WC_Ratio_Total&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Agua&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Cemento&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Filler&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;HS&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;MCS&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+
+<span class="n">fino_total</span>   <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;AFN&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;AFR&#39;</span><span class="p">]</span>
+<span class="n">grueso_total</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;AGN&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;AGR&#39;</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;Fino_Grueso_Ratio&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fino_total</span> <span class="o">/</span> <span class="p">(</span><span class="n">fino_total</span> <span class="o">+</span> <span class="n">grueso_total</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;Pct_Reciclado&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;AFR&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;AGR&#39;</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">fino_total</span> <span class="o">+</span> <span class="n">grueso_total</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== INGENIERÍA DE CARACTERÍSTICAS COMPLETADA ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Nuevas variables técnicas: WC_Ratio_Total, Fino_Grueso_Ratio, Pct_Reciclado&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== INGENIERÍA DE CARACTERÍSTICAS COMPLETADA ===
+  Nuevas variables técnicas: WC_Ratio_Total, Fino_Grueso_Ratio, Pct_Reciclado
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">
+<h2>Seccion 3.2 - Validación Estadística de la Ingeniería de Características<a class="headerlink" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas" title="Permalink to this heading">#</a></h2>
+<p>Tras la generación de indicadores técnicos, es imperativo validar su relevancia mediante métodos estadísticos. No basta con que una variable tenga sentido físico; debe demostrar una asociación significativa con la variable objetivo (<strong>Elasticidad</strong>) para justificar su inclusión en los modelos predictivos.</p>
+<p>En esta sección, se aplica el <strong>Coeficiente de Correlación de Spearman</strong> y el cálculo de <strong>p-valores</strong> para evaluar:</p>
+<ol class="arabic simple">
+<li><p><strong>Fuerza de asociación:</strong> Qué tan robusta es la relación entre los nuevos ratios y la rigidez del concreto.</p></li>
+<li><p><strong>Significancia estadística:</strong> La probabilidad de que la relación observada sea producto del azar (umbral de confianza <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>).</p></li>
+</ol>
+<p>Esta validación permite comparar el poder predictivo de los ingredientes individuales frente a los indicadores compuestos. Por ejemplo, se espera que el ratio <strong>WC_Ratio_Total</strong> presente una correlación más fuerte y un p-valor más bajo que el contenido de agua o cemento por separado, confirmando que la proporción es el verdadero motor físico del fenómeno.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nuevas_vars</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;WC_Ratio_Total&#39;</span><span class="p">,</span> <span class="s1">&#39;Fino_Grueso_Ratio&#39;</span><span class="p">,</span> <span class="s1">&#39;Pct_Reciclado&#39;</span><span class="p">]</span>
+<span class="n">validos_fe</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== VALIDACIÓN DE IMPACTO (NUEVAS VARIABLES) ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">nuevas_vars</span><span class="p">:</span>
+    <span class="n">rho</span><span class="p">,</span> <span class="n">pval</span> <span class="o">=</span> <span class="n">spearmanr</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">])</span>
+    
+    <span class="n">validos_fe</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s1">&#39;Variable&#39;</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+        <span class="s1">&#39;Spearman rho&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;p-valor&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">pval</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+        <span class="s1">&#39;Significativa (a=0.05)&#39;</span><span class="p">:</span> <span class="s1">&#39;Si&#39;</span> <span class="k">if</span> <span class="n">pval</span> <span class="o">&lt;</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;No&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;Fuerza&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;Fuerte&#39;</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.5</span> <span class="k">else</span> 
+                   <span class="s1">&#39;Moderada&#39;</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.3</span> <span class="k">else</span> <span class="s1">&#39;Debil&#39;</span><span class="p">)</span>
+    <span class="p">})</span>
+
+<span class="n">df_validacion_fe</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">validos_fe</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_validacion_fe</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== COMPARATIVA CON VARIABLES ORIGINALES ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">base_col</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;Agua&#39;</span><span class="p">,</span> <span class="s1">&#39;Cemento&#39;</span><span class="p">]:</span>
+    <span class="n">rho_b</span><span class="p">,</span> <span class="n">p_b</span> <span class="o">=</span> <span class="n">spearmanr</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">base_col</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">base_col</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> -&gt; rho: </span><span class="si">{</span><span class="n">rho_b</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> | p-valor: </span><span class="si">{</span><span class="n">p_b</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== VALIDACIÓN DE IMPACTO (NUEVAS VARIABLES) ===
+
+         Variable  Spearman rho  p-valor Significativa (a=0.05)   Fuerza
+   WC_Ratio_Total       -0.3200 0.000000                     Si Moderada
+Fino_Grueso_Ratio        0.2057 0.000002                     Si    Debil
+    Pct_Reciclado       -0.3733 0.000000                     Si Moderada
+
+=== COMPARATIVA CON VARIABLES ORIGINALES ===
+  Agua     -&gt; rho: -0.2859 | p-valor: 0.000000
+  Cemento  -&gt; rho:  0.0458 | p-valor: 0.288722
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Interpretación</strong></p>
+<p>Los resultados confirman que la creación de variables técnicas ha enriquecido significativamente la capacidad informativa del dataset. Se destacan los siguientes hallazgos:</p>
+<ul class="simple">
+<li><p><strong>Validación de la Hipótesis Física:</strong> Las tres nuevas variables presentan <strong>p-valores extremadamente bajos (p &lt; 0.0001)</strong>, lo que indica que su relación con la elasticidad no es casual, sino estadísticamente robusta.</p></li>
+<li><p><strong>Optimización del Contenido de Agua/Cemento:</strong> El indicador <strong>WC_Ratio_Total</strong> (<span class="math notranslate nohighlight">\(\rho = -0.32\)</span>) demuestra ser un predictor más potente que el contenido de agua cruda (<span class="math notranslate nohighlight">\(\rho = -0.28\)</span>). Más importante aún, logra capturar la influencia del cemento, que de forma individual no presentaba significancia estadística (<span class="math notranslate nohighlight">\(p = 0.28\)</span>).</p></li>
+<li><p><strong>Relevancia de la Sostenibilidad:</strong> El <strong>Pct_Reciclado</strong> muestra la correlación más fuerte entre los nuevos indicadores (<span class="math notranslate nohighlight">\(\rho = -0.37\)</span>). Esto confirma que el modelo ahora puede distinguir y penalizar correctamente la pérdida de rigidez asociada al uso de materiales reciclados, una señal que estaba “oculta” en las variables originales.</p></li>
+<li><p><strong>Conclusión:</strong> El Feature Engineering ha logrado extraer una <strong>señal física más limpia y potente</strong>. Al proporcionar al modelo estos ratios, se reduce el “ruido” de las cantidades absolutas y se le guía hacia las leyes fundamentales de la ingeniería civil, lo que resultará en predicciones más precisos y estables.</p></li>
+</ul>
+</section>
+<section id="seccion-4-separacion-de-features-y-target">
+<h2>Seccion 4 — Separacion de features y target<a class="headerlink" href="#seccion-4-separacion-de-features-y-target" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">VARS_DERIVADAS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RM&#39;</span><span class="p">,</span> <span class="s1">&#39;HM&#39;</span><span class="p">,</span> <span class="s1">&#39;LM&#39;</span><span class="p">,</span> <span class="s1">&#39;SM&#39;</span><span class="p">,</span> <span class="s1">&#39;AM&#39;</span><span class="p">]</span>
+
+<span class="k">if</span> <span class="n">EXCLUDE_DERIVED</span><span class="p">:</span>
+    <span class="n">cols_excluir</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">VARS_DERIVADAS</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EXCLUDE_DERIVED = True&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables excluidas: </span><span class="si">{</span><span class="n">VARS_DERIVADAS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">cols_excluir</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;EXCLUDE_DERIVED = False&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables derivadas conservadas&quot;</span><span class="p">)</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">cols_excluir</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Features (X) : </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> variables&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Target   (y) : Elasticidad — </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> registros&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Variables en X:&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EXCLUDE_DERIVED = True
+Variables excluidas: [&#39;RM&#39;, &#39;HM&#39;, &#39;LM&#39;, &#39;SM&#39;, &#39;AM&#39;]
+
+  Features (X) : 15 variables
+  Target   (y) : Elasticidad — 538 registros
+
+  Variables en X:
+     1. Cemento
+     2. Agua
+     3. AFN
+     4. AFR
+     5. AGN
+     6. AGR
+     7. wb
+     8. Superplastificante
+     9. HS
+    10. MCS
+    11. TMA
+    12. Filler
+    13. WC_Ratio_Total
+    14. Fino_Grueso_Ratio
+    15. Pct_Reciclado
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-5-division-train-test">
+<h2>Seccion 5 — Division train/test<a class="headerlink" href="#seccion-5-division-train-test" title="Permalink to this heading">#</a></h2>
+<p>La particion entrenamiento/prueba se realiza <strong>antes de cualquier
+transformacion de los datos</strong>. Esta es la correccion del error mas
+critico del notebook original, donde el escalado se aplicaba sobre
+el dataset completo antes de la particion.</p>
+<p><strong>Error en el notebook original:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># INCORRECTO — el scaler vio los 550 registros antes del split</span>
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">()</span>
+<span class="n">x_df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">])</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="o">...</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">x_df</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_cuantiles_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">duplicates</span><span class="o">=</span><span class="s1">&#39;drop&#39;</span><span class="p">)</span>
+<span class="n">n_grupos</span> <span class="o">=</span> <span class="n">y_cuantiles_raw</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Grupos de estratificacion generados por pd.qcut: </span><span class="si">{</span><span class="n">n_grupos</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">n_grupos</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="n">y_cuantiles</span> <span class="o">=</span> <span class="n">y_cuantiles_raw</span>
+    <span class="n">stratify_arg</span> <span class="o">=</span> <span class="n">y_cuantiles</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Estratificacion activada.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">stratify_arg</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Estratificacion desactivada: insuficientes grupos. Se usa split simple.&quot;</span><span class="p">)</span>
+
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span>
+    <span class="n">test_size</span><span class="o">=</span><span class="n">TEST_SIZE</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span>
+    <span class="n">stratify</span><span class="o">=</span><span class="n">stratify_arg</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== RESUMEN DE LA PARTICION ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Entrenamiento : </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> muestras &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Prueba        : </span><span class="si">{</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> muestras &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Variables     : </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Distribucion del target — Entrenamiento:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Media   : </span><span class="si">{</span><span class="n">y_train</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Mediana : </span><span class="si">{</span><span class="n">y_train</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Desv.   : </span><span class="si">{</span><span class="n">y_train</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Min/Max : </span><span class="si">{</span><span class="n">y_train</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">y_train</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Distribucion del target — Prueba:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Media   : </span><span class="si">{</span><span class="n">y_test</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Mediana : </span><span class="si">{</span><span class="n">y_test</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Desv.   : </span><span class="si">{</span><span class="n">y_test</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Min/Max : </span><span class="si">{</span><span class="n">y_test</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">y_test</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Grupos de estratificacion generados por pd.qcut: 5
+Estratificacion activada.
+
+=== RESUMEN DE LA PARTICION ===
+
+  Entrenamiento : 430 muestras (79.9%)
+  Prueba        : 108 muestras (20.1%)
+  Variables     : 15
+
+  Distribucion del target — Entrenamiento:
+    Media   : 28,927.2 MPa
+    Mediana : 28,550.0 MPa
+    Desv.   : 7,563.9 MPa
+    Min/Max : 10,000.0 / 50,410.0 MPa
+
+  Distribucion del target — Prueba:
+    Media   : 29,173.1 MPa
+    Mediana : 28,750.0 MPa
+    Desv.   : 7,334.4 MPa
+    Min/Max : 15,540.0 / 48,540.0 MPa
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ejes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">&#39;Distribucion del Target en Train y Test&#39;</span><span class="p">,</span>
+             <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">datos</span><span class="p">,</span> <span class="n">titulo</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span><span class="p">],</span>
+        <span class="p">[</span><span class="s1">&#39;Entrenamiento&#39;</span><span class="p">,</span> <span class="s1">&#39;Prueba&#39;</span><span class="p">],</span>
+        <span class="p">[</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="s1">&#39;#654321&#39;</span><span class="p">]):</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                 <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">titulo</span><span class="p">)</span>
+
+<span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Histogramas superpuestos&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Elasticidad (MPa)&#39;</span><span class="p">)</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Densidad&#39;</span><span class="p">)</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">datos_box</span>  <span class="o">=</span> <span class="p">[</span><span class="n">y_train</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">y_test</span><span class="o">.</span><span class="n">values</span><span class="p">]</span>
+<span class="n">etiquetas</span>  <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;Train</span><span class="se">\n</span><span class="s1">(n=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Test</span><span class="se">\n</span><span class="s1">(n=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">]</span>
+<span class="n">colores_bp</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="s1">&#39;#654321&#39;</span><span class="p">]</span>
+
+<span class="n">bp</span> <span class="o">=</span> <span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">datos_box</span><span class="p">,</span> <span class="n">patch_artist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                     <span class="n">tick_labels</span><span class="o">=</span><span class="n">etiquetas</span><span class="p">,</span>
+                     <span class="n">medianprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">patch</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bp</span><span class="p">[</span><span class="s1">&#39;boxes&#39;</span><span class="p">],</span> <span class="n">colores_bp</span><span class="p">):</span>
+    <span class="n">patch</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+    <span class="n">patch</span><span class="o">.</span><span class="n">set_alpha</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>
+
+<span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Boxplots comparativos&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Elasticidad (MPa)&#39;</span><span class="p">)</span>
+<span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">ruta</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;fig01_distribucion_train_test.png&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">&#39;tight&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Figura guardada -&gt; 02_Preprocesamiento/fig01_distribucion_train_test.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/f6fac9b6a87007cdcb47217a96b4ee9b1c91d4a0e6240d12003ca3111ba37913.png" src="_images/f6fac9b6a87007cdcb47217a96b4ee9b1c91d4a0e6240d12003ca3111ba37913.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Figura guardada -&gt; 02_Preprocesamiento/fig01_distribucion_train_test.png
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-6-decision-sobre-outliers">
+<h2>Seccion 6 — Decisión sobre outliers<a class="headerlink" href="#seccion-6-decision-sobre-outliers" title="Permalink to this heading">#</a></h2>
+<p>Con base en el EDA, los valores atípicos detectados se clasificaron en dos categorías:</p>
+<ul class="simple">
+<li><p><strong>Categoría A — Ceros estructurales (NO son outliers reales):</strong> Variables como <code class="docutils literal notranslate"><span class="pre">AFR</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">Filler</span></code> presentan un alto porcentaje de ceros porque muchas mezclas simplemente no incorporan esos materiales. Se conservan como valores legítimos.</p></li>
+<li><p><strong>Categoría B — Variables continuas con valores extremos:</strong> Variables como <code class="docutils literal notranslate"><span class="pre">Agua</span></code>, <code class="docutils literal notranslate"><span class="pre">AFN</span></code> y <code class="docutils literal notranslate"><span class="pre">TMA</span></code> presentan outliers que corresponden a diseños de mezcla legítimos pero inusualmente extremos.</p></li>
+</ul>
+<p><strong>Justificación formal:</strong>
+Los modelos basados en árboles son robustos a valores extremos. Para modelos sensibles a la escala (como SVR o RNA), la implementación del <strong>RobustScaler</strong> en lugar del MinMaxScaler asegura que estos valores extremos no compriman la distribución del resto de los datos, ya que el escalado se basa en la mediana y el rango intercuartílico (<span class="math notranslate nohighlight">\(IQR\)</span>), manteniendo la integridad de la varianza útil.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== DECISIÓN SOBRE OUTLIERS ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">categorias</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;Cero estructural (conservar — valor legítimo)&#39;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">&#39;AFR&#39;</span><span class="p">,</span> <span class="s1">&#39;HS&#39;</span><span class="p">,</span> <span class="s1">&#39;MCS&#39;</span><span class="p">,</span> <span class="s1">&#39;Filler&#39;</span>
+    <span class="p">],</span>
+    <span class="s1">&#39;Outliers continuos (conservar — rango físicamente plausible)&#39;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">&#39;Agua&#39;</span><span class="p">,</span> <span class="s1">&#39;AFN&#39;</span><span class="p">,</span> <span class="s1">&#39;TMA&#39;</span><span class="p">,</span> <span class="s1">&#39;Cemento&#39;</span><span class="p">,</span> <span class="s1">&#39;Superplastificante&#39;</span>
+    <span class="p">],</span>
+    <span class="s1">&#39;Indicadores de ingeniería (incorporan variabilidad física)&#39;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">&#39;WC_Ratio_Total&#39;</span><span class="p">,</span> <span class="s1">&#39;Fino_Grueso_Ratio&#39;</span><span class="p">,</span> <span class="s1">&#39;Pct_Reciclado&#39;</span>
+    <span class="p">],</span>
+    <span class="s1">&#39;Outlier en target (conservar — diferencia &lt; 2</span><span class="si">% d</span><span class="s1">el límite IQR)&#39;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">&#39;Elasticidad&#39;</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="n">decision</span><span class="p">,</span> <span class="n">variables</span> <span class="ow">in</span> <span class="n">categorias</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">decision</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    - </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  ACCIÓN TOMADA: Ningún registro eliminado por criterio de outliers.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Dataset final para modelado: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> registros&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Entrenamiento : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> (15 variables de entrada)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Prueba        : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== DECISIÓN SOBRE OUTLIERS ===
+
+  Cero estructural (conservar — valor legítimo):
+    - AFR
+    - HS
+    - MCS
+    - Filler
+
+  Outliers continuos (conservar — rango físicamente plausible):
+    - Agua
+    - AFN
+    - TMA
+    - Cemento
+    - Superplastificante
+
+  Indicadores de ingeniería (incorporan variabilidad física):
+    - WC_Ratio_Total
+    - Fino_Grueso_Ratio
+    - Pct_Reciclado
+
+  Outlier en target (conservar — diferencia &lt; 2% del límite IQR):
+    - Elasticidad
+
+  ACCIÓN TOMADA: Ningún registro eliminado por criterio de outliers.
+  Dataset final para modelado: 538 registros
+    Entrenamiento : 430 (15 variables de entrada)
+    Prueba        : 108
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-7-escalado-de-variables">
+<h2>Seccion 7 — Escalado de variables<a class="headerlink" href="#seccion-7-escalado-de-variables" title="Permalink to this heading">#</a></h2>
+<p>Se aplica <strong>RobustScaler</strong> para normalizar las variables basándose en estadísticas robustas: la <strong>mediana</strong> y el <strong>rango intercuartílico (IQR)</strong>.</p>
+<p><strong>Justificación técnica:</strong>
+A diferencia del <em>MinMaxScaler</em>, este método es insensible a la presencia de valores atípicos (outliers). Al centrar los datos en la mediana y escalarlos según el IQR, garantizamos que los registros con composiciones extremas (como los encontrados en <code class="docutils literal notranslate"><span class="pre">AFR</span></code> o <code class="docutils literal notranslate"><span class="pre">Filler</span></code>) no compriman la información del resto de las mezclas, manteniendo un rango dinámico útil para el aprendizaje de los modelos.</p>
+<p><em>Error en el notebook original:</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># INCORRECTO — el scaler &quot;ve&quot; el test al hacer fit sobre el dataset COMPLETO</span>
+<span class="n">x_df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">escalador</span> <span class="o">=</span> <span class="n">RobustScaler</span><span class="p">()</span>
+
+<span class="n">X_train_scaled</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">escalador</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span>
+    <span class="n">columns</span><span class="o">=</span><span class="n">X_train</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">X_train</span><span class="o">.</span><span class="n">index</span>
+<span class="p">)</span>
+
+<span class="n">X_test_scaled</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">escalador</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">),</span>
+    <span class="n">columns</span><span class="o">=</span><span class="n">X_test</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">X_test</span><span class="o">.</span><span class="n">index</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== ESCALADO COMPLETADO (RobustScaler) ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  RobustScaler ajustado exclusivamente sobre X_train.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  X_test transformado usando parámetros de X_train (sin fit).</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Verificación de estadísticos en X_train_scaled (Tras RobustScaler):&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Mediana global : </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  (esperado ≈ 0.0)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Min global     : </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Max global     : </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">params_scaler</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;Variable&#39;</span><span class="p">:</span>        <span class="n">X_train</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span>
+    <span class="s1">&#39;Centro (Mediana)&#39;</span><span class="p">:</span> <span class="n">escalador</span><span class="o">.</span><span class="n">center_</span><span class="p">,</span>
+    <span class="s1">&#39;Escala (IQR)&#39;</span><span class="p">:</span>     <span class="n">escalador</span><span class="o">.</span><span class="n">scale_</span>
+<span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Parámetros del RobustScaler (aprendidos de X_train):&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">params_scaler</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">params_scaler</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;01_parametros_escalador.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Guardado -&gt; 02_Preprocesamiento/01_parametros_escalador.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== ESCALADO COMPLETADO (RobustScaler) ===
+
+  RobustScaler ajustado exclusivamente sobre X_train.
+  X_test transformado usando parámetros de X_train (sin fit).
+
+  Verificación de estadísticos en X_train_scaled (Tras RobustScaler):
+    Mediana global : 0.000000  (esperado ≈ 0.0)
+    Min global     : -20.000000
+    Max global     : 1108.000000
+
+  Parámetros del RobustScaler (aprendidos de X_train):
+          Variable  Centro (Mediana)  Escala (IQR)
+           Cemento          338.0000      125.0000
+              Agua          180.0000       31.9600
+               AFN          729.0000      178.2500
+               AFR            0.0000        1.0000
+               AGN          531.0000      892.0000
+               AGR          430.0000      792.2500
+                wb            0.4350        0.1316
+Superplastificante            1.8000        4.1000
+                HS            0.0000        1.0000
+               MCS            0.0000       57.3000
+               TMA           20.0000        1.0000
+            Filler            0.0000        1.0000
+    WC_Ratio_Total            0.4350        0.1316
+ Fino_Grueso_Ratio            0.4400        0.1231
+     Pct_Reciclado            0.2766        0.5253
+
+  Guardado -&gt; 02_Preprocesamiento/01_parametros_escalador.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-8-verificacion-del-escalado">
+<h2>Seccion 8 — Verificacion del escalado<a class="headerlink" href="#seccion-8-verificacion-del-escalado" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_verificar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Cemento&#39;</span><span class="p">,</span> <span class="s1">&#39;Agua&#39;</span><span class="p">,</span> <span class="s1">&#39;AFN&#39;</span><span class="p">,</span> <span class="s1">&#39;AGN&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ejes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">vars_verificar</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">&#39;Verificacion del escalado — Antes vs Despues (Train)&#39;</span><span class="p">,</span>
+             <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vars_verificar</span><span class="p">):</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X_train</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span>
+                    <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">ejes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Sin escalar</span><span class="se">\n</span><span class="s1">Frecuencia&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X_train_scaled</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#654321&#39;</span><span class="p">,</span>
+                    <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Valor&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">ejes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Escalado (Robust)</span><span class="se">\n</span><span class="s1">Frecuencia&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">ruta</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;fig02_verificacion_escalado.png&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">&#39;tight&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Figura guardada -&gt; 02_Preprocesamiento/fig02_verificacion_escalado.png&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">La forma de las distribuciones se conserva tras el escalado.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/3be594824a843443fcc03f166b136e141d4f081062d8b7be58e5ce744bb2bcf4.png" src="_images/3be594824a843443fcc03f166b136e141d4f081062d8b7be58e5ce744bb2bcf4.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Figura guardada -&gt; 02_Preprocesamiento/fig02_verificacion_escalado.png
+
+La forma de las distribuciones se conserva tras el escalado.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">
+<h2>Seccion 9 — Analisis del impacto del escalado en variables con ceros<a class="headerlink" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_cero</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;AFR&#39;</span><span class="p">,</span> <span class="s1">&#39;HS&#39;</span><span class="p">,</span> <span class="s1">&#39;MCS&#39;</span><span class="p">,</span> <span class="s1">&#39;Filler&#39;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== VARIABLES CON ALTA CONCENTRACION DE CEROS ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;Variable&#39;</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;</span><span class="si">% c</span><span class="s1">eros (train)&#39;</span><span class="si">:</span><span class="s2">&lt;18s</span><span class="si">}</span><span class="s2"> &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Min escalado&#39;</span><span class="si">:</span><span class="s2">&lt;15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Max escalado&#39;</span><span class="si">:</span><span class="s2">&lt;15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Rango escalado&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">75</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">vars_cero</span><span class="p">:</span>
+    <span class="n">pct_cero</span>  <span class="o">=</span> <span class="p">(</span><span class="n">X_train</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="n">min_esc</span>   <span class="o">=</span> <span class="n">X_train_scaled</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+    <span class="n">max_esc</span>   <span class="o">=</span> <span class="n">X_train_scaled</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="n">rango_esc</span> <span class="o">=</span> <span class="n">max_esc</span> <span class="o">-</span> <span class="n">min_esc</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">col</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pct_cero</span><span class="si">:</span><span class="s2">&lt;18.1f</span><span class="si">}</span><span class="s2"> &quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">min_esc</span><span class="si">:</span><span class="s2">&lt;15.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">max_esc</span><span class="si">:</span><span class="s2">&lt;15.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">rango_esc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  El cero (ausencia del material) se mapea a 0.0 tras el escalado.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Los valores no nulos se escalan según su distancia IQR respecto a la mediana.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== VARIABLES CON ALTA CONCENTRACION DE CEROS ===
+
+  Variable             % ceros (train)    Min escalado    Max escalado    Rango escalado
+  ---------------------------------------------------------------------------
+  AFR                  88.6               0.0000          1108.0000       1108.0000
+  HS                   87.7               0.0000          130.0000        130.0000
+  MCS                  71.6               0.0000          6.7016          6.7016
+  Filler               83.7               0.0000          340.0000        340.0000
+
+  El cero (ausencia del material) se mapea a 0.0 tras el escalado.
+  Los valores no nulos se escalan según su distancia IQR respecto a la mediana.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-10-resumen-comparativo-del-preprocesamiento">
+<h2>Seccion 10 — Resumen comparativo del preprocesamiento<a class="headerlink" href="#seccion-10-resumen-comparativo-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== COMPARACION ESTADISTICA — DATASET COMPLETO VS PARTICIONES ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">resumen_comp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;Variable&#39;</span><span class="p">:</span>    <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;Media_total&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()],</span>
+    <span class="s1">&#39;Media_train&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">X_train</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y_train</span><span class="o">.</span><span class="n">mean</span><span class="p">()],</span>
+    <span class="s1">&#39;Media_test&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="n">X_test</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y_test</span><span class="o">.</span><span class="n">mean</span><span class="p">()],</span>
+    <span class="s1">&#39;Desv_total&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">std</span><span class="p">()],</span>
+    <span class="s1">&#39;Desv_train&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="n">X_train</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y_train</span><span class="o">.</span><span class="n">std</span><span class="p">()],</span>
+    <span class="s1">&#39;Desv_test&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="n">X_test</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">y_test</span><span class="o">.</span><span class="n">std</span><span class="p">()],</span>
+<span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Dif_media (%)&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="nb">abs</span><span class="p">(</span><span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Media_train&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Media_test&#39;</span><span class="p">])</span> <span class="o">/</span>
+    <span class="p">(</span><span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Media_total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">resumen_comp</span><span class="p">[[</span><span class="s1">&#39;Variable&#39;</span><span class="p">,</span> <span class="s1">&#39;Media_total&#39;</span><span class="p">,</span> <span class="s1">&#39;Media_train&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;Media_test&#39;</span><span class="p">,</span> <span class="s1">&#39;Dif_media (%)&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">max_dif</span> <span class="o">=</span> <span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Dif_media (%)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">var_max</span> <span class="o">=</span> <span class="n">resumen_comp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">resumen_comp</span><span class="p">[</span><span class="s1">&#39;Dif_media (%)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(),</span> <span class="s1">&#39;Variable&#39;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Mayor diferencia relativa de medias: </span><span class="si">{</span><span class="n">var_max</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_dif</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%)&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">max_dif</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  La particion es representativa (diferencia &lt; 10</span><span class="si">% e</span><span class="s2">n todas las variables).&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Atencion: algunas variables muestran diferencias &gt; 10</span><span class="si">% e</span><span class="s2">ntre particiones.&quot;</span><span class="p">)</span>
+
+<span class="n">resumen_comp</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;02_comparacion_particiones.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Guardado -&gt; 02_Preprocesamiento/02_comparacion_particiones.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== COMPARACION ESTADISTICA — DATASET COMPLETO VS PARTICIONES ===
+
+          Variable  Media_total  Media_train  Media_test  Dif_media (%)
+           Cemento      344.311      341.800     354.309           3.63
+              Agua      176.798      176.235     179.039           1.59
+               AFN      724.562      722.802     731.571           1.21
+               AFR       60.963       60.744      61.833           1.79
+               AGN      483.857      496.749     432.528          13.27
+               AGR      453.873      445.982     485.293           8.66
+                wb        0.430        0.431       0.428           0.70
+Superplastificante        2.403        2.334       2.674          14.15
+                HS        6.370        5.959       8.008          32.17
+               MCS       41.570       43.279      34.767          20.48
+               TMA       17.957       18.258      16.761           8.34
+            Filler       29.151       28.859      30.312           4.98
+    WC_Ratio_Total        0.434        0.435       0.432           0.69
+ Fino_Grueso_Ratio        0.458        0.455       0.467           2.62
+     Pct_Reciclado        0.307        0.303       0.321           5.86
+       Elasticidad    28976.576    28927.219   29173.093           0.85
+
+  Mayor diferencia relativa de medias: HS (32.17%)
+  Atencion: algunas variables muestran diferencias &gt; 10% entre particiones.
+
+  Guardado -&gt; 02_Preprocesamiento/02_comparacion_particiones.csv
+</pre></div>
+</div>
+</div>
+</div>
+<section id="seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">
+<h3>Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)<a class="headerlink" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u" title="Permalink to this heading">#</a></h3>
+<p>La comparacion de medias aritmeticas de la Seccion 9 muestra diferencias superiores
+al 10% en variables como HS, MCS, AM y Superplastificante. Sin embargo, la media
+aritmetica es una medida engañosa para variables con alta concentracion de ceros:
+una diferencia del 32% en la media de HS entre train y test puede deberse simplemente
+a que unos pocos registros con HS &gt; 0 cayeron en proporciones distintas en cada particion,
+sin que eso implique que las distribuciones sean estadisticamente diferentes.</p>
+<p>El test de Mann-Whitney U evalua si las distribuciones de una variable son equivalentes
+entre dos grupos independientes, sin asumir normalidad y sin ser sensible a la presencia
+de ceros. La hipotesis nula es que ambas distribuciones son equivalentes. Si p &gt;= 0.05,
+no hay evidencia estadistica de diferencia entre las particiones, lo cual valida
+metodologicamente el split aunque las medias aritmeticas difieran.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">mannwhitneyu</span>
+
+<span class="c1"># Test de Mann-Whitney U para todas las variables</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== VALIDACION ESTADISTICA DE LA PARTICION (Mann-Whitney U) ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;Variable&#39;</span><span class="si">:</span><span class="s2">&lt;22s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Media train&#39;</span><span class="si">:</span><span class="s2">&gt;12s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Media test&#39;</span><span class="si">:</span><span class="s2">&gt;11s</span><span class="si">}</span><span class="s2"> &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;p-valor&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Distribucion equivalente (a=0.05)&#39;</span><span class="si">:</span><span class="s2">&gt;34s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  &quot;</span> <span class="o">+</span> <span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">93</span><span class="p">)</span>
+
+<span class="n">resultados_mw</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">todas_variables</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">todas_variables</span><span class="p">:</span>
+    <span class="n">datos_train</span> <span class="o">=</span> <span class="n">X_train</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">col</span> <span class="o">!=</span> <span class="s1">&#39;Elasticidad&#39;</span> <span class="k">else</span> <span class="n">y_train</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">datos_test</span>  <span class="o">=</span> <span class="n">X_test</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>  <span class="k">if</span> <span class="n">col</span> <span class="o">!=</span> <span class="s1">&#39;Elasticidad&#39;</span> <span class="k">else</span> <span class="n">y_test</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">media_tr</span>    <span class="o">=</span> <span class="n">datos_train</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">media_te</span>    <span class="o">=</span> <span class="n">datos_test</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="n">stat</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">datos_train</span><span class="p">,</span> <span class="n">datos_test</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s1">&#39;two-sided&#39;</span><span class="p">)</span>
+
+    <span class="n">equivalente</span> <span class="o">=</span> <span class="s1">&#39;Si&#39;</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;=</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;No&#39;</span>
+    <span class="n">alerta</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;=</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;  &lt;-- revisar&#39;</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">col</span><span class="si">:</span><span class="s2">&lt;22s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">media_tr</span><span class="si">:</span><span class="s2">&gt;12.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">media_te</span><span class="si">:</span><span class="s2">&gt;11.3f</span><span class="si">}</span><span class="s2"> &quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">&gt;10.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">equivalente</span><span class="si">:</span><span class="s2">&gt;34s</span><span class="si">}{</span><span class="n">alerta</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">resultados_mw</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s1">&#39;Variable&#39;</span><span class="p">:</span>                     <span class="n">col</span><span class="p">,</span>
+        <span class="s1">&#39;Media_train&#39;</span><span class="p">:</span>                  <span class="nb">round</span><span class="p">(</span><span class="n">media_tr</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s1">&#39;Media_test&#39;</span><span class="p">:</span>                   <span class="nb">round</span><span class="p">(</span><span class="n">media_te</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s1">&#39;Mann-Whitney U&#39;</span><span class="p">:</span>               <span class="nb">round</span><span class="p">(</span><span class="n">stat</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s1">&#39;p-valor&#39;</span><span class="p">:</span>                      <span class="nb">round</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;Distribucion equivalente (a=0.05)&#39;</span><span class="p">:</span> <span class="n">equivalente</span>
+    <span class="p">})</span>
+
+<span class="n">df_mw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resultados_mw</span><span class="p">)</span>
+<span class="n">no_equiv</span> <span class="o">=</span> <span class="n">df_mw</span><span class="p">[</span><span class="n">df_mw</span><span class="p">[</span><span class="s1">&#39;Distribucion equivalente (a=0.05)&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;No&#39;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Variables con distribuciones NO equivalentes: &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">no_equiv</span><span class="p">)</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">todas_variables</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">no_equiv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Todas las distribuciones son estadisticamente equivalentes entre&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  train y test (p &gt;= 0.05 en todas las variables).&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  La particion es valida aunque algunas medias aritmeticas difieran.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Las diferencias observadas en variables esparces se deben a la&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  concentracion de ceros, no a una distribucion sistematicamente distinta.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Algunas variables muestran distribuciones estadisticamente diferentes.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Evaluar si esto afecta la calidad de la particion.&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">no_equiv</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;Variable&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;22s</span><span class="si">}</span><span class="s2">  p = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;p-valor&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">df_mw</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;02b_validacion_mannwhitney.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Tabla guardada -&gt; 02_Preprocesamiento/02b_validacion_mannwhitney.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== VALIDACION ESTADISTICA DE LA PARTICION (Mann-Whitney U) ===
+
+  Variable                Media train  Media test    p-valor  Distribucion equivalente (a=0.05)
+  ---------------------------------------------------------------------------------------------
+  Cemento                     341.800     354.309     0.2269                                 Si
+  Agua                        176.235     179.039     0.4296                                 Si
+  AFN                         722.802     731.571     0.8500                                 Si
+  AFR                          60.744      61.833     0.8617                                 Si
+  AGN                         496.749     432.528     0.1758                                 Si
+  AGR                         445.982     485.293     0.3076                                 Si
+  wb                            0.431       0.428     0.8897                                 Si
+  Superplastificante            2.334       2.674     0.4989                                 Si
+  HS                            5.959       8.008     0.6107                                 Si
+  MCS                          43.279      34.767     0.9057                                 Si
+  TMA                          18.258      16.761     0.0612                                 Si
+  Filler                       28.859      30.312     0.1163                                 Si
+  WC_Ratio_Total                0.435       0.432     0.8100                                 Si
+  Fino_Grueso_Ratio             0.455       0.467     0.6004                                 Si
+  Pct_Reciclado                 0.303       0.321     0.5341                                 Si
+  Elasticidad               28927.219   29173.093     0.9118                                 Si
+
+  Variables con distribuciones NO equivalentes: 0 de 16
+
+  Todas las distribuciones son estadisticamente equivalentes entre
+  train y test (p &gt;= 0.05 en todas las variables).
+  La particion es valida aunque algunas medias aritmeticas difieran.
+  Las diferencias observadas en variables esparces se deben a la
+  concentracion de ceros, no a una distribucion sistematicamente distinta.
+
+  Tabla guardada -&gt; 02_Preprocesamiento/02b_validacion_mannwhitney.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="seccion-11-exportacion-de-todos-los-artefactos">
+<h2>Seccion 11 — Exportacion de todos los artefactos<a class="headerlink" href="#seccion-11-exportacion-de-todos-los-artefactos" title="Permalink to this heading">#</a></h2>
+<p>Se exportan todas las particiones y el escalador. Estos archivos son
+las entradas de los notebooks de modelado (<code class="docutils literal notranslate"><span class="pre">03</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code> y <code class="docutils literal notranslate"><span class="pre">05</span></code>).</p>
+<p><strong>Todos los CSV se exportan con <code class="docutils literal notranslate"><span class="pre">index=True</span></code> y se cargan con <code class="docutils literal notranslate"><span class="pre">index_col=0</span></code>
+en los notebooks siguientes</strong> para preservar los indices originales del split.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_test</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;X_test_raw.csv&#39;</span><span class="p">),</span>  <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">X_train_scaled</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;X_train_scaled.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_test_scaled</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;X_test_scaled.csv&#39;</span><span class="p">),</span>  <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">y_train</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;y_train.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y_test</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;y_test.csv&#39;</span><span class="p">),</span>  <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">escalador</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;escalador.pkl&#39;</span><span class="p">))</span>
+
+<span class="n">nota_carga</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
+    <span class="s1">&#39;Archivo&#39;</span><span class="p">:</span>         <span class="n">nombre</span><span class="p">,</span>
+    <span class="s1">&#39;Como_cargar&#39;</span><span class="p">:</span>     <span class="n">carga</span><span class="p">,</span>
+    <span class="s1">&#39;Descripcion&#39;</span><span class="p">:</span>     <span class="n">desc</span>
+<span class="p">}</span> <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">carga</span><span class="p">,</span> <span class="n">desc</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">,</span>    <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features train sin escalar </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;X_test_raw.csv&#39;</span><span class="p">,</span>     <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features test sin escalar </span><span class="si">{</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;X_train_scaled.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features train escaladas [0,1] </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;X_test_scaled.csv&#39;</span><span class="p">,</span>  <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features test escaladas [0,1] </span><span class="si">{</span><span class="n">X_test_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;y_train.csv&#39;</span><span class="p">,</span>        <span class="s1">&#39;pd.read_csv(..., index_col=0).squeeze()&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Target train (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span><span class="si">}</span><span class="s1">,)&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;y_test.csv&#39;</span><span class="p">,</span>         <span class="s1">&#39;pd.read_csv(..., index_col=0).squeeze()&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Target test (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s1">,)&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;escalador.pkl&#39;</span><span class="p">,</span> <span class="s1">&#39;joblib.load(...)&#39;</span><span class="p">,</span> <span class="s1">&#39;RobustScaler ajustado sobre X_train&#39;</span><span class="p">),]])</span>
+<span class="n">nota_carga</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;03_nota_carga_archivos.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== ARCHIVOS EXPORTADOS ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;X_test_raw.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;X_train_scaled.csv&#39;</span><span class="p">,</span>
+               <span class="s1">&#39;X_test_scaled.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;y_train.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;y_test.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;escalador.pkl&#39;</span><span class="p">]:</span>
+    <span class="n">ruta_arch</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">nombre</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">ruta_arch</span><span class="p">):</span>
+        <span class="n">tam</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">ruta_arch</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1024</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  OK  </span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">&lt;25s</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">tam</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> KB)&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Todos los archivos guardados en:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">DIR_SALIDAS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  IMPORTANTE: cargar con index_col=0 en los notebooks de modelado.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Para Series (y): usar .squeeze() tras pd.read_csv.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== ARCHIVOS EXPORTADOS ===
+
+  OK  X_train_raw.csv            (52.0 KB)
+  OK  X_test_raw.csv             (13.1 KB)
+  OK  X_train_scaled.csv         (89.1 KB)
+  OK  X_test_scaled.csv          (22.6 KB)
+  OK  y_train.csv                (5.4 KB)
+  OK  y_test.csv                 (1.4 KB)
+  OK  escalador.pkl              (1.1 KB)
+
+  Todos los archivos guardados en:
+  C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\02_Preprocesamiento
+
+  IMPORTANTE: cargar con index_col=0 en los notebooks de modelado.
+  Para Series (y): usar .squeeze() tras pd.read_csv.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="seccion-12-reporte-final-del-preprocesamiento">
+<h2>Seccion 12 — Reporte final del preprocesamiento<a class="headerlink" href="#seccion-12-reporte-final-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;REPORTE FINAL DE PREPROCESAMIENTO&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  DATASET DE ENTRADA&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Archivo          : df_limpio.csv (salida de 01_EDA)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Registros        : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Variables        : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> (15 features activas + 1 target + 6 excluidas)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Nulos            : 0  |  Duplicados : 0&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  DECISIONES TOMADAS&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Outliers         : CONSERVADOS&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Variables deriv. : EXCLUIDAS (EXCLUDE_DERIVED = </span><span class="si">{</span><span class="n">EXCLUDE_DERIVED</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Redundancia      : Variable &#39;TC&#39; eliminada por VIF Infinito&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Ing. de Datos    : 3 variables técnicas creadas y validadas&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Imputacion       : NO APLICADA&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  PARTICIÓN&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Metodo           : train_test_split con estratificación por cuantiles&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    RANDOM_STATE     : </span><span class="si">{</span><span class="n">RANDOM_STATE</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Proporción       : </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">TEST_SIZE</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span><span class="si">}</span><span class="s2">% train / </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">TEST_SIZE</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span><span class="si">}</span><span class="s2">% test&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Train            : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> muestras  |  Test : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> muestras&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  ESCALADO&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Metodo           : RobustScaler (basado en Mediana e IQR)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Ajuste           : SOLO sobre X_train (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> muestras)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Transformación   : X_test transformado sin re-ajuste&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  MÉTRICAS RECOMENDADAS&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Principal        : MAE (Error Absoluto Medio) en MPa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Complementarias  : RMSE, R2, MAPE&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  OUTPUTS GENERADOS (cargar con index_col=0)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    X_train_raw.csv     -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    X_test_raw.csv      -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    X_train_scaled.csv  -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train_scaled</span><span class="p">)</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    X_test_scaled.csv   -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_test_scaled</span><span class="p">)</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">X_test_scaled</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    y_train.csv / y_test.csv  -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s2"> valores&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    escalador.pkl       -&gt; RobustScaler serializado&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Siguiente paso: 03_Modelos_ML.ipynb&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+
+<span class="n">reporte</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
+    <span class="s1">&#39;Parametro&#39;</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s1">&#39;Valor&#39;</span><span class="p">:</span> <span class="n">v</span><span class="p">}</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">{</span>
+    <span class="s1">&#39;registros_entrada&#39;</span><span class="p">:</span>  <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span>
+    <span class="s1">&#39;registros_train&#39;</span><span class="p">:</span>    <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span>
+    <span class="s1">&#39;registros_test&#39;</span><span class="p">:</span>     <span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">),</span>
+    <span class="s1">&#39;n_features_final&#39;</span><span class="p">:</span>   <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="s1">&#39;test_size&#39;</span><span class="p">:</span>          <span class="n">TEST_SIZE</span><span class="p">,</span>
+    <span class="s1">&#39;random_state&#39;</span><span class="p">:</span>       <span class="n">RANDOM_STATE</span><span class="p">,</span>
+    <span class="s1">&#39;outliers_eliminados&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s1">&#39;exclude_derived&#39;</span><span class="p">:</span>    <span class="n">EXCLUDE_DERIVED</span><span class="p">,</span>
+    <span class="s1">&#39;scaler&#39;</span><span class="p">:</span>             <span class="s1">&#39;RobustScaler&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;metrica_principal&#39;</span><span class="p">:</span>  <span class="s1">&#39;MAE&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;normalidad_target&#39;</span><span class="p">:</span>  <span class="s1">&#39;NO_RECHAZADA (p=0.061)&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;index_col_carga&#39;</span><span class="p">:</span>    <span class="mi">0</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+
+<span class="n">reporte</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;04_reporte_preprocesamiento.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=================================================================
+REPORTE FINAL DE PREPROCESAMIENTO
+=================================================================
+  DATASET DE ENTRADA
+    Archivo          : df_limpio.csv (salida de 01_EDA)
+    Registros        : 538
+    Variables        : 22 (15 features activas + 1 target + 6 excluidas)
+    Nulos            : 0  |  Duplicados : 0
+
+  DECISIONES TOMADAS
+    Outliers         : CONSERVADOS
+    Variables deriv. : EXCLUIDAS (EXCLUDE_DERIVED = True)
+    Redundancia      : Variable &#39;TC&#39; eliminada por VIF Infinito
+    Ing. de Datos    : 3 variables técnicas creadas y validadas
+    Imputacion       : NO APLICADA
+
+  PARTICIÓN
+    Metodo           : train_test_split con estratificación por cuantiles
+    RANDOM_STATE     : 42
+    Proporción       : 80% train / 20% test
+    Train            : 430 muestras  |  Test : 108 muestras
+
+  ESCALADO
+    Metodo           : RobustScaler (basado en Mediana e IQR)
+    Ajuste           : SOLO sobre X_train (430 muestras)
+    Transformación   : X_test transformado sin re-ajuste
+
+  MÉTRICAS RECOMENDADAS
+    Principal        : MAE (Error Absoluto Medio) en MPa
+    Complementarias  : RMSE, R2, MAPE
+
+  OUTPUTS GENERADOS (cargar con index_col=0)
+    X_train_raw.csv     -&gt; 430 x 15
+    X_test_raw.csv      -&gt; 108 x 15
+    X_train_scaled.csv  -&gt; 430 x 15
+    X_test_scaled.csv   -&gt; 108 x 15
+    y_train.csv / y_test.csv  -&gt; 430 / 108 valores
+    escalador.pkl       -&gt; RobustScaler serializado
+=================================================================
+Siguiente paso: 03_Modelos_ML.ipynb
+=================================================================
+
+Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01_Eda.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1. Analisis Exploratorio de Datos (EDA)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03_Modelos_ML.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3. Modelos Clasicos de Machine Learning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">Decisiones tomadas con base en el EDA y Revisión Técnica</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Seccion 2 — Carga y verificacion de integridad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Seccion 3 - Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#razon-de-la-inclusion">Razón de la inclusión</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Seccion 3.2 - Validación Estadística de la Ingeniería de Características</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Seccion 4 — Separacion de features y target</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Seccion 5 — Division train/test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Seccion 6 — Decisión sobre outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Seccion 7 — Escalado de variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Seccion 8 — Verificacion del escalado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Seccion 9 — Analisis del impacto del escalado en variables con ceros</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Seccion 10 — Resumen comparativo del preprocesamiento</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Seccion 11 — Exportacion de todos los artefactos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Seccion 12 — Reporte final del preprocesamiento</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

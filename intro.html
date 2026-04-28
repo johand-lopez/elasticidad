@@ -64,7 +64,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = 'intro';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="1. Analisis Exploratorio de Datos (EDA)" href="01_Eda.html" />
+    <link rel="next" title="1. Análisis Exploratorio de Datos (EDA)" href="01_Eda.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -156,11 +156,11 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Analisis Exploratorio de Datos (EDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04_Redes_Neuronales.html">4. Redes Neuronales Artificiales (ANN)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Metodos de Conjunto (Ensemble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Métodos de Conjunto (Ensemble)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_Comparacion_final.html">6. Comparación Final de Modelos</a></li>
 </ul>
 
@@ -355,11 +355,7 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contexto">Contexto</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo">Objetivo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metodologia">Metodología</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-clave">Resultados clave</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-del-libro">Estructura del libro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
 </ul>
             </nav>
         </div>
@@ -373,39 +369,12 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="prediccion-del-modulo-de-elasticidad-del-concreto-mediante-machine-learning">
 <h1>Predicción del Módulo de Elasticidad del Concreto mediante Machine Learning<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto-mediante-machine-learning" title="Permalink to this heading">#</a></h1>
-<section id="contexto">
-<h2>Contexto<a class="headerlink" href="#contexto" title="Permalink to this heading">#</a></h2>
-<p>El módulo de elasticidad del concreto es una propiedad mecánica fundamental que caracteriza su rigidez y capacidad de deformación bajo cargas de servicio. Su predicción precisa es esencial en el diseño estructural, ya que influye directamente en el cálculo de deflexiones, el control de fisuración y el análisis sísmico de edificaciones.</p>
-<p>Las expresiones empíricas tradicionales, basadas únicamente en la resistencia a compresión, presentan limitaciones significativas al no considerar la influencia de la composición completa de la mezcla, incluyendo el tipo y proporción de agregados, aditivos y materiales cementantes suplementarios.</p>
-</section>
-<section id="objetivo">
-<h2>Objetivo<a class="headerlink" href="#objetivo" title="Permalink to this heading">#</a></h2>
-<p>Este proyecto desarrolla y compara múltiples modelos de machine learning para predecir el módulo de elasticidad del concreto a partir de 15 variables de composición. Se implementan desde modelos lineales (Ridge, SVR) hasta métodos basados en árboles (Random Forest, XGBoost), redes neuronales artificiales (ANN) y estrategias de ensemble (Stacking).</p>
-</section>
-<section id="metodologia">
-<h2>Metodología<a class="headerlink" href="#metodologia" title="Permalink to this heading">#</a></h2>
-<p>El flujo de trabajo comprende las siguientes etapas:</p>
-<ol class="arabic simple">
-<li><p><strong>Análisis Exploratorio de Datos (EDA)</strong>: Caracterización estadística, detección de duplicados, análisis de normalidad del target y evaluación de multicolinealidad.</p></li>
-<li><p><strong>Preprocesamiento</strong>: Eliminación de variables redundantes, creación de indicadores técnicos (relación agua/cementante, porcentaje de reciclado) y partición estratificada entrenamiento/prueba (80/20) con escalado robusto.</p></li>
-<li><p><strong>Modelado</strong>: Optimización de hiperparámetros mediante validación cruzada (5-fold) sobre el conjunto de entrenamiento, asegurando que el conjunto de prueba permanece completamente oculto hasta la evaluación final.</p></li>
-<li><p><strong>Ensemble</strong>: Implementación de Stacking con Ridge como meta-modelo, utilizando predicciones Out-Of-Fold (OOF) para evitar data leakage.</p></li>
-</ol>
-</section>
-<section id="resultados-clave">
-<h2>Resultados clave<a class="headerlink" href="#resultados-clave" title="Permalink to this heading">#</a></h2>
-<p>El modelo Stacking alcanza el mejor rendimiento (R² = 0.903, MAE = 1736 MPa), superando marginalmente a XGBoost (R² = 0.901).</p>
-</section>
-<section id="estructura-del-libro">
-<h2>Estructura del libro<a class="headerlink" href="#estructura-del-libro" title="Permalink to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>01_EDA</strong>: Análisis exploratorio y diagnóstico de datos</p></li>
-<li><p><strong>02_Preprocesamiento</strong>: Limpieza, feature engineering y partición</p></li>
-<li><p><strong>03_Modelos_ML</strong>: Entrenamiento y optimización de modelos clásicos</p></li>
-<li><p><strong>04_Redes_Neuronales</strong>: Diseño y evaluación de ANN con arquitectura de ancho constante</p></li>
-<li><p><strong>05_Ensemble</strong>: Stacking y red neuronal híbrida con predicciones OOF</p></li>
-<li><p><strong>06_Comparacion_Final</strong>: Tablas y figuras consolidadas para publicación</p></li>
-</ul>
+<section id="resumen">
+<h2>Resumen<a class="headerlink" href="#resumen" title="Permalink to this heading">#</a></h2>
+<p>El módulo de elasticidad es una propiedad clave del concreto para el diseño estructural, pero las fórmulas empíricas tradicionales no capturan adecuadamente la influencia de la composición completa de la mezcla. Este estudio desarrolla y compara once modelos de machine learning —desde regresiones lineales hasta ensembles de árboles, redes neuronales y stacking— para predecir esta propiedad a partir de 15 variables de dosificación, utilizando 538 mezclas experimentales.</p>
+<p>El flujo de trabajo se estructuró en seis etapas: análisis exploratorio con diagnóstico de multicolinealidad y correlaciones, ingeniería de características basada en principios físicos del concreto, optimización de hiperparámetros con validación cruzada sin data leakage, diseño de dos arquitecturas de redes neuronales con regularización completa, e implementación de stacking con predicciones out-of-fold para los meta-modelos.</p>
+<p>El modelo Stacking Ridge alcanzó el mejor desempeño global con un MAE de 1622 MPa, RMSE de 2142 MPa y R² de 0.9139, superando ligeramente a XGBoost individual (MAE 1665 MPa, R² 0.9126). Las pruebas de Diebold-Mariano y Wilcoxon indicaron que esta diferencia no es estadísticamente significativa, por lo que ambos modelos se reportan como equivalentes en capacidad predictiva. El análisis de Friedman-Nemenyi confirmó que los métodos basados en árboles y el stacking constituyen un grupo de rendimiento superior frente a los modelos lineales y la red neuronal. Los intervalos de confianza al 95% estimados por bootstrap avalan la estabilidad de estos resultados.</p>
+<p><strong>Palabras clave:</strong> módulo de elasticidad, concreto, machine learning, stacking, XGBoost, predicciones out-of-fold, validación estadística.</p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -447,7 +416,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">1. Analisis Exploratorio de Datos (EDA)</p>
+        <p class="prev-next-title">1. Análisis Exploratorio de Datos (EDA)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -469,11 +438,7 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contexto">Contexto</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo">Objetivo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metodologia">Metodología</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-clave">Resultados clave</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-del-libro">Estructura del libro</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen">Resumen</a></li>
 </ul>
   </nav></div>
 

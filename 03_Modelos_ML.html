@@ -157,11 +157,11 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Analisis Exploratorio de Datos (EDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">3. Modelos Clasicos de Machine Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04_Redes_Neuronales.html">4. Redes Neuronales Artificiales (ANN)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Metodos de Conjunto (Ensemble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Métodos de Conjunto (Ensemble)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_Comparacion_final.html">6. Comparación Final de Modelos</a></li>
 </ul>
 
@@ -363,20 +363,14 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-de-datos">Seccion 2 — Carga de datos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-funcion-de-metricas-y-utilidades">Seccion 3 — Funcion de metricas y utilidades</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-definicion-de-grillas-de-hiperparametros">Seccion 4 — Definicion de grillas de hiperparametros</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-previo-detectado-en-el-codigo-original">Error previo detectado en el codigo original</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-funciones-de-metricas-y-utilidades">Seccion 3 — Funciones de metricas y utilidades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-definicion-de-grillas-de-hiperparametros">Seccion 4 — Definicion de grillas de hiperparametros</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-optimizacion-de-hiperparametros-con-gridsearchcv">Seccion 5 — Optimizacion de hiperparametros con GridSearchCV</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Error previo detectado en el codigo original</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#criterio-de-seleccion-para-el-ensemble">Criterio de seleccion para el ensemble</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-evaluacion-final-sobre-el-conjunto-de-prueba">Seccion 6 — Evaluacion final sobre el conjunto de prueba</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-validacion-cruzada-interna-sobre-x-train">Seccion 7 — Validacion cruzada interna sobre X_train</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Error previo detectado en el codigo original</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-validacion-cruzada-sobre-x-train-verificacion-post-optimizacion">Seccion 7 — Validacion cruzada sobre X_train (Verificacion post-optimizacion)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-analisis-de-sobreajuste-gap-train-vs-test">Seccion 8 — Analisis de sobreajuste (gap train vs. test)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-importancia-de-caracteristicas">Seccion 9 — Importancia de caracteristicas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-comparacion-visual-de-modelos-boxplot-cv">Seccion 10 — Comparacion visual de modelos (boxplot CV)</a></li>
@@ -400,9 +394,9 @@ document.write(`
 <h2>Prediccion del Modulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
 <p><strong>Johan Diaz</strong> - Bajo revision del Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
-<p>Este notebook constituye la tercera etapa del flujo de trabajo. Su proposito es entrenar,
-optimizar y evaluar un conjunto de modelos de regresion supervisada clasicos para predecir
-el Modulo de Elasticidad del concreto (MPa).</p>
+<p>Este notebook constituye la tercera etapa del flujo de trabajo. Su proposito es
+entrenar, optimizar y evaluar un conjunto de modelos de regresion supervisada para
+predecir el Modulo de Elasticidad del concreto (MPa).</p>
 <section id="modelos-evaluados">
 <h3>Modelos evaluados<a class="headerlink" href="#modelos-evaluados" title="Permalink to this heading">#</a></h3>
 <table class="table">
@@ -416,7 +410,7 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <td class="text-left"><p>Regresion lineal con regularizacion L2. Sirve como linea base interpretable y maneja la multicolinealidad residual.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>KNN</strong></p></td>
-<td class="text-left"><p>Captura patrones locales no lineales. Sensible al escalado, por lo que requiere los datos normalizados.</p></td>
+<td class="text-left"><p>Captura patrones locales no lineales mediante distancia entre observaciones. Sensible al escalado, por lo que requiere los datos normalizados.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>SVR</strong></p></td>
 <td class="text-left"><p>Robusto ante outliers gracias al margen epsilon. Requiere busqueda exhaustiva de C, epsilon y kernel.</p></td>
@@ -428,7 +422,10 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <td class="text-left"><p>Variante de RF con mayor aleatoriedad en los cortes; tipicamente menor varianza que RF.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>XGBoost</strong></p></td>
-<td class="text-left"><p>Boosting con regularizacion L1/L2 nativa. Modelo de referencia en competencias de regresion tabular.</p></td>
+<td class="text-left"><p>Boosting con regularizacion L1/L2 nativa. Modelo de referencia en regresion tabular.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>LightGBM</strong></p></td>
+<td class="text-left"><p>Boosting basado en histogramas con particion por hoja. Eficiente con variables dispersas (ceros estructurales en AFR, HS, Filler) y tipicamente mas rapido que XGBoost.</p></td>
 </tr>
 </tbody>
 </table>
@@ -436,10 +433,10 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <section id="protocolo-metodologico">
 <h3>Protocolo metodologico<a class="headerlink" href="#protocolo-metodologico" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Entrada:</strong> archivos exportados por <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code></p></li>
-<li><p><strong>Optimizacion:</strong> <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> con <code class="docutils literal notranslate"><span class="pre">cv=5</span></code> aplicado <strong>exclusivamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code></strong></p></li>
+<li><p><strong>Entrada:</strong> archivos exportados por <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code> (datos sin escalar — cada pipeline incorpora su propio <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> interno)</p></li>
+<li><p><strong>Optimizacion:</strong> <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> con <code class="docutils literal notranslate"><span class="pre">cv=5</span></code> aplicado <strong>exclusivamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code></strong>, usando <strong>MSE</strong> como metrica de optimizacion</p></li>
 <li><p><strong>Evaluacion final:</strong> una unica pasada sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code> por modelo</p></li>
-<li><p><strong>Metricas:</strong> MAE (principal), RMSE, R2, MAPE</p></li>
+<li><p><strong>Metricas:</strong> MSE (optimizacion CV) | MAE, RMSE, R², MAPE (reporte final)</p></li>
 <li><p><strong>Salidas:</strong> metricas CSV, figuras PNG, pipelines <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> por modelo</p></li>
 </ul>
 </section>
@@ -467,6 +464,8 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <span class="kn">from</span> <span class="nn">sklearn.svm</span> <span class="kn">import</span> <span class="n">SVR</span>
 <span class="kn">from</span> <span class="nn">sklearn.ensemble</span> <span class="kn">import</span> <span class="n">RandomForestRegressor</span><span class="p">,</span> <span class="n">ExtraTreesRegressor</span>
 <span class="kn">from</span> <span class="nn">xgboost</span> <span class="kn">import</span> <span class="n">XGBRegressor</span>
+<span class="kn">from</span> <span class="nn">lightgbm</span> <span class="kn">import</span> <span class="n">LGBMRegressor</span>
+<span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">shapiro</span><span class="p">,</span> <span class="n">normaltest</span>
 
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
 
@@ -478,7 +477,7 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <span class="n">DIR_SALIDAS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\03_Modelos_ML&quot;</span>
 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">MODELOS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Ridge&#39;</span><span class="p">,</span> <span class="s1">&#39;KNN&#39;</span><span class="p">,</span> <span class="s1">&#39;SVR&#39;</span><span class="p">,</span> <span class="s1">&#39;RF&#39;</span><span class="p">,</span> <span class="s1">&#39;XRF&#39;</span><span class="p">,</span> <span class="s1">&#39;XGB&#39;</span><span class="p">]</span>
+<span class="n">MODELOS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Ridge&#39;</span><span class="p">,</span> <span class="s1">&#39;KNN&#39;</span><span class="p">,</span> <span class="s1">&#39;SVR&#39;</span><span class="p">,</span> <span class="s1">&#39;RF&#39;</span><span class="p">,</span> <span class="s1">&#39;XRF&#39;</span><span class="p">,</span> <span class="s1">&#39;XGB&#39;</span><span class="p">,</span> <span class="s1">&#39;LGBM&#39;</span><span class="p">]</span>
 <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">MODELOS</span><span class="p">:</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -493,7 +492,7 @@ el Modulo de Elasticidad del concreto (MPa).</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Entrada  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\02_Preprocesamiento
 Salidas  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\03_Modelos_ML
 RANDOM_STATE = 42
-Subcarpetas creadas: [&#39;Ridge&#39;, &#39;KNN&#39;, &#39;SVR&#39;, &#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;]
+Subcarpetas creadas: [&#39;Ridge&#39;, &#39;KNN&#39;, &#39;SVR&#39;, &#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;]
 </pre></div>
 </div>
 </div>
@@ -501,11 +500,16 @@ Subcarpetas creadas: [&#39;Ridge&#39;, &#39;KNN&#39;, &#39;SVR&#39;, &#39;RF&#39
 </section>
 <section id="seccion-2-carga-de-datos">
 <h2>Seccion 2 — Carga de datos<a class="headerlink" href="#seccion-2-carga-de-datos" title="Permalink to this heading">#</a></h2>
-<p>Se cargan los artefactos generados por <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>. Se utilizan los
-conjuntos escalados como entrada principal a los modelos. El escalador serializado
-(<code class="docutils literal notranslate"><span class="pre">escalador.pkl</span></code>) se carga para permitir inferencia sobre datos nuevos en el futuro.</p>
+<p>Se cargan los artefactos generados por <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
 <p><strong>Nota de carga:</strong> todos los CSV fueron exportados con <code class="docutils literal notranslate"><span class="pre">index=True</span></code>, por lo que se
 requiere <code class="docutils literal notranslate"><span class="pre">index_col=0</span></code>. Los targets se reconstruyen como Series con <code class="docutils literal notranslate"><span class="pre">.squeeze()</span></code>.</p>
+<blockquote>
+<div><p><strong>Nota sobre el escalado:</strong> se cargan intencionalmente los archivos <strong>sin escalar</strong>
+(<code class="docutils literal notranslate"><span class="pre">X_train_raw.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">X_test_raw.csv</span></code>), ya que cada pipeline definido en la Seccion 4
+incorpora su propio <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> interno. Esto garantiza que el escalado se aprenda
+exclusivamente a partir de los datos de entrenamiento en cada fold de la validacion
+cruzada, sin filtrar informacion del conjunto de prueba.</p>
+</div></blockquote>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_PREP</span><span class="p">,</span> <span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">),</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -539,16 +543,31 @@ requiere <code class="docutils literal notranslate"><span class="pre">index_col=
 </div>
 </div>
 </section>
-<section id="seccion-3-funcion-de-metricas-y-utilidades">
-<h2>Seccion 3 — Funcion de metricas y utilidades<a class="headerlink" href="#seccion-3-funcion-de-metricas-y-utilidades" title="Permalink to this heading">#</a></h2>
-<p>Se define una funcion centralizada para calcular las cuatro metricas de evaluacion.
-El MAE es la metrica principal, justificada por la distribucion del target (Shapiro-Wilk
-p = 0.061, normalidad no rechazada, asimetria &lt; 0.5). El RMSE complementa al penalizar
-errores grandes. El R2 facilita la comparacion con la literatura de materiales. El MAPE
-proporciona el error en terminos porcentuales, util para interpretacion de ingenieria.</p>
+<section id="seccion-3-funciones-de-metricas-y-utilidades">
+<h2>Seccion 3 — Funciones de metricas y utilidades<a class="headerlink" href="#seccion-3-funciones-de-metricas-y-utilidades" title="Permalink to this heading">#</a></h2>
+<p>Se define una funcion centralizada para calcular las cuatro metricas de evaluacion final:</p>
+<ul class="simple">
+<li><p><strong>MAE</strong> <em>(Mean Absolute Error)</em>: Error promedio en MPa. Robusto a valores extremos y de interpretacion directa.</p></li>
+<li><p><strong>RMSE</strong> <em>(Root Mean Squared Error)</em>: Penaliza errores grandes, complementando al MAE.</p></li>
+<li><p><strong>R²</strong> <em>(Coeficiente de Determinacion)</em>: Proporcion de varianza explicada. Facilita la comparacion con la literatura de materiales.</p></li>
+<li><p><strong>MAPE</strong> <em>(Mean Absolute Percentage Error)</em>: Error porcentual, util para interpretacion en contexto de ingenieria.</p></li>
+</ul>
+<p><strong>Nota metodologica:</strong> La optimizacion de hiperparametros durante la validacion cruzada
+utiliza <strong>MSE</strong> <em>(Mean Squared Error)</em> como metrica de referencia. Las metricas aqui
+calculadas corresponden a la evaluacion final sobre el conjunto de prueba.</p>
+<p>Adicionalmente, se implementa <code class="docutils literal notranslate"><span class="pre">plot_modelo_completo()</span></code>, que consolida en una sola figura
+de tres paneles el diagnostico completo de cada modelo:</p>
+<ol class="arabic simple">
+<li><p><strong>Scatter predicho vs. real:</strong> permite evaluar visualmente la precision global.</p></li>
+<li><p><strong>Residuos vs. predicciones:</strong> detecta sesgo sistematico. Incluye los p-valores de los
+tests de normalidad de Shapiro-Wilk y D’Agostino-Pearson sobre los residuos.</p></li>
+<li><p><strong>Curva de aprendizaje:</strong> diagnostica el balance bias-varianza del modelo.</p></li>
+</ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calcular_metricas</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">shapiro</span><span class="p">,</span> <span class="n">normaltest</span>
+
+<span class="k">def</span> <span class="nf">calcular_metricas</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">):</span>
     <span class="n">mae</span>  <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
     <span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
     <span class="n">r2</span>   <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
@@ -562,17 +581,17 @@ proporciona el error en terminos porcentuales, util para interpretacion de ingen
     <span class="k">return</span> <span class="n">ruta</span>
 
 <span class="k">def</span> <span class="nf">plot_learning_curve</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Diagnóstico de Bias vs Varianza (Crucial para Q1)&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Diagnóstico de Bias vs Varianza&quot;&quot;&quot;</span>
     <span class="n">train_sizes</span><span class="p">,</span> <span class="n">train_scores</span><span class="p">,</span> <span class="n">test_scores</span> <span class="o">=</span> <span class="n">learning_curve</span><span class="p">(</span>
         <span class="n">estimator</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;neg_mean_absolute_error&#39;</span><span class="p">,</span>
         <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">train_sizes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-    
+
     <span class="n">train_mean</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">train_scores</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">test_mean</span>  <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    
+    <span class="n">test_mean</span>  <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span>  <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">train_mean</span><span class="p">,</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#C2B280&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Entrenamiento&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">test_mean</span><span class="p">,</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#654321&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Validación (CV)&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">test_mean</span><span class="p">,</span>  <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#654321&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Validación (CV)&quot;</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Curva de Aprendizaje — </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Tamaño del set de entrenamiento&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;MAE (MPa)&#39;</span><span class="p">)</span>
@@ -581,21 +600,45 @@ proporciona el error en terminos porcentuales, util para interpretacion de ingen
     <span class="n">guardar_figura</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;learning_curve_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.png&#39;</span><span class="p">)</span>
 
 <span class="k">def</span> <span class="nf">plot_residuals</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Análisis de sesgo sistemático en las predicciones&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Análisis de sesgo sistemático en las predicciones + normalidad de residuos&quot;&quot;&quot;</span>
     <span class="n">residuos</span> <span class="o">=</span> <span class="n">y_true</span> <span class="o">-</span> <span class="n">y_pred</span>
+
+    <span class="c1"># ── Tests de normalidad de residuos ──────────────────────────</span>
+    <span class="n">stat_sw</span><span class="p">,</span> <span class="n">p_sw</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
+    <span class="n">stat_dp</span><span class="p">,</span> <span class="n">p_dp</span> <span class="o">=</span> <span class="n">normaltest</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
+    <span class="n">conclusion</span>    <span class="o">=</span> <span class="s1">&#39;NO RECHAZADA&#39;</span> <span class="k">if</span> <span class="n">p_sw</span> <span class="o">&gt;=</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;RECHAZADA&#39;</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Tests de normalidad de residuos — </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Shapiro-Wilk       : W  = </span><span class="si">{</span><span class="n">stat_sw</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,  p = </span><span class="si">{</span><span class="n">p_sw</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    D&#39;Agostino-Pearson : K2 = </span><span class="si">{</span><span class="n">stat_dp</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,  p = </span><span class="si">{</span><span class="n">p_dp</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    H0 normalidad residuos (α = 0.05): </span><span class="si">{</span><span class="n">conclusion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
     <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-    
+
     <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">residuos</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Predicciones (MPa)&#39;</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Residuos&#39;</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Residuos vs. Predicciones&#39;</span><span class="p">)</span>
-    
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Residuos vs. Predicciones — </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+
     <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">residuos</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#654321&#39;</span><span class="p">)</span>
-    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Distribución de Errores&#39;</span><span class="p">)</span>
-    
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">&#39;Distribución de Errores</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="sa">f</span><span class="s1">&#39;SW: p = </span><span class="si">{</span><span class="n">p_sw</span><span class="si">:</span><span class="s1">.4e</span><span class="si">}</span><span class="s1"> | DP: p = </span><span class="si">{</span><span class="n">p_dp</span><span class="si">:</span><span class="s1">.4e</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span>
+    <span class="p">)</span>
+
     <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
     <span class="n">guardar_figura</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;residuos_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.png&#39;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s1">&#39;Modelo&#39;</span><span class="p">:</span>        <span class="n">nombre</span><span class="p">,</span>
+        <span class="s1">&#39;SW_stat&#39;</span><span class="p">:</span>       <span class="nb">round</span><span class="p">(</span><span class="n">stat_sw</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;SW_p&#39;</span><span class="p">:</span>          <span class="nb">round</span><span class="p">(</span><span class="n">p_sw</span><span class="p">,</span>    <span class="mi">6</span><span class="p">),</span>
+        <span class="s1">&#39;DP_stat&#39;</span><span class="p">:</span>       <span class="nb">round</span><span class="p">(</span><span class="n">stat_dp</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;DP_p&#39;</span><span class="p">:</span>          <span class="nb">round</span><span class="p">(</span><span class="n">p_dp</span><span class="p">,</span>    <span class="mi">6</span><span class="p">),</span>
+        <span class="s1">&#39;H0_normalidad&#39;</span><span class="p">:</span> <span class="n">conclusion</span>
+    <span class="p">}</span>
 
 <span class="k">def</span> <span class="nf">scatter_predicciones</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">):</span>
     <span class="n">lim_min</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_pred</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">*</span> <span class="mf">0.95</span>
@@ -612,6 +655,79 @@ proporciona el error en terminos porcentuales, util para interpretacion de ingen
     <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
     <span class="n">guardar_figura</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;scatter_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.png&#39;</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">plot_modelo_completo</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">estimator</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Genera los 3 graficos del modelo en una sola fila:</span>
+<span class="sd">    scatter | residuos | curva de aprendizaje</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">residuos</span> <span class="o">=</span> <span class="n">y_true</span> <span class="o">-</span> <span class="n">y_pred</span>
+
+    <span class="n">stat_sw</span><span class="p">,</span> <span class="n">p_sw</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
+    <span class="n">stat_dp</span><span class="p">,</span> <span class="n">p_dp</span> <span class="o">=</span> <span class="n">normaltest</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
+    <span class="n">conclusion</span>    <span class="o">=</span> <span class="s1">&#39;NO RECHAZADA&#39;</span> <span class="k">if</span> <span class="n">p_sw</span> <span class="o">&gt;=</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;RECHAZADA&#39;</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Tests de normalidad de residuos — </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Shapiro-Wilk       : W  = </span><span class="si">{</span><span class="n">stat_sw</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,  p = </span><span class="si">{</span><span class="n">p_sw</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    D&#39;Agostino-Pearson : K2 = </span><span class="si">{</span><span class="n">stat_dp</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,  p = </span><span class="si">{</span><span class="n">p_dp</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    H0 normalidad residuos (α = 0.05): </span><span class="si">{</span><span class="n">conclusion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">train_sizes</span><span class="p">,</span> <span class="n">train_scores</span><span class="p">,</span> <span class="n">test_scores</span> <span class="o">=</span> <span class="n">learning_curve</span><span class="p">(</span>
+        <span class="n">estimator</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;neg_mean_absolute_error&#39;</span><span class="p">,</span>
+        <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">train_sizes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="n">train_mean</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">train_scores</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">test_mean</span>  <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span>  <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">,</span> <span class="n">ax3</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1"> — Diagnóstico completo&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+
+    <span class="c1"># ── Panel 1: Scatter predicho vs real ────────────────────────</span>
+    <span class="n">lim_min</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_pred</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">*</span> <span class="mf">0.95</span>
+    <span class="n">lim_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">y_pred</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">*</span> <span class="mf">1.05</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">lim_min</span><span class="p">,</span> <span class="n">lim_max</span><span class="p">],</span> <span class="p">[</span><span class="n">lim_min</span><span class="p">,</span> <span class="n">lim_max</span><span class="p">],</span> <span class="s1">&#39;r-&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Ajuste perfecto&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">lim_min</span><span class="p">,</span> <span class="n">lim_max</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">lim_min</span><span class="p">,</span> <span class="n">lim_max</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Valor real (MPa)&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Valor predicho (MPa)&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Predicho vs. Real&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;R² = </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ax1</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+
+    <span class="c1"># ── Panel 2: Residuos ─────────────────────────────────────────</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">residuos</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Predicciones (MPa)&#39;</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Residuos&#39;</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">&#39;Residuos vs. Predicciones</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="sa">f</span><span class="s1">&#39;SW: p = </span><span class="si">{</span><span class="n">p_sw</span><span class="si">:</span><span class="s1">.4e</span><span class="si">}</span><span class="s1"> | DP: p = </span><span class="si">{</span><span class="n">p_dp</span><span class="si">:</span><span class="s1">.4e</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span>
+    <span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="c1"># ── Panel 3: Curva de aprendizaje ─────────────────────────────</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">train_mean</span><span class="p">,</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#C2B280&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Entrenamiento&quot;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">test_mean</span><span class="p">,</span>  <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#654321&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Validación (CV)&quot;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Curva de Aprendizaje&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Tamaño del set de entrenamiento&#39;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;MAE (MPa)&#39;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;best&quot;</span><span class="p">)</span>
+    <span class="n">ax3</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">guardar_figura</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">subcarpeta</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;diagnostico_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.png&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s1">&#39;Modelo&#39;</span><span class="p">:</span>        <span class="n">nombre</span><span class="p">,</span>
+        <span class="s1">&#39;SW_stat&#39;</span><span class="p">:</span>       <span class="nb">round</span><span class="p">(</span><span class="n">stat_sw</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;SW_p&#39;</span><span class="p">:</span>          <span class="nb">round</span><span class="p">(</span><span class="n">p_sw</span><span class="p">,</span>    <span class="mi">6</span><span class="p">),</span>
+        <span class="s1">&#39;DP_stat&#39;</span><span class="p">:</span>       <span class="nb">round</span><span class="p">(</span><span class="n">stat_dp</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;DP_p&#39;</span><span class="p">:</span>          <span class="nb">round</span><span class="p">(</span><span class="n">p_dp</span><span class="p">,</span>    <span class="mi">6</span><span class="p">),</span>
+        <span class="s1">&#39;H0_normalidad&#39;</span><span class="p">:</span> <span class="n">conclusion</span>
+    <span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -619,24 +735,12 @@ proporciona el error en terminos porcentuales, util para interpretacion de ingen
 </section>
 <section id="seccion-4-definicion-de-grillas-de-hiperparametros">
 <h2>Seccion 4 — Definicion de grillas de hiperparametros<a class="headerlink" href="#seccion-4-definicion-de-grillas-de-hiperparametros" title="Permalink to this heading">#</a></h2>
-<section id="error-previo-detectado-en-el-codigo-original">
-<h3>Error previo detectado en el codigo original<a class="headerlink" href="#error-previo-detectado-en-el-codigo-original" title="Permalink to this heading">#</a></h3>
-<p>En la implementacion original, el SVR fue completamente excluido del proceso de
-busqueda de hiperparametros con el comentario <code class="docutils literal notranslate"><span class="pre">'Tune</span> <span class="pre">hyperparameters</span> <span class="pre">manually'</span></code>,
-lo que en la practica nunca ocurrio. El modelo se ejecuto con los valores por
-defecto (<code class="docutils literal notranslate"><span class="pre">C=1</span></code>, <code class="docutils literal notranslate"><span class="pre">epsilon=0.1</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel='rbf'</span></code>), produciendo un R2 = -0.004.
-Adicionalmente, los param_grids de XGBoost no incluian los parametros de
-regularizacion (<code class="docutils literal notranslate"><span class="pre">reg_alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">reg_lambda</span></code>) ni el control de subsampling,
-y Random Forest omitia <code class="docutils literal notranslate"><span class="pre">min_samples_split</span></code> y <code class="docutils literal notranslate"><span class="pre">max_features</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Codigo original (problematico)</span>
-<span class="n">param_grids</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;KNN&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;n_neighbors&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="s1">&#39;weights&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;uniform&#39;</span><span class="p">,</span> <span class="s1">&#39;distance&#39;</span><span class="p">]},</span>
-    <span class="s1">&#39;RF&#39;</span><span class="p">:</span>  <span class="p">{</span><span class="s1">&#39;n_estimators&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span> <span class="s1">&#39;max_depth&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">]},</span>
-    <span class="s1">&#39;XGB&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;n_estimators&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span> <span class="s1">&#39;learning_rate&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]},</span>
-    <span class="c1"># SVR omitido completamente</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<p>Se definen las grillas de busqueda para cada modelo. Cada modelo se encapsula en un
+<code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> que incluye un <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> seguido del estimador, garantizando que el
+escalado forme parte del proceso de validacion cruzada y no filtre informacion entre folds.</p>
+<p>Los espacios de busqueda fueron disenados para cubrir rangos amplios de regularizacion,
+profundidad y subsampling, con especial atencion a los parametros que mas influyen en la
+capacidad de generalizacion de cada familia de modelos.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_grids</span> <span class="o">=</span> <span class="p">{</span>
@@ -655,21 +759,30 @@ y Random Forest omitia <code class="docutils literal notranslate"><span class="p
         <span class="s1">&#39;modelo__gamma&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="s1">&#39;scale&#39;</span><span class="p">,</span> <span class="s1">&#39;auto&#39;</span><span class="p">]</span>
     <span class="p">},</span>
     <span class="s1">&#39;RF&#39;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
-        <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>         <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
         <span class="s1">&#39;modelo__min_samples_split&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
-        <span class="s1">&#39;modelo__max_features&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="s1">&#39;sqrt&#39;</span><span class="p">,</span> <span class="s1">&#39;log2&#39;</span><span class="p">]</span>
+        <span class="s1">&#39;modelo__max_features&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="s1">&#39;sqrt&#39;</span><span class="p">,</span> <span class="s1">&#39;log2&#39;</span><span class="p">]</span>
     <span class="p">},</span>
     <span class="s1">&#39;XRF&#39;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
-        <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>         <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
         <span class="s1">&#39;modelo__min_samples_split&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
-        <span class="s1">&#39;modelo__max_features&#39;</span><span class="p">:</span>   <span class="p">[</span><span class="s1">&#39;sqrt&#39;</span><span class="p">,</span> <span class="s1">&#39;log2&#39;</span><span class="p">]</span>
+        <span class="s1">&#39;modelo__max_features&#39;</span><span class="p">:</span>      <span class="p">[</span><span class="s1">&#39;sqrt&#39;</span><span class="p">,</span> <span class="s1">&#39;log2&#39;</span><span class="p">]</span>
     <span class="p">},</span>
     <span class="s1">&#39;XGB&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
         <span class="s1">&#39;modelo__learning_rate&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
         <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__subsample&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__reg_alpha&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__reg_lambda&#39;</span><span class="p">:</span>    <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>
+    <span class="p">},</span>
+    <span class="s1">&#39;LGBM&#39;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;modelo__n_estimators&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__learning_rate&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__max_depth&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s1">&#39;modelo__num_leaves&#39;</span><span class="p">:</span>    <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">63</span><span class="p">],</span>
         <span class="s1">&#39;modelo__subsample&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
         <span class="s1">&#39;modelo__reg_alpha&#39;</span><span class="p">:</span>     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
         <span class="s1">&#39;modelo__reg_lambda&#39;</span><span class="p">:</span>    <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>
@@ -682,7 +795,8 @@ y Random Forest omitia <code class="docutils literal notranslate"><span class="p
     <span class="s1">&#39;SVR&#39;</span><span class="p">:</span>   <span class="n">SVR</span><span class="p">(),</span>
     <span class="s1">&#39;RF&#39;</span><span class="p">:</span>    <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">),</span>
     <span class="s1">&#39;XRF&#39;</span><span class="p">:</span>   <span class="n">ExtraTreesRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">),</span>
-    <span class="s1">&#39;XGB&#39;</span><span class="p">:</span>   <span class="n">XGBRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="s1">&#39;XGB&#39;</span><span class="p">:</span>   <span class="n">XGBRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="s1">&#39;LGBM&#39;</span><span class="p">:</span>  <span class="n">LGBMRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 <span class="p">}</span>
 
 <span class="n">pipelines</span> <span class="o">=</span> <span class="p">{</span>
@@ -707,130 +821,140 @@ y Random Forest omitia <code class="docutils literal notranslate"><span class="p
   RF      :    72 combinaciones x 5-fold =    360 fits
   XRF     :    72 combinaciones x 5-fold =    360 fits
   XGB     :   972 combinaciones x 5-fold =   4860 fits
+  LGBM    :  3888 combinaciones x 5-fold =  19440 fits
 </pre></div>
 </div>
 </div>
 </div>
-</section>
 </section>
 <section id="seccion-5-optimizacion-de-hiperparametros-con-gridsearchcv">
 <h2>Seccion 5 — Optimizacion de hiperparametros con GridSearchCV<a class="headerlink" href="#seccion-5-optimizacion-de-hiperparametros-con-gridsearchcv" title="Permalink to this heading">#</a></h2>
-<section id="id1">
-<h3>Error previo detectado en el codigo original<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
-<p>En el codigo original, el GridSearchCV se ejecutaba correctamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code>,
-pero inmediatamente despues se usaba <code class="docutils literal notranslate"><span class="pre">X_test</span></code> como criterio de seleccion de modelos
-(umbral R2 &gt;= 0.8). Esto convierte al conjunto de prueba en un conjunto de validacion
-implicito, invalidando su rol como evaluador independiente.</p>
-<p>Adicionalmente, el <code class="docutils literal notranslate"><span class="pre">cross_val_score</span></code> en la funcion <code class="docutils literal notranslate"><span class="pre">evaluate_model</span></code> original se
-ejecutaba sobre el dataset completo <code class="docutils literal notranslate"><span class="pre">X</span></code> (incluyendo el test set), lo cual constituye
-data leakage critico en la estimacion de generalizacion.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Codigo original (problematico) — leakage doble</span>
-<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">r2</span> <span class="o">&gt;=</span> <span class="mf">0.8</span><span class="p">:</span>                          <span class="c1"># X_test decide que modelos pasan</span>
-    <span class="n">best_score_models</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span>    <span class="c1"># Contamina la evaluacion final</span>
-
-<span class="c1"># Y luego...</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>  <span class="c1"># CV sobre todo el dataset</span>
-</pre></div>
-</div>
+<p>La busqueda de hiperparametros se realiza mediante <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> con validacion cruzada
+de 5 folds (<code class="docutils literal notranslate"><span class="pre">KFold</span></code>, shuffle=True), aplicada <strong>exclusivamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code></strong>. La metrica
+de optimizacion es <strong>MSE</strong> (<code class="docutils literal notranslate"><span class="pre">neg_mean_squared_error</span></code>). El conjunto de prueba permanece
+completamente oculto durante esta etapa.</p>
+<section id="criterio-de-seleccion-para-el-ensemble">
+<h3>Criterio de seleccion para el ensemble<a class="headerlink" href="#criterio-de-seleccion-para-el-ensemble" title="Permalink to this heading">#</a></h3>
+<p>Se seleccionan como modelos base aquellos con <strong>R²_CV ≥ 0.75</strong> (RF, XRF, XGB, LGBM).
+Adicionalmente, se incluye <strong>KNN</strong> como modelo complementario dado que su mecanismo
+de prediccion por distancia es fundamentalmente distinto al de los metodos basados
+en arboles, aportando diversidad algoritmica al ensemble. La literatura especializada
+en metodos de stacking <em>(Wolpert, 1992; Breiman, 1996)</em> respalda la inclusion de
+modelos complementarios aunque su rendimiento individual sea inferior al umbral,
+siempre que sus errores no esten correlacionados con los de los modelos principales.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mejores_params</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="n">mejores_pipelines</span> <span class="o">=</span> <span class="p">{}</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mejores_params</span>        <span class="o">=</span> <span class="p">{}</span>
+<span class="n">mejores_pipelines</span>     <span class="o">=</span> <span class="p">{}</span>
 <span class="n">tiempos_entrenamiento</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="n">resultados_cv_lista</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">resultados_cv_lista</span>   <span class="o">=</span> <span class="p">[]</span>
 
-<span class="n">UMBRAL_R2_CV</span> <span class="o">=</span> <span class="mf">0.75</span>
+<span class="n">UMBRAL_R2_CV</span>     <span class="o">=</span> <span class="mf">0.75</span>
 <span class="n">r2_cv_por_modelo</span> <span class="o">=</span> <span class="p">{}</span>
 
 <span class="n">kf</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Iniciando GridSearchCV (Multi-metric)...&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Modelo&#39;</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;MAE-CV&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;Std-CV&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;R2-CV&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;Tiempo&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Modelo&#39;</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;MSE-CV&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;Std-CV&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;RMSE-CV&#39;</span><span class="si">:</span><span class="s2">&gt;9</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;R2-CV&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;Tiempo&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">75</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">pipeline</span> <span class="ow">in</span> <span class="n">pipelines</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    
+
     <span class="n">grid</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span>
         <span class="n">estimator</span><span class="o">=</span><span class="n">pipeline</span><span class="p">,</span>
         <span class="n">param_grid</span><span class="o">=</span><span class="n">param_grids</span><span class="p">[</span><span class="n">nombre</span><span class="p">],</span>
         <span class="n">cv</span><span class="o">=</span><span class="n">kf</span><span class="p">,</span>
-        <span class="n">scoring</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;MAE&#39;</span><span class="p">:</span> <span class="s1">&#39;neg_mean_absolute_error&#39;</span><span class="p">,</span> <span class="s1">&#39;R2&#39;</span><span class="p">:</span> <span class="s1">&#39;r2&#39;</span><span class="p">},</span>
-        <span class="n">refit</span><span class="o">=</span><span class="s1">&#39;MAE&#39;</span><span class="p">,</span>
+        <span class="n">scoring</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;MSE&#39;</span><span class="p">:</span> <span class="s1">&#39;neg_mean_squared_error&#39;</span><span class="p">,</span> <span class="s1">&#39;R2&#39;</span><span class="p">:</span> <span class="s1">&#39;r2&#39;</span><span class="p">},</span>
+        <span class="n">refit</span><span class="o">=</span><span class="s1">&#39;MSE&#39;</span><span class="p">,</span>
         <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span>
     <span class="p">)</span>
-    
+
     <span class="n">grid</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
     <span class="n">duracion</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
-    
-    <span class="n">best_idx</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_index_</span>
-    <span class="n">mae_media</span> <span class="o">=</span> <span class="o">-</span><span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;mean_test_MAE&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
-    <span class="n">mae_std</span>   <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;std_test_MAE&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
-    <span class="n">r2_media</span>  <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;mean_test_R2&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
-    
-    <span class="n">r2_cv_por_modelo</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span> <span class="o">=</span> <span class="n">r2_media</span>
-    
-    <span class="n">mejores_params</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_params_</span>
-    <span class="n">mejores_pipelines</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_estimator_</span>
+
+    <span class="n">best_idx</span>  <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_index_</span>
+    <span class="n">mse_media</span> <span class="o">=</span> <span class="o">-</span><span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;mean_test_MSE&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
+    <span class="n">mse_std</span>   <span class="o">=</span>  <span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;std_test_MSE&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
+    <span class="n">rmse_cv</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mse_media</span><span class="p">)</span>
+    <span class="n">r2_media</span>  <span class="o">=</span>  <span class="n">grid</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s1">&#39;mean_test_R2&#39;</span><span class="p">][</span><span class="n">best_idx</span><span class="p">]</span>
+
+    <span class="n">r2_cv_por_modelo</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span>      <span class="o">=</span> <span class="n">r2_media</span>
+    <span class="n">mejores_params</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span>        <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_params_</span>
+    <span class="n">mejores_pipelines</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span>     <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">best_estimator_</span>
     <span class="n">tiempos_entrenamiento</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">duracion</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    
+
     <span class="n">resultados_cv_lista</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-        <span class="s1">&#39;Modelo&#39;</span><span class="p">:</span> <span class="n">nombre</span><span class="p">,</span>
-        <span class="s1">&#39;MAE_CV_media&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">mae_media</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-        <span class="s1">&#39;MAE_CV_std&#39;</span><span class="p">:</span>   <span class="nb">round</span><span class="p">(</span><span class="n">mae_std</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-        <span class="s1">&#39;R2_CV_media&#39;</span><span class="p">:</span>  <span class="nb">round</span><span class="p">(</span><span class="n">r2_media</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
-        <span class="s1">&#39;Tiempo_s&#39;</span><span class="p">:</span>     <span class="nb">round</span><span class="p">(</span><span class="n">duracion</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="s1">&#39;Modelo&#39;</span><span class="p">:</span>       <span class="n">nombre</span><span class="p">,</span>
+        <span class="s1">&#39;MSE_CV_media&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">mse_media</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s1">&#39;MSE_CV_std&#39;</span><span class="p">:</span>   <span class="nb">round</span><span class="p">(</span><span class="n">mse_std</span><span class="p">,</span>   <span class="mi">2</span><span class="p">),</span>
+        <span class="s1">&#39;RMSE_CV&#39;</span><span class="p">:</span>      <span class="nb">round</span><span class="p">(</span><span class="n">rmse_cv</span><span class="p">,</span>   <span class="mi">2</span><span class="p">),</span>
+        <span class="s1">&#39;R2_CV_media&#39;</span><span class="p">:</span>  <span class="nb">round</span><span class="p">(</span><span class="n">r2_media</span><span class="p">,</span>  <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">&#39;Tiempo_s&#39;</span><span class="p">:</span>     <span class="nb">round</span><span class="p">(</span><span class="n">duracion</span><span class="p">,</span>  <span class="mi">2</span><span class="p">)</span>
     <span class="p">})</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">mae_media</span><span class="si">:</span><span class="s2">&gt;10.1f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">mae_std</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r2_media</span><span class="si">:</span><span class="s2">&gt;8.4f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">duracion</span><span class="si">:</span><span class="s2">&gt;7.2f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">mse_media</span><span class="si">:</span><span class="s2">&gt;10.0f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">mse_std</span><span class="si">:</span><span class="s2">&gt;8.0f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">rmse_cv</span><span class="si">:</span><span class="s2">&gt;9.1f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r2_media</span><span class="si">:</span><span class="s2">&gt;8.4f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">duracion</span><span class="si">:</span><span class="s2">&gt;7.2f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
 
 <span class="n">df_cv</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resultados_cv_lista</span><span class="p">)</span>
 <span class="n">df_cv</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;01_validacion_cruzada.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">75</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
+<span class="c1"># ── Seleccion para ensemble ───────────────────────────────────────</span>
+<span class="c1"># Se seleccionan modelos con R2_CV &gt;= UMBRAL_R2_CV como bases principales.</span>
+<span class="c1"># KNN se incluye adicionalmente como modelo complementario: su mecanismo de</span>
+<span class="c1"># prediccion por distancia es fundamentalmente distinto al de los metodos basados</span>
+<span class="c1"># en arboles, aportando diversidad algorítmica al ensemble (Wolpert, 1992; Breiman, 1996).</span>
+<span class="n">modelos_por_rendimiento</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">nombre</span> <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">r2</span> <span class="ow">in</span> <span class="n">r2_cv_por_modelo</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">r2</span> <span class="o">&gt;=</span> <span class="n">UMBRAL_R2_CV</span>
+<span class="p">]</span>
 
-<span class="n">modelos_para_ensemble</span> <span class="o">=</span> <span class="p">[</span><span class="n">nombre</span> <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">r2</span> <span class="ow">in</span> <span class="n">r2_cv_por_modelo</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">r2</span> <span class="o">&gt;=</span> <span class="n">UMBRAL_R2_CV</span><span class="p">]</span>
+<span class="k">if</span> <span class="s1">&#39;KNN&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">modelos_por_rendimiento</span><span class="p">:</span>
+    <span class="n">modelos_para_ensemble</span> <span class="o">=</span> <span class="n">modelos_por_rendimiento</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;KNN&#39;</span><span class="p">]</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">modelos_para_ensemble</span> <span class="o">=</span> <span class="n">modelos_por_rendimiento</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== SELECCION DE MODELOS PARA ENSEMBLE (basada en CV) ===&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Umbral R2_CV: </span><span class="si">{</span><span class="n">UMBRAL_R2_CV</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Umbral R2_CV : </span><span class="si">{</span><span class="n">UMBRAL_R2_CV</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  R2_CV por modelo:&quot;</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">r2</span> <span class="ow">in</span> <span class="n">r2_cv_por_modelo</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">seleccionado</span> <span class="o">=</span> <span class="s2">&quot;SELECCIONADO&quot;</span> <span class="k">if</span> <span class="n">r2</span> <span class="o">&gt;=</span> <span class="n">UMBRAL_R2_CV</span> <span class="k">else</span> <span class="s2">&quot;EXCLUIDO&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}</span><span class="s2">: R2_CV = </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">seleccionado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">seleccionado</span> <span class="o">=</span> <span class="s2">&quot;SELECCIONADO&quot;</span> <span class="k">if</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="n">modelos_para_ensemble</span> <span class="k">else</span> <span class="s2">&quot;EXCLUIDO&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}</span><span class="s2">: R2_CV = </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  -&gt; </span><span class="si">{</span><span class="n">seleccionado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Modelos que pasan al ensemble: </span><span class="si">{</span><span class="n">modelos_para_ensemble</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">modelos_para_ensemble</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;modelos_para_ensemble.pkl&#39;</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Archivo guardado: modelos_para_ensemble.pkl&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Archivo guardado: modelos_para_ensemble.pkl&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iniciando GridSearchCV (Multi-metric)...
-Modelo     |     MAE-CV |   Std-CV |    R2-CV |   Tiempo
------------------------------------------------------------------
-Ridge      |     4713.3 |    431.9 |   0.3472 |    5.76s
-KNN        |     3175.5 |    312.4 |   0.5909 |    0.28s
-SVR        |     4993.5 |    157.1 |   0.2386 |    3.42s
-RF         |     2690.7 |    253.3 |   0.7506 |   13.16s
-XRF        |     2524.2 |    379.9 |   0.7592 |   10.02s
-XGB        |     1967.0 |    139.2 |   0.8430 |  137.31s
------------------------------------------------------------------
+Modelo     |     MSE-CV |   Std-CV |   RMSE-CV |    R2-CV |   Tiempo
+---------------------------------------------------------------------------
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ridge      |   36741793 |  4453468 |    6061.5 |   0.3469 |    6.56s
+KNN        |   23029782 |  4771247 |    4798.9 |   0.5952 |    0.54s
+SVR        |   42445585 |  2032322 |    6515.0 |   0.2386 |    3.95s
+RF         |   14071523 |  2941412 |    3751.2 |   0.7509 |   13.61s
+XRF        |   13640079 |  3421090 |    3693.2 |   0.7592 |    9.67s
+XGB        |    7881739 |  2214047 |    2807.4 |   0.8574 |  132.00s
+LGBM       |    9807987 |  2709256 |    3131.8 |   0.8222 |  744.05s
+---------------------------------------------------------------------------
 
 === SELECCION DE MODELOS PARA ENSEMBLE (basada en CV) ===
-  Umbral R2_CV: 0.75
+  Umbral R2_CV : 0.75
   R2_CV por modelo:
-    Ridge : R2_CV = 0.3472  EXCLUIDO
-    KNN   : R2_CV = 0.5909  EXCLUIDO
-    SVR   : R2_CV = 0.2386  EXCLUIDO
-    RF    : R2_CV = 0.7506  SELECCIONADO
-    XRF   : R2_CV = 0.7592  SELECCIONADO
-    XGB   : R2_CV = 0.8430  SELECCIONADO
+    Ridge : R2_CV = 0.3469  -&gt; EXCLUIDO
+    KNN   : R2_CV = 0.5952  -&gt; SELECCIONADO
+    SVR   : R2_CV = 0.2386  -&gt; EXCLUIDO
+    RF    : R2_CV = 0.7509  -&gt; SELECCIONADO
+    XRF   : R2_CV = 0.7592  -&gt; SELECCIONADO
+    XGB   : R2_CV = 0.8574  -&gt; SELECCIONADO
+    LGBM  : R2_CV = 0.8222  -&gt; SELECCIONADO
 
-  Modelos que pasan al ensemble: [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;]
-
+  Modelos que pasan al ensemble: [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;KNN&#39;]
   Archivo guardado: modelos_para_ensemble.pkl
 </pre></div>
 </div>
@@ -840,21 +964,23 @@ XGB        |     1967.0 |    139.2 |   0.8430 |  137.31s
 </section>
 <section id="seccion-6-evaluacion-final-sobre-el-conjunto-de-prueba">
 <h2>Seccion 6 — Evaluacion final sobre el conjunto de prueba<a class="headerlink" href="#seccion-6-evaluacion-final-sobre-el-conjunto-de-prueba" title="Permalink to this heading">#</a></h2>
-<p>Cada pipeline optimizado se evalua <strong>una unica vez</strong> sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>. Esta
-evaluacion es la que se reporta en el paper como rendimiento del modelo.
-No se vuelve a realizar ninguna decision de seleccion o ajuste basada en
-estos resultados para evitar data leakage de test.</p>
-<p>La seleccion de modelos candidatos para el notebook de ensemble
-(05_Ensemble.ipynb) se basa en el MAE de validacion cruzada sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code>,
-no en el rendimiento sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.</p>
+<p>Cada pipeline optimizado se evalua <strong>una unica vez</strong> sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>. Esta evaluacion
+es la que se reporta en el paper como rendimiento del modelo. No se realiza ninguna
+decision de seleccion o ajuste basada en estos resultados, preservando la integridad
+del conjunto de prueba como evaluador independiente.</p>
+<p>La seleccion de modelos candidatos para el ensemble (<code class="docutils literal notranslate"><span class="pre">05_Ensemble.ipynb</span></code>) se basa
+en el R²_CV obtenido sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code>, no en el rendimiento sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.</p>
+<p>Para cada modelo se genera un diagnostico completo de tres paneles (scatter, residuos
+y curva de aprendizaje) y se exportan las predicciones individuales en CSV.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">modelos_para_ensemble</span> <span class="o">=</span> <span class="n">joblib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;modelos_para_ensemble.pkl&#39;</span><span class="p">))</span>
 
 <span class="n">pipelines_ensemble</span> <span class="o">=</span> <span class="p">{</span><span class="n">nombre</span><span class="p">:</span> <span class="n">mejores_pipelines</span><span class="p">[</span><span class="n">nombre</span><span class="p">]</span> <span class="k">for</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="n">modelos_para_ensemble</span> <span class="k">if</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="n">mejores_pipelines</span><span class="p">}</span>
 
-<span class="n">todas_metricas</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">mejores_modelos</span> <span class="o">=</span> <span class="n">pipelines_ensemble</span>
+<span class="n">todas_metricas</span>                 <span class="o">=</span> <span class="p">[]</span>
+<span class="n">mejores_modelos</span>                <span class="o">=</span> <span class="n">pipelines_ensemble</span>
+<span class="n">resultados_normalidad_residuos</span> <span class="o">=</span> <span class="p">[]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">85</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Modelo&#39;</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;MAE&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;RMSE&#39;</span><span class="si">:</span><span class="s2">&gt;9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;R2&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;MAPE&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;Tiempo&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -868,8 +994,8 @@ no en el rendimiento sobre <code class="docutils literal notranslate"><span clas
     <span class="n">met_test</span>  <span class="o">=</span> <span class="n">calcular_metricas</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_test</span><span class="p">)</span>
     <span class="n">todas_metricas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">met_test</span><span class="p">)</span>
 
-    <span class="n">gap_r2</span> <span class="o">=</span> <span class="n">met_train</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">met_test</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span>
-    <span class="n">tiempo_ejec</span> <span class="o">=</span> <span class="n">tiempos_entrenamiento</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> 
+    <span class="n">gap_r2</span>      <span class="o">=</span> <span class="n">met_train</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">met_test</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span>
+    <span class="n">tiempo_ejec</span> <span class="o">=</span> <span class="n">tiempos_entrenamiento</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 
     <span class="n">indicador_ensemble</span> <span class="o">=</span> <span class="s2">&quot; [ENSEMBLE]&quot;</span> <span class="k">if</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="n">modelos_para_ensemble</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
 
@@ -878,23 +1004,28 @@ no en el rendimiento sobre <code class="docutils literal notranslate"><span clas
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;(train)&#39;</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">met_train</span><span class="p">[</span><span class="s1">&#39;MAE&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">met_train</span><span class="p">[</span><span class="s1">&#39;RMSE&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;9.1f</span><span class="si">}</span><span class="s2"> &quot;</span>
           <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">met_train</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;8.4f</span><span class="si">}</span><span class="s2">  gap_R2=</span><span class="si">{</span><span class="n">gap_r2</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&gt;&gt;&gt; Graficas de </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
-    
-    <span class="n">scatter_predicciones</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_test</span><span class="p">,</span> <span class="n">met_test</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">],</span> <span class="n">nombre</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&gt;&gt;&gt; Diagnostico completo de </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
 
-    <span class="n">plot_residuals</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_test</span><span class="p">,</span> <span class="n">nombre</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="c1"># ── Diagnostico completo: scatter + residuos + curva aprendizaje ──</span>
+    <span class="n">res_norm</span> <span class="o">=</span> <span class="n">plot_modelo_completo</span><span class="p">(</span>
+        <span class="n">nombre</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_test</span><span class="p">,</span> <span class="n">met_test</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">],</span>
+        <span class="n">pipeline</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">nombre</span>
+    <span class="p">)</span>
+    <span class="n">resultados_normalidad_residuos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">res_norm</span><span class="p">)</span>
 
-    <span class="n">plot_learning_curve</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">nombre</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-    <span class="n">df_pred</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;y_real&#39;</span><span class="p">:</span> <span class="n">y_test</span><span class="p">,</span> <span class="s1">&#39;y_pred&#39;</span><span class="p">:</span> <span class="n">y_pred_test</span><span class="p">,</span>
+    <span class="n">df_pred</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;y_real&#39;</span><span class="p">:</span>  <span class="n">y_test</span><span class="p">,</span>
+                            <span class="s1">&#39;y_pred&#39;</span><span class="p">:</span>  <span class="n">y_pred_test</span><span class="p">,</span>
                             <span class="s1">&#39;residuo&#39;</span><span class="p">:</span> <span class="n">y_test</span> <span class="o">-</span> <span class="n">y_pred_test</span><span class="p">})</span>
     <span class="n">df_pred</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;predicciones_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.csv&#39;</span><span class="p">))</span>
     <span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;pipeline_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.pkl&#39;</span><span class="p">))</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">85</span><span class="p">)</span>
+
+<span class="c1"># ── Exportar tabla consolidada de normalidad de residuos ─────────</span>
+<span class="n">df_normalidad_res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resultados_normalidad_residuos</span><span class="p">)</span>
+<span class="n">df_normalidad_res</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;05_normalidad_residuos.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Tabla de normalidad de residuos guardada -&gt; 03_Modelos_ML/05_normalidad_residuos.csv&quot;</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Modelos seleccionados para ensemble (basado en R2_CV &gt;= </span><span class="si">{</span><span class="n">UMBRAL_R2_CV</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">mejores_modelos</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
@@ -904,88 +1035,113 @@ no en el rendimiento sobre <code class="docutils literal notranslate"><span clas
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=====================================================================================
 Modelo          MAE      RMSE       R2     MAPE     Tiempo
 -------------------------------------------------------------------------------------
-  Ridge      4131.9    5340.3   0.4649   15.57%     5.76s
-  (train)    4488.1    5782.4   0.4142  gap_R2=-0.0507
+  Ridge      4067.9    5285.8   0.4758   15.37%     6.56s
+  (train)    4480.1    5774.2   0.4159  gap_R2=-0.0599
 
-&gt;&gt;&gt; Graficas de Ridge...
+&gt;&gt;&gt; Diagnostico completo de Ridge...
+
+  Tests de normalidad de residuos — Ridge:
+    Shapiro-Wilk       : W  = 0.9905,  p = 6.5826e-01
+    D&#39;Agostino-Pearson : K2 = 0.4215,  p = 8.0997e-01
+    H0 normalidad residuos (α = 0.05): NO RECHAZADA
 </pre></div>
 </div>
-<img alt="_images/4c0a8db0fe7b7bf0014088f50b26f3eb493d1fcad951ac576545083a405abb61.png" src="_images/4c0a8db0fe7b7bf0014088f50b26f3eb493d1fcad951ac576545083a405abb61.png" />
-<img alt="_images/2d6fa6c9f84e089f5792ee651acaae463d7378cb7425e3580f8a6364d06ae838.png" src="_images/2d6fa6c9f84e089f5792ee651acaae463d7378cb7425e3580f8a6364d06ae838.png" />
-<img alt="_images/e1204014156a5a5c85be600b3fc8d1dca8c0cd1523607f9d60cac2c7d68f5587.png" src="_images/e1204014156a5a5c85be600b3fc8d1dca8c0cd1523607f9d60cac2c7d68f5587.png" />
+<img alt="_images/2e9ee85da6e193906b7ffe921368d6294f981e0010dd90fdc16d0ec90c9e4876.png" src="_images/2e9ee85da6e193906b7ffe921368d6294f981e0010dd90fdc16d0ec90c9e4876.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
-  KNN        2303.5    3159.9   0.8126    8.29%     0.28s
-  (train)     173.2     589.5   0.9939  gap_R2=+0.1813
+  KNN      [ENSEMBLE]   2578.1    3553.5   0.7631    9.39%     0.54s
+  (train)     172.4     572.8   0.9943  gap_R2=+0.2312
 
-&gt;&gt;&gt; Graficas de KNN...
+&gt;&gt;&gt; Diagnostico completo de KNN...
+
+  Tests de normalidad de residuos — KNN:
+    Shapiro-Wilk       : W  = 0.9324,  p = 3.5447e-05
+    D&#39;Agostino-Pearson : K2 = 22.3676,  p = 1.3898e-05
+    H0 normalidad residuos (α = 0.05): RECHAZADA
 </pre></div>
 </div>
-<img alt="_images/6d88170d543e92aabd792b42b4ca7fd031447a2924dab9eb9eb76862701bd65e.png" src="_images/6d88170d543e92aabd792b42b4ca7fd031447a2924dab9eb9eb76862701bd65e.png" />
-<img alt="_images/cce3a67d12432532d4c9c6c066d0d0319535093efd7a48e4a8131dff03cfd3cb.png" src="_images/cce3a67d12432532d4c9c6c066d0d0319535093efd7a48e4a8131dff03cfd3cb.png" />
-<img alt="_images/193304817256d518ab12aeefea8631c2f8d2b886fcbef1567769507d338c544f.png" src="_images/193304817256d518ab12aeefea8631c2f8d2b886fcbef1567769507d338c544f.png" />
+<img alt="_images/f741875f040d5fc7b8c4fb1f1625f05d367299e4736b379de21ba72356a7b604.png" src="_images/f741875f040d5fc7b8c4fb1f1625f05d367299e4736b379de21ba72356a7b604.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
-  SVR        4595.1    5925.7   0.3412   17.37%     3.42s
+  SVR        4595.1    5925.7   0.3412   17.37%     3.95s
   (train)    4728.8    6263.9   0.3126  gap_R2=-0.0286
 
-&gt;&gt;&gt; Graficas de SVR...
-</pre></div>
-</div>
-<img alt="_images/8a7f1acd5eecf4dde49fea09a406b6d306fcea430d75afb7e8b23d6c9fbdcf4f.png" src="_images/8a7f1acd5eecf4dde49fea09a406b6d306fcea430d75afb7e8b23d6c9fbdcf4f.png" />
-<img alt="_images/12456286691a018b9c5059b80b1c0b4c91eb40d0084178d888d4517af4e3655f.png" src="_images/12456286691a018b9c5059b80b1c0b4c91eb40d0084178d888d4517af4e3655f.png" />
-<img alt="_images/cf4e960257b9ece5c96d67136c5d94c8267eb92dc9983d55862322e3a0321558.png" src="_images/cf4e960257b9ece5c96d67136c5d94c8267eb92dc9983d55862322e3a0321558.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
-  RF       [ENSEMBLE]   2008.5    2878.1   0.8446    7.21%    13.16s
-  (train)     980.5    1340.4   0.9685  gap_R2=+0.1239
+&gt;&gt;&gt; Diagnostico completo de SVR...
 
-&gt;&gt;&gt; Graficas de RF...
+  Tests de normalidad de residuos — SVR:
+    Shapiro-Wilk       : W  = 0.9828,  p = 1.7653e-01
+    D&#39;Agostino-Pearson : K2 = 0.4321,  p = 8.0568e-01
+    H0 normalidad residuos (α = 0.05): NO RECHAZADA
 </pre></div>
 </div>
-<img alt="_images/9df3c4dc8f9d4680e865af249a925f7040b895f752e30b85f197d6c0543c7429.png" src="_images/9df3c4dc8f9d4680e865af249a925f7040b895f752e30b85f197d6c0543c7429.png" />
-<img alt="_images/33f6d0f91029f419caf0fb56aa28d79a5c46fa20a163657b4ed77d000d97f4dd.png" src="_images/33f6d0f91029f419caf0fb56aa28d79a5c46fa20a163657b4ed77d000d97f4dd.png" />
-<img alt="_images/cde65e57c23e6b6456fd307854623366cef7082ccc22bb742fd670d1299ce8d9.png" src="_images/cde65e57c23e6b6456fd307854623366cef7082ccc22bb742fd670d1299ce8d9.png" />
+<img alt="_images/f07454f2a9deec04d42dae51e3217678458711bd7efa9b352fff3d96f6edb4d6.png" src="_images/f07454f2a9deec04d42dae51e3217678458711bd7efa9b352fff3d96f6edb4d6.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
-  XRF      [ENSEMBLE]   2015.4    2853.7   0.8472    7.55%    10.02s
+  RF       [ENSEMBLE]   2011.1    2890.1   0.8433    7.25%    13.61s
+  (train)     983.4    1347.1   0.9682  gap_R2=+0.1249
+
+&gt;&gt;&gt; Diagnostico completo de RF...
+
+  Tests de normalidad de residuos — RF:
+    Shapiro-Wilk       : W  = 0.9444,  p = 2.0132e-04
+    D&#39;Agostino-Pearson : K2 = 12.6970,  p = 1.7494e-03
+    H0 normalidad residuos (α = 0.05): RECHAZADA
+</pre></div>
+</div>
+<img alt="_images/b611c2ba70611aca2463bf30a466d95c47f748b4c2a697d4e11ce73e2eb594ed.png" src="_images/b611c2ba70611aca2463bf30a466d95c47f748b4c2a697d4e11ce73e2eb594ed.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
+  XRF      [ENSEMBLE]   2015.4    2853.7   0.8472    7.55%     9.67s
   (train)     200.6     575.9   0.9942  gap_R2=+0.1470
 
-&gt;&gt;&gt; Graficas de XRF...
+&gt;&gt;&gt; Diagnostico completo de XRF...
+
+  Tests de normalidad de residuos — XRF:
+    Shapiro-Wilk       : W  = 0.9551,  p = 1.1071e-03
+    D&#39;Agostino-Pearson : K2 = 12.9981,  p = 1.5049e-03
+    H0 normalidad residuos (α = 0.05): RECHAZADA
 </pre></div>
 </div>
-<img alt="_images/d7508b3cd9aa9ba90fb27f58d4f6fa69233a442c7b1b2e85f57daf62571573da.png" src="_images/d7508b3cd9aa9ba90fb27f58d4f6fa69233a442c7b1b2e85f57daf62571573da.png" />
-<img alt="_images/e64624ec8c4dd1ed9b2953d2180d10278eebd2503052e640802782e32e5afc78.png" src="_images/e64624ec8c4dd1ed9b2953d2180d10278eebd2503052e640802782e32e5afc78.png" />
-<img alt="_images/a7225ac3d7cf6e161584ce9a06cd69caccdce9d524ad8e7a5e6d65bd44f11a19.png" src="_images/a7225ac3d7cf6e161584ce9a06cd69caccdce9d524ad8e7a5e6d65bd44f11a19.png" />
+<img alt="_images/27c43c15fcef10b5b97a657dabadee2c99904131348beb15a4ac9f12274b9bc2.png" src="_images/27c43c15fcef10b5b97a657dabadee2c99904131348beb15a4ac9f12274b9bc2.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
-  XGB      [ENSEMBLE]   1745.9    2299.7   0.9008    6.37%   137.31s
-  (train)     290.1     608.7   0.9935  gap_R2=+0.0927
+  XGB      [ENSEMBLE]   1665.5    2157.9   0.9126    6.18%   132.00s
+  (train)     601.2     868.2   0.9868  gap_R2=+0.0742
 
-&gt;&gt;&gt; Graficas de XGB...
+&gt;&gt;&gt; Diagnostico completo de XGB...
+
+  Tests de normalidad de residuos — XGB:
+    Shapiro-Wilk       : W  = 0.9891,  p = 5.3671e-01
+    D&#39;Agostino-Pearson : K2 = 2.6730,  p = 2.6276e-01
+    H0 normalidad residuos (α = 0.05): NO RECHAZADA
 </pre></div>
 </div>
-<img alt="_images/641821435f98330ea6af6cae9744e36f98be389d423234f885c73bd0fe5db31c.png" src="_images/641821435f98330ea6af6cae9744e36f98be389d423234f885c73bd0fe5db31c.png" />
-<img alt="_images/a968bf4e95d1e1f9f805d24dfed2435f9b43bb91adc2a1099af60ddec3d9e7dd.png" src="_images/a968bf4e95d1e1f9f805d24dfed2435f9b43bb91adc2a1099af60ddec3d9e7dd.png" />
-<img alt="_images/801aeaf8f20c2cd972a07e463215e9b96fbe428be22ffe04e0f584dedb170f8f.png" src="_images/801aeaf8f20c2cd972a07e463215e9b96fbe428be22ffe04e0f584dedb170f8f.png" />
+<img alt="_images/5dd0022cd195ca379dd6fb03984a4588071950e0201ad2e301b165c1c1fe5c98.png" src="_images/5dd0022cd195ca379dd6fb03984a4588071950e0201ad2e301b165c1c1fe5c98.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
+  LGBM     [ENSEMBLE]   1783.5    2311.1   0.8998    6.36%   744.05s
+  (train)     552.6     823.2   0.9881  gap_R2=+0.0883
+
+&gt;&gt;&gt; Diagnostico completo de LGBM...
+
+  Tests de normalidad de residuos — LGBM:
+    Shapiro-Wilk       : W  = 0.9823,  p = 1.6273e-01
+    D&#39;Agostino-Pearson : K2 = 5.4050,  p = 6.7036e-02
+    H0 normalidad residuos (α = 0.05): NO RECHAZADA
+</pre></div>
+</div>
+<img alt="_images/e196b8a4315bc56c44ae0b3e1ab2001e8d40e9ceb9e4a5e7b48ee9fdfe263402.png" src="_images/e196b8a4315bc56c44ae0b3e1ab2001e8d40e9ceb9e4a5e7b48ee9fdfe263402.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------------
 
-Modelos seleccionados para ensemble (basado en R2_CV &gt;= 0.75): [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;]
+Tabla de normalidad de residuos guardada -&gt; 03_Modelos_ML/05_normalidad_residuos.csv
+
+Modelos seleccionados para ensemble (basado en R2_CV &gt;= 0.75): [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;KNN&#39;]
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="seccion-7-validacion-cruzada-interna-sobre-x-train">
-<h2>Seccion 7 — Validacion cruzada interna sobre X_train<a class="headerlink" href="#seccion-7-validacion-cruzada-interna-sobre-x-train" title="Permalink to this heading">#</a></h2>
-<section id="id2">
-<h3>Error previo detectado en el codigo original<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h3>
-<p>En el codigo original, la funcion <code class="docutils literal notranslate"><span class="pre">evaluate_model</span></code> aplicaba <code class="docutils literal notranslate"><span class="pre">cross_val_score</span></code>
-sobre el dataset completo <code class="docutils literal notranslate"><span class="pre">X</span></code>, que incluia observaciones del conjunto de prueba.
-Esto contamina la estimacion de generalizacion: el modelo ‘ve’ indirectamente
-los datos de test durante la validacion cruzada, produciendo estimaciones
-artificialmente optimistas.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Codigo original (problematico)</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span>    <span class="c1"># X contiene train + test</span>
-                          <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;r2&#39;</span><span class="p">,</span>
-                          <span class="n">cv</span><span class="o">=</span><span class="n">RepeatedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n_repeats</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
-</pre></div>
-</div>
+<section id="seccion-7-validacion-cruzada-sobre-x-train-verificacion-post-optimizacion">
+<h2>Seccion 7 — Validacion cruzada sobre X_train (Verificacion post-optimizacion)<a class="headerlink" href="#seccion-7-validacion-cruzada-sobre-x-train-verificacion-post-optimizacion" title="Permalink to this heading">#</a></h2>
+<p>Como verificacion adicional, se recalcula el MAE y R² en validacion cruzada (5-fold)
+sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code> para cada pipeline ya optimizado. Esto permite confirmar que los valores
+reportados por <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> son consistentes y que ningun modelo presenta un
+comportamiento anomalo tras la seleccion de hiperparametros.</p>
+<p>Todo el calculo se realiza <strong>exclusivamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code></strong>, sin contacto con <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== VALIDACION CRUZADA (5-fold, solo X_train) ===&quot;</span><span class="p">)</span>
@@ -1025,25 +1181,29 @@ artificialmente optimistas.</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== VALIDACION CRUZADA (5-fold, solo X_train) ===
 Modelo       MAE-CV (media)   MAE-CV (std)   R2-CV (media)
 ------------------------------------------------------------
-  Ridge            4713.3          431.9          0.3472
-  KNN              3175.5          312.4          0.5909
+  Ridge            4718.7          450.0          0.3469
+  KNN              3253.6          413.8          0.5952
   SVR              4993.5          157.1          0.2386
-  RF               2690.7          253.3          0.7506
+  RF               2701.6          259.0          0.7509
   XRF              2524.2          379.9          0.7592
-  XGB              1967.0          139.2          0.8430
+  XGB              2045.4          170.9          0.8574
+  LGBM             2247.4          167.6          0.8222
 ------------------------------------------------------------
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-</section>
 <section id="seccion-8-analisis-de-sobreajuste-gap-train-vs-test">
 <h2>Seccion 8 — Analisis de sobreajuste (gap train vs. test)<a class="headerlink" href="#seccion-8-analisis-de-sobreajuste-gap-train-vs-test" title="Permalink to this heading">#</a></h2>
-<p>Se cuantifica la brecha de rendimiento entre entrenamiento y prueba para cada
-modelo. Un gap de R2 superior a 0.10 indica sobreajuste significativo y debe
-documentarse en el paper con la estrategia de mitigacion aplicada (regularizacion
-en Ridge/XGB, o limitacion de profundidad en RF/XRF).</p>
+<p>Se cuantifica la brecha de rendimiento entre entrenamiento y prueba para cada modelo.
+Un gap de R² superior a <strong>0.10</strong> indica sobreajuste significativo y debe documentarse
+en el paper con la estrategia de mitigacion aplicada (regularizacion en XGB/LGBM,
+o limitacion de profundidad en RF/XRF).</p>
+<p><strong>Interpretacion de gaps negativos:</strong> un gap negativo (R²_test &gt; R²_train) es
+consistente con <strong>underfitting</strong>: el modelo carece de capacidad suficiente para
+capturar la variabilidad no lineal del fenomeno, por lo que no llega a sobreajustarse
+a los datos de entrenamiento.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== ANALISIS DE SOBREAJUSTE ===&quot;</span><span class="p">)</span>
@@ -1069,12 +1229,13 @@ en Ridge/XGB, o limitacion de profundidad en RF/XRF).</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== ANALISIS DE SOBREAJUSTE ===
 Modelo       R2_train    R2_test        Gap        Nivel
 -------------------------------------------------------
-  Ridge        0.4142     0.4649    -0.0507         Bajo
-  KNN          0.9939     0.8126    +0.1813         Alto
+  Ridge        0.4159     0.4758    -0.0599         Bajo
+  KNN          0.9943     0.7631    +0.2312         Alto
   SVR          0.3126     0.3412    -0.0286         Bajo
-  RF           0.9685     0.8446    +0.1239         Alto
+  RF           0.9682     0.8433    +0.1249         Alto
   XRF          0.9942     0.8472    +0.1470         Alto
-  XGB          0.9935     0.9008    +0.0927     Moderado
+  XGB          0.9868     0.9126    +0.0742     Moderado
+  LGBM         0.9881     0.8998    +0.0883     Moderado
 -------------------------------------------------------
 </pre></div>
 </div>
@@ -1083,11 +1244,11 @@ Modelo       R2_train    R2_test        Gap        Nivel
 </section>
 <section id="seccion-9-importancia-de-caracteristicas">
 <h2>Seccion 9 — Importancia de caracteristicas<a class="headerlink" href="#seccion-9-importancia-de-caracteristicas" title="Permalink to this heading">#</a></h2>
-<p>Para los modelos basados en arboles (RF, XRF, XGB) se extraen las importancias
-nativas de caracteristicas (<code class="docutils literal notranslate"><span class="pre">feature_importances_</span></code>). Para Ridge se usan los
-coeficientes en valor absoluto. SVR y KNN no disponen de medida nativa de
-importancia, por lo que se omiten en esta seccion; su analisis de importancia
-se realiza mediante SHAP en <code class="docutils literal notranslate"><span class="pre">06_Comparacion_Final.ipynb</span></code>.</p>
+<p>Para los modelos basados en arboles (<strong>RF, XRF, XGB, LGBM</strong>) se extraen las importancias
+nativas de caracteristicas (<code class="docutils literal notranslate"><span class="pre">feature_importances_</span></code>). Para <strong>Ridge</strong> se usan los
+coeficientes en valor absoluto como indicador de relevancia relativa. <strong>SVR</strong> y <strong>KNN</strong>
+no disponen de medida nativa de importancia, por lo que se omiten en esta seccion;
+su analisis de importancia se realizara mediante SHAP en <code class="docutils literal notranslate"><span class="pre">06_Comparacion_Final.ipynb</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feature_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
@@ -1096,7 +1257,8 @@ se realiza mediante SHAP en <code class="docutils literal notranslate"><span cla
     <span class="s1">&#39;Ridge&#39;</span><span class="p">:</span> <span class="s1">&#39;coef&#39;</span><span class="p">,</span>
     <span class="s1">&#39;RF&#39;</span><span class="p">:</span>    <span class="s1">&#39;feature_importances_&#39;</span><span class="p">,</span>
     <span class="s1">&#39;XRF&#39;</span><span class="p">:</span>   <span class="s1">&#39;feature_importances_&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;XGB&#39;</span><span class="p">:</span>   <span class="s1">&#39;feature_importances_&#39;</span>
+    <span class="s1">&#39;XGB&#39;</span><span class="p">:</span>   <span class="s1">&#39;feature_importances_&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;LGBM&#39;</span><span class="p">:</span>  <span class="s1">&#39;feature_importances_&#39;</span>
 <span class="p">}</span>
 
 <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">atributo</span> <span class="ow">in</span> <span class="n">modelos_con_importancia</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -1110,7 +1272,7 @@ se realiza mediante SHAP en <code class="docutils literal notranslate"><span cla
     <span class="k">else</span><span class="p">:</span>
         <span class="n">importancias</span> <span class="o">=</span> <span class="n">estimador</span><span class="o">.</span><span class="n">feature_importances_</span>
 
-    <span class="n">orden</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">importancias</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">orden</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">importancias</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">feats_ord</span> <span class="o">=</span> <span class="p">[</span><span class="n">feature_names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">orden</span><span class="p">]</span>
     <span class="n">imp_ord</span>   <span class="o">=</span> <span class="n">importancias</span><span class="p">[</span><span class="n">orden</span><span class="p">]</span>
 
@@ -1121,6 +1283,7 @@ se realiza mediante SHAP en <code class="docutils literal notranslate"><span cla
     <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Importancia relativa&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
     <span class="n">guardar_figura</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;importancia_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.png&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
     <span class="n">df_imp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;Feature&#39;</span><span class="p">:</span> <span class="n">feats_ord</span><span class="p">,</span> <span class="s1">&#39;Importancia&#39;</span><span class="p">:</span> <span class="n">imp_ord</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)})</span>
     <span class="n">df_imp</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">nombre</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;importancia_</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1">.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1128,24 +1291,28 @@ se realiza mediante SHAP en <code class="docutils literal notranslate"><span cla
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ea69c772c038e1fbdd6909b68e8a3d30cd8fb5a312c7cbe89e323b0874baa03d.png" src="_images/ea69c772c038e1fbdd6909b68e8a3d30cd8fb5a312c7cbe89e323b0874baa03d.png" />
-<img alt="_images/d6bbd2913b795a8480a45e0199da1d47078c31cd21fa9410155f63d8912e314c.png" src="_images/d6bbd2913b795a8480a45e0199da1d47078c31cd21fa9410155f63d8912e314c.png" />
+<img alt="_images/0a435ac71c161eb8bb45e3d7b42700dddaa8de411d6265cad47bf87e1688cd00.png" src="_images/0a435ac71c161eb8bb45e3d7b42700dddaa8de411d6265cad47bf87e1688cd00.png" />
+<img alt="_images/d9aeab05f803a7d547275728db30640164e33e61bd251fddd5bebcd9615bc45b.png" src="_images/d9aeab05f803a7d547275728db30640164e33e61bd251fddd5bebcd9615bc45b.png" />
 <img alt="_images/31084b0b0fe2cbac32ee973b330ebf087a55a289d9a2361405b24d249b6fc742.png" src="_images/31084b0b0fe2cbac32ee973b330ebf087a55a289d9a2361405b24d249b6fc742.png" />
-<img alt="_images/4d4a6fe83396842a194eaf06ce1a361b07c6382894c77ec09af7f86fbf84520e.png" src="_images/4d4a6fe83396842a194eaf06ce1a361b07c6382894c77ec09af7f86fbf84520e.png" />
+<img alt="_images/852efff146e49f9734774c6e2a829dee3e5f55e4d61f1a1e7514b712f29d6e59.png" src="_images/852efff146e49f9734774c6e2a829dee3e5f55e4d61f1a1e7514b712f29d6e59.png" />
+<img alt="_images/a12cb30384986f7431cab05bd5f82c6d023686060cc8f67b53ff6272146d7d54.png" src="_images/a12cb30384986f7431cab05bd5f82c6d023686060cc8f67b53ff6272146d7d54.png" />
 </div>
 </div>
 </section>
 <section id="seccion-10-comparacion-visual-de-modelos-boxplot-cv">
 <h2>Seccion 10 — Comparacion visual de modelos (boxplot CV)<a class="headerlink" href="#seccion-10-comparacion-visual-de-modelos-boxplot-cv" title="Permalink to this heading">#</a></h2>
-<p>Se genera el boxplot de R2 obtenido en validacion cruzada para comparar la
-estabilidad de los modelos. Los puntos superpuestos corresponden al R2 de
-entrenamiento (azul) y prueba (rojo) para cada modelo.</p>
+<p>Se genera el boxplot de R² obtenido en validacion cruzada (5-fold sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code>)
+para comparar la estabilidad de los modelos. Cada caja representa la distribucion
+del R² a traves de los 5 folds. Los puntos superpuestos indican el R² obtenido
+sobre el conjunto de entrenamiento completo (azul) y sobre el conjunto de prueba (rojo),
+permitiendo visualizar simultaneamente el rendimiento y el nivel de sobreajuste
+de cada modelo.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nombres_plot</span>  <span class="o">=</span> <span class="p">[]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nombres_plot</span>   <span class="o">=</span> <span class="p">[]</span>
 <span class="n">distribuciones</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">r2_train_pts</span>  <span class="o">=</span> <span class="p">[]</span>
-<span class="n">r2_test_pts</span>   <span class="o">=</span> <span class="p">[]</span>
+<span class="n">r2_train_pts</span>   <span class="o">=</span> <span class="p">[]</span>
+<span class="n">r2_test_pts</span>    <span class="o">=</span> <span class="p">[]</span>
 
 <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">pipeline</span> <span class="ow">in</span> <span class="n">mejores_pipelines</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">scores_r2</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;r2&#39;</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">kf</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
@@ -1154,9 +1321,9 @@ entrenamiento (azul) y prueba (rojo) para cada modelo.</p>
     <span class="n">r2_train_pts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r2_score</span><span class="p">(</span><span class="n">y_train</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">)))</span>
     <span class="n">r2_test_pts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span>   <span class="n">pipeline</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)))</span>
 
-<span class="n">colores</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="s1">&#39;#D2B48C&#39;</span><span class="p">,</span> <span class="s1">&#39;#B87333&#39;</span><span class="p">,</span> <span class="s1">&#39;#D2691E&#39;</span><span class="p">,</span> <span class="s1">&#39;#8B4513&#39;</span><span class="p">,</span> <span class="s1">&#39;#654321&#39;</span><span class="p">]</span>
+<span class="n">colores</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="s1">&#39;#D2B48C&#39;</span><span class="p">,</span> <span class="s1">&#39;#B87333&#39;</span><span class="p">,</span> <span class="s1">&#39;#D2691E&#39;</span><span class="p">,</span> <span class="s1">&#39;#8B4513&#39;</span><span class="p">,</span> <span class="s1">&#39;#654321&#39;</span><span class="p">,</span> <span class="s1">&#39;#A0522D&#39;</span><span class="p">,</span> <span class="s1">&#39;#DEB887&#39;</span><span class="p">]</span>
 
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">bplot</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">distribuciones</span><span class="p">,</span> <span class="n">tick_labels</span><span class="o">=</span><span class="n">nombres_plot</span><span class="p">,</span> <span class="n">showmeans</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                    <span class="n">patch_artist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">medianprops</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="s1">&#39;linewidth&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
 
@@ -1164,14 +1331,14 @@ entrenamiento (azul) y prueba (rojo) para cada modelo.</p>
     <span class="n">patch</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
 
 <span class="n">posiciones</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nombres_plot</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">posiciones</span><span class="p">,</span> <span class="n">r2_test_pts</span><span class="p">,</span>  <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span>  <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;R2 test&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">posiciones</span><span class="p">,</span> <span class="n">r2_train_pts</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;R2 train&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">posiciones</span><span class="p">,</span> <span class="n">r2_test_pts</span><span class="p">,</span>  <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span>  <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;R² test&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">posiciones</span><span class="p">,</span> <span class="n">r2_train_pts</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;R² train&#39;</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Modelos&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;R2&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Comparacion de Modelos — R2 en CV (5-fold, X_train)&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;R²&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Comparacion de Modelos — R² en CV (5-fold, X_train)&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.80</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Umbral 0.80&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.80</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Umbral R² = 0.80&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
@@ -1183,15 +1350,15 @@ entrenamiento (azul) y prueba (rojo) para cada modelo.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/f8496761b9d1403bcdb51dea69eee0b253a9af6aa308a1f821e2b41387244c44.png" src="_images/f8496761b9d1403bcdb51dea69eee0b253a9af6aa308a1f821e2b41387244c44.png" />
+<img alt="_images/bf3bf8156d5db9efbbdd8aa92629982268efa1d05648fda052a18abb74c08e86.png" src="_images/bf3bf8156d5db9efbbdd8aa92629982268efa1d05648fda052a18abb74c08e86.png" />
 </div>
 </div>
 </section>
 <section id="seccion-11-tabla-consolidada-de-metricas">
 <h2>Seccion 11 — Tabla consolidada de metricas<a class="headerlink" href="#seccion-11-tabla-consolidada-de-metricas" title="Permalink to this heading">#</a></h2>
-<p>Se exporta la tabla de metricas de todos los modelos en test. Esta tabla es la
-que se incorpora directamente al paper en la seccion de resultados. Se ordena
-por MAE ascendente (menor error = mejor modelo).</p>
+<p>Se exporta la tabla de metricas de todos los modelos evaluados sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.
+Esta tabla es la que se incorpora directamente al paper en la seccion de resultados.
+Se ordena por MAE ascendente (menor error = mejor modelo).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_metricas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">todas_metricas</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;MAE&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1219,19 +1386,20 @@ por MAE ascendente (menor error = mejor modelo).</p>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== TABLA DE METRICAS EN TEST (ordenada por MAE) ===
 Modelo     MAE    RMSE     R2  MAPE
-   XGB 1745.87 2299.66 0.9008  6.37
-    RF 2008.51 2878.14 0.8446  7.21
+   XGB 1665.47 2157.91 0.9126  6.18
+  LGBM 1783.50 2311.09 0.8998  6.36
+    RF 2011.14 2890.06 0.8433  7.25
    XRF 2015.42 2853.65 0.8472  7.55
-   KNN 2303.53 3159.94 0.8126  8.29
- Ridge 4131.93 5340.27 0.4649 15.57
+   KNN 2578.12 3553.54 0.7631  9.39
+ Ridge 4067.88 5285.76 0.4758 15.37
    SVR 4595.07 5925.69 0.3412 17.37
 
 Tabla guardada -&gt; 03_Modelos_ML/03_metricas_test.csv
 
-Modelos seleccionados para ensemble (R2_CV &gt;= 0.75): [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;]
+Modelos seleccionados para ensemble (R2_CV &gt;= 0.75): [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;KNN&#39;]
   Archivos guardados:
-    todos_los_pipelines.pkl    -&gt; todos los modelos (6)
-    pipelines_ensemble.pkl     -&gt; solo modelos para ensemble (3)
+    todos_los_pipelines.pkl    -&gt; todos los modelos (7)
+    pipelines_ensemble.pkl     -&gt; solo modelos para ensemble (5)
     modelos_para_ensemble.pkl  -&gt; lista de nombres
 </pre></div>
 </div>
@@ -1240,8 +1408,9 @@ Modelos seleccionados para ensemble (R2_CV &gt;= 0.75): [&#39;RF&#39;, &#39;XRF&
 </section>
 <section id="seccion-12-mejores-hiperparametros-encontrados">
 <h2>Seccion 12 — Mejores hiperparametros encontrados<a class="headerlink" href="#seccion-12-mejores-hiperparametros-encontrados" title="Permalink to this heading">#</a></h2>
-<p>Se exporta la tabla de mejores hiperparametros para reproducibilidad y
-documentacion en el paper (seccion de metodologia).</p>
+<p>Se exporta la tabla de mejores hiperparametros seleccionados por <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code>
+para cada modelo. Esta informacion es necesaria para la reproducibilidad del
+experimento y para su documentacion en la seccion de metodologia del paper.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filas_params</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1259,9 +1428,9 @@ documentacion en el paper (seccion de metodologia).</p>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== MEJORES HIPERPARAMETROS ===
 Modelo            Hiperparametro     Valor
- Ridge             modelo__alpha       0.1
+ Ridge             modelo__alpha      0.01
    KNN            modelo__metric manhattan
-   KNN       modelo__n_neighbors         3
+   KNN       modelo__n_neighbors         5
    KNN           modelo__weights  distance
    SVR                 modelo__C     100.0
    SVR           modelo__epsilon      0.01
@@ -1270,17 +1439,24 @@ Modelo            Hiperparametro     Valor
     RF         modelo__max_depth        20
     RF      modelo__max_features      sqrt
     RF modelo__min_samples_split         2
-    RF      modelo__n_estimators       200
+    RF      modelo__n_estimators       300
    XRF         modelo__max_depth        20
    XRF      modelo__max_features      sqrt
    XRF modelo__min_samples_split         2
    XRF      modelo__n_estimators       300
    XGB     modelo__learning_rate       0.2
-   XGB         modelo__max_depth         5
+   XGB         modelo__max_depth         3
    XGB      modelo__n_estimators       300
-   XGB         modelo__reg_alpha       0.1
-   XGB        modelo__reg_lambda      10.0
-   XGB         modelo__subsample       0.8
+   XGB         modelo__reg_alpha       1.0
+   XGB        modelo__reg_lambda       5.0
+   XGB         modelo__subsample       0.7
+  LGBM     modelo__learning_rate       0.2
+  LGBM         modelo__max_depth         7
+  LGBM      modelo__n_estimators       300
+  LGBM        modelo__num_leaves        15
+  LGBM         modelo__reg_alpha         0
+  LGBM        modelo__reg_lambda      10.0
+  LGBM         modelo__subsample       0.7
 </pre></div>
 </div>
 </div>
@@ -1288,8 +1464,8 @@ Modelo            Hiperparametro     Valor
 </section>
 <section id="seccion-13-reporte-final">
 <h2>Seccion 13 — Reporte final<a class="headerlink" href="#seccion-13-reporte-final" title="Permalink to this heading">#</a></h2>
-<p>Resumen ejecutivo del notebook para verificacion rapida antes de pasar
-al notebook de redes neuronales (<code class="docutils literal notranslate"><span class="pre">04_Redes_Neuronales.ipynb</span></code>).</p>
+<p>Resumen ejecutivo del notebook para verificacion rapida antes de continuar con
+el notebook de redes neuronales (<code class="docutils literal notranslate"><span class="pre">04_Redes_Neuronales.ipynb</span></code>).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mejor_fila</span> <span class="o">=</span> <span class="n">df_metricas</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -1297,14 +1473,14 @@ al notebook de redes neuronales (<code class="docutils literal notranslate"><spa
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;REPORTE FINAL — 03_Modelos_ML&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Modelos evaluados   : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">mejores_pipelines</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Modelos con R2&gt;=0.80: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">mejores_modelos</span><span class="p">)</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">mejores_modelos</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Mejor modelo        : </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Modelos evaluados    : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">mejores_pipelines</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Modelos para ensemble: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">modelos_para_ensemble</span><span class="p">)</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">modelos_para_ensemble</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    (RF, XRF, XGB, LGBM por rendimiento R2_CV &gt;= </span><span class="si">{</span><span class="n">UMBRAL_R2_CV</span><span class="si">}</span><span class="s2"> + KNN como modelo complementario)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Mejor modelo         : </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    MAE  = </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;MAE&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    RMSE = </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;RMSE&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> MPa&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    R2   = </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    MAPE = </span><span class="si">{</span><span class="n">mejor_fila</span><span class="p">[</span><span class="s1">&#39;MAPE&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  Archivos generados:&quot;</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="n">MODELOS</span><span class="p">:</span>
     <span class="n">subdir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">nombre</span><span class="p">)</span>
@@ -1320,21 +1496,22 @@ al notebook de redes neuronales (<code class="docutils literal notranslate"><spa
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=================================================================
 REPORTE FINAL — 03_Modelos_ML
 =================================================================
-  Modelos evaluados   : 6
-  Modelos con R2&gt;=0.80: 3 -&gt; [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;]
-  Mejor modelo        : XGB
-    MAE  = 1745.87 MPa
-    RMSE = 2299.66 MPa
-    R2   = 0.9008
-    MAPE = 6.37%
-
+  Modelos evaluados    : 7
+  Modelos para ensemble: 5 -&gt; [&#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;KNN&#39;]
+    (RF, XRF, XGB, LGBM por rendimiento R2_CV &gt;= 0.75 + KNN como modelo complementario)
+  Mejor modelo         : XGB
+    MAE  = 1665.47 MPa
+    RMSE = 2157.91 MPa
+    R2   = 0.9126
+    MAPE = 6.18%
   Archivos generados:
-    Ridge/  -&gt;  7 archivo(s)
-    KNN/  -&gt;  5 archivo(s)
-    SVR/  -&gt;  5 archivo(s)
-    RF/  -&gt;  7 archivo(s)
-    XRF/  -&gt;  7 archivo(s)
-    XGB/  -&gt;  7 archivo(s)
+    Ridge/  -&gt;  5 archivo(s)
+    KNN/  -&gt;  3 archivo(s)
+    SVR/  -&gt;  3 archivo(s)
+    RF/  -&gt;  5 archivo(s)
+    XRF/  -&gt;  5 archivo(s)
+    XGB/  -&gt;  5 archivo(s)
+    LGBM/  -&gt;  5 archivo(s)
 
 =================================================================
 </pre></div>
@@ -1418,20 +1595,14 @@ REPORTE FINAL — 03_Modelos_ML
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-de-datos">Seccion 2 — Carga de datos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-funcion-de-metricas-y-utilidades">Seccion 3 — Funcion de metricas y utilidades</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-definicion-de-grillas-de-hiperparametros">Seccion 4 — Definicion de grillas de hiperparametros</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-previo-detectado-en-el-codigo-original">Error previo detectado en el codigo original</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-funciones-de-metricas-y-utilidades">Seccion 3 — Funciones de metricas y utilidades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-definicion-de-grillas-de-hiperparametros">Seccion 4 — Definicion de grillas de hiperparametros</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-optimizacion-de-hiperparametros-con-gridsearchcv">Seccion 5 — Optimizacion de hiperparametros con GridSearchCV</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Error previo detectado en el codigo original</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#criterio-de-seleccion-para-el-ensemble">Criterio de seleccion para el ensemble</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-evaluacion-final-sobre-el-conjunto-de-prueba">Seccion 6 — Evaluacion final sobre el conjunto de prueba</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-validacion-cruzada-interna-sobre-x-train">Seccion 7 — Validacion cruzada interna sobre X_train</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Error previo detectado en el codigo original</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-validacion-cruzada-sobre-x-train-verificacion-post-optimizacion">Seccion 7 — Validacion cruzada sobre X_train (Verificacion post-optimizacion)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-analisis-de-sobreajuste-gap-train-vs-test">Seccion 8 — Analisis de sobreajuste (gap train vs. test)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-importancia-de-caracteristicas">Seccion 9 — Importancia de caracteristicas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-comparacion-visual-de-modelos-boxplot-cv">Seccion 10 — Comparacion visual de modelos (boxplot CV)</a></li>

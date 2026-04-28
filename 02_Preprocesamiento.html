@@ -67,7 +67,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="3. Modelos Clasicos de Machine Learning" href="03_Modelos_ML.html" />
-    <link rel="prev" title="1. Analisis Exploratorio de Datos (EDA)" href="01_Eda.html" />
+    <link rel="prev" title="1. Análisis Exploratorio de Datos (EDA)" href="01_Eda.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -159,11 +159,11 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Analisis Exploratorio de Datos (EDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="01_Eda.html">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Preprocesamiento</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04_Redes_Neuronales.html">4. Redes Neuronales Artificiales (ANN)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Metodos de Conjunto (Ensemble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Métodos de Conjunto (Ensemble)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_Comparacion_final.html">6. Comparación Final de Modelos</a></li>
 </ul>
 
@@ -359,28 +359,26 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">Decisiones tomadas con base en el EDA y Revisión Técnica</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda">Decisiones tomadas con base en el EDA</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Seccion 2 — Carga y verificacion de integridad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Seccion 3 - Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Sección 2 — Carga y verificación de integridad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Sección 3 — Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#razon-de-la-inclusion">Razón de la inclusión</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Seccion 3.2 - Validación Estadística de la Ingeniería de Características</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Seccion 4 — Separacion de features y target</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Seccion 5 — Division train/test</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Seccion 6 — Decisión sobre outliers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Seccion 7 — Escalado de variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Seccion 8 — Verificacion del escalado</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Seccion 9 — Analisis del impacto del escalado en variables con ceros</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Seccion 10 — Resumen comparativo del preprocesamiento</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Seccion 11 — Exportacion de todos los artefactos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Seccion 12 — Reporte final del preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Sección 3.2 — Validación Estadística de la Ingeniería de Características</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Sección 4 — Separación de features y target</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Sección 5 — División train/test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Sección 6 — Decisión sobre outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Sección 7 — Escalado de variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Sección 8 — Verificación del escalado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Sección 9 — Análisis del impacto del escalado en variables con ceros</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Sección 10 — Resumen comparativo del preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Sección 10.1 — Validación estadística de la partición (test de Mann-Whitney U)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Sección 11 — Exportación de todos los artefactos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Sección 12 — Reporte final del preprocesamiento</a></li>
 </ul>
             </nav>
         </div>
@@ -398,15 +396,17 @@ document.write(`
 <h2>Predicción del Módulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
 <p><strong>Johan Díaz</strong> - Bajo revisión del Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
-<p>Este notebook implementa todas las decisiones de preprocesamiento derivadas del análisis exploratorio (<code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code>) y la revisión técnica metodológica. Su propósito es transformar el dataset crudo en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
+<p>Este notebook implementa todas las decisiones de preprocesamiento derivadas del
+análisis exploratorio (<code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code>). Su propósito es transformar el dataset
+en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 <ol class="arabic simple">
 <li><p><strong>Prevención de Data Leakage:</strong> El escalado y las transformaciones se aprenden exclusivamente del conjunto de entrenamiento.</p></li>
 <li><p><strong>Estabilidad Numérica:</strong> Implementación de un escalado robusto ante valores extremos.</p></li>
 <li><p><strong>Enriquecimiento Técnico:</strong> Creación de variables basadas en la física del concreto (Ingeniería de Características).</p></li>
 <li><p><strong>Reducción de Redundancia:</strong> Eliminación de variables con multicolinealidad perfecta (VIF infinito).</p></li>
 </ol>
-<section id="decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">
-<h3>Decisiones tomadas con base en el EDA y Revisión Técnica<a class="headerlink" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica" title="Permalink to this heading">#</a></h3>
+<section id="decisiones-tomadas-con-base-en-el-eda">
+<h3>Decisiones tomadas con base en el EDA<a class="headerlink" href="#decisiones-tomadas-con-base-en-el-eda" title="Permalink to this heading">#</a></h3>
 <table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Decisión</p></th>
@@ -418,18 +418,18 @@ document.write(`
 <td class="text-left"><p>Los valores son físicamente posibles. Se opta por <strong>RobustScaler</strong> para mitigar su impacto sin perder información.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Exclusión de variables</strong></p></td>
-<td class="text-left"><p>Se eliminó <code class="docutils literal notranslate"><span class="pre">TC</span></code> por VIF infinito y variables derivadas (<code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, etc.) por redundancia estadística.</p></td>
+<td class="text-left"><p>Se eliminó <code class="docutils literal notranslate"><span class="pre">TC</span></code> por VIF infinito y las variables derivadas (<code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">SM</span></code>, <code class="docutils literal notranslate"><span class="pre">AM</span></code>) por redundancia estadística.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Feature Engineering</strong></p></td>
-<td class="text-left"><p>Creación de 3 ratios técnicos (<code class="docutils literal notranslate"><span class="pre">WC_Ratio_Total</span></code>, <code class="docutils literal notranslate"><span class="pre">Fino_Grueso</span></code>, <code class="docutils literal notranslate"><span class="pre">Pct_Reciclado</span></code>) para capturar leyes físicas del material.</p></td>
+<td class="text-left"><p>Creación de 3 ratios técnicos (<code class="docutils literal notranslate"><span class="pre">WC_Ratio_Total</span></code>, <code class="docutils literal notranslate"><span class="pre">Fino_Grueso_Ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">Pct_Reciclado</span></code>) para capturar leyes físicas del material.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Split antes del escalado</strong></p></td>
-<td class="text-left"><p>Corrección del error crítico de <em>Data Leakage</em>. El escalador solo “ve” los datos de entrenamiento.</p></td>
+<td class="text-left"><p>La partición se realiza antes de cualquier transformación, garantizando que el escalador aprende exclusivamente de los datos de entrenamiento.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Escalado Robusto</strong></p></td>
 <td class="text-left"><p>Uso de <strong>RobustScaler</strong> (Mediana/IQR) para evitar que los outliers compriman la distribución de los datos.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Métricas: MAE y RMSE</strong></p></td>
+<tr class="row-odd"><td class="text-left"><p><strong>Métricas: MSE (validación), MAE/RMSE/R² (reporte)</strong></p></td>
 <td class="text-left"><p>Justificadas por la normalidad del target (<span class="math notranslate nohighlight">\(p = 0.061\)</span>) y la necesidad de penalizar errores grandes.</p></td>
 </tr>
 </tbody>
@@ -490,10 +490,11 @@ EXCLUDE_DERIVED = True
 </div>
 </section>
 <section id="seccion-2-carga-y-verificacion-de-integridad">
-<h2>Seccion 2 — Carga y verificacion de integridad<a class="headerlink" href="#seccion-2-carga-y-verificacion-de-integridad" title="Permalink to this heading">#</a></h2>
-<p>Se carga el dataset exportado por el notebook anterior y se verifica que
-su estado sea el esperado: 539 registros, 19 variables, sin nulos ni
-duplicados residuales.</p>
+<h2>Sección 2 — Carga y verificación de integridad<a class="headerlink" href="#seccion-2-carga-y-verificacion-de-integridad" title="Permalink to this heading">#</a></h2>
+<p>Se carga el dataset exportado por <code class="docutils literal notranslate"><span class="pre">01_EDA.ipynb</span></code> y se verifica que su estado
+sea el esperado: <strong>538 registros, 19 variables</strong>, sin nulos ni duplicados residuales.
+Se incluyen aserciones que detienen la ejecución si alguna condición no se cumple,
+garantizando la integridad del flujo antes de continuar.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RUTA_ENTRADA</span><span class="p">)</span>
@@ -535,9 +536,15 @@ duplicados residuales.</p>
 </div>
 </section>
 <section id="seccion-3-ingenieria-de-caracteristicas-feature-engineering">
-<h2>Seccion 3 - Ingeniería de Características (Feature Engineering)<a class="headerlink" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering" title="Permalink to this heading">#</a></h2>
-<p>En esta etapa, se trasciende el análisis de variables crudas para incorporar <strong>conocimiento de dominio de la ingeniería civil</strong> al modelo. Un algoritmo de aprendizaje automático no posee nociones intrínsecas de la física de materiales; por ello, es fundamental proporcionarle indicadores que gobiernen el comportamiento estructural del concreto.</p>
-<p>La literatura técnica y la práctica experimental demuestran que el Módulo de Elasticidad (<span class="math notranslate nohighlight">\(E\)</span>) no depende únicamente de las cantidades absolutas de los materiales, sino de sus <strong>proporciones relativas</strong> e interacciones físico-químicas.</p>
+<h2>Sección 3 — Ingeniería de Características (Feature Engineering)<a class="headerlink" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering" title="Permalink to this heading">#</a></h2>
+<p>En esta etapa, se trasciende el análisis de variables crudas para incorporar
+<strong>conocimiento de dominio de la ingeniería civil</strong> al modelo. Un algoritmo de
+aprendizaje automático no posee nociones intrínsecas de la física de materiales;
+por ello, es fundamental proporcionarle indicadores que gobiernen el comportamiento
+estructural del concreto.</p>
+<p>La literatura técnica y la práctica experimental demuestran que el Módulo de
+Elasticidad (<span class="math notranslate nohighlight">\(E\)</span>) no depende únicamente de las cantidades absolutas de los materiales,
+sino de sus <strong>proporciones relativas</strong> e interacciones físico-químicas.</p>
 <p>A continuación, se describen las nuevas variables generadas y su justificación técnica:</p>
 <table class="table">
 <thead>
@@ -550,7 +557,7 @@ duplicados residuales.</p>
 <tbody>
 <tr class="row-even"><td class="text-left"><p><strong>WC_Ratio_Total</strong></p></td>
 <td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{Agua}{\sum Materiales \, Cementantes}\)</span></p></td>
-<td class="text-left"><p>Define la porosidad de la pasta. Se incluyen cemento, <em>filler</em>, humo de sílice y metacaolín como matriz cementante total.</p></td>
+<td class="text-left"><p>Define la porosidad de la pasta. Se incluyen cemento, humo de sílice y metacaolín como materiales cementantes, y filler como material complementario de la matriz.</p></td>
 <td class="text-left"><p>A menor relación agua/cementante, menor porosidad y, por consiguiente, mayor rigidez estructural (<span class="math notranslate nohighlight">\(E\)</span>).</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Fino_Grueso_Ratio</strong></p></td>
@@ -560,14 +567,17 @@ duplicados residuales.</p>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Pct_Reciclado</strong></p></td>
 <td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{AFR + AGR}{\sum Agregados}\)</span></p></td>
-<td class="text-left"><p>Cuantifica el grado de sustitución de materiales naturales por materiales procedentes de procesos de reciclaje.</p></td>
+<td class="text-left"><p>Cuantifica el grado de sustitución de materiales naturales por materiales reciclados.</p></td>
 <td class="text-left"><p>Captura el efecto de la mayor porosidad y debilidad de la zona de transición interfacial típica de los agregados reciclados.</p></td>
 </tr>
 </tbody>
 </table>
 <section id="razon-de-la-inclusion">
 <h3>Razón de la inclusión<a class="headerlink" href="#razon-de-la-inclusion" title="Permalink to this heading">#</a></h3>
-<p>La inclusión de estos ratios permite que el modelo capture <strong>relaciones no lineales</strong> que los ingredientes crudos por sí solos ocultan. Sin estas variables, el modelo tendría que “deducir” las leyes de la física de materiales mediante fuerza bruta computacional; con ellas, el modelo recibe señales directas de los mecanismos que realmente afectan la elasticidad, mejorando su capacidad de generalización y reduciendo el error en mezclas no vistas previamente.</p>
+<p>La inclusión de estos ratios permite que el modelo capture <strong>relaciones no lineales</strong>
+que los ingredientes crudos por sí solos ocultan. Al proporcionar al modelo estas
+señales directas de los mecanismos físicos, se mejora su capacidad de generalización
+y se reduce el error en mezclas no vistas previamente.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;WC_Ratio_Total&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Agua&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Cemento&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Filler&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;HS&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;MCS&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
@@ -593,14 +603,20 @@ duplicados residuales.</p>
 </section>
 </section>
 <section id="seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">
-<h2>Seccion 3.2 - Validación Estadística de la Ingeniería de Características<a class="headerlink" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas" title="Permalink to this heading">#</a></h2>
-<p>Tras la generación de indicadores técnicos, es imperativo validar su relevancia mediante métodos estadísticos. No basta con que una variable tenga sentido físico; debe demostrar una asociación significativa con la variable objetivo (<strong>Elasticidad</strong>) para justificar su inclusión en los modelos predictivos.</p>
-<p>En esta sección, se aplica el <strong>Coeficiente de Correlación de Spearman</strong> y el cálculo de <strong>p-valores</strong> para evaluar:</p>
-<ol class="arabic simple">
-<li><p><strong>Fuerza de asociación:</strong> Qué tan robusta es la relación entre los nuevos ratios y la rigidez del concreto.</p></li>
-<li><p><strong>Significancia estadística:</strong> La probabilidad de que la relación observada sea producto del azar (umbral de confianza <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>).</p></li>
-</ol>
-<p>Esta validación permite comparar el poder predictivo de los ingredientes individuales frente a los indicadores compuestos. Por ejemplo, se espera que el ratio <strong>WC_Ratio_Total</strong> presente una correlación más fuerte y un p-valor más bajo que el contenido de agua o cemento por separado, confirmando que la proporción es el verdadero motor físico del fenómeno.</p>
+<h2>Sección 3.2 — Validación Estadística de la Ingeniería de Características<a class="headerlink" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas" title="Permalink to this heading">#</a></h2>
+<p>Tras la generación de indicadores técnicos, se valida su relevancia mediante métodos
+estadísticos. No basta con que una variable tenga sentido físico; debe demostrar una
+asociación significativa con la variable objetivo (<code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code>) para justificar
+su inclusión en los modelos predictivos.</p>
+<p>Se aplica el <strong>Coeficiente de Correlación de Spearman</strong> y el cálculo de <strong>p-valores</strong>
+para evaluar:</p>
+<ul class="simple">
+<li><p><strong>Fuerza de asociación:</strong> qué tan robusta es la relación entre los nuevos ratios y la rigidez del concreto.</p></li>
+<li><p><strong>Significancia estadística:</strong> la probabilidad de que la relación observada sea producto del azar (umbral <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>).</p></li>
+</ul>
+<p>Esta validación permite comparar el poder predictivo de los ingredientes individuales
+frente a los indicadores compuestos, confirmando que la proporción es el verdadero
+motor físico del fenómeno.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nuevas_vars</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;WC_Ratio_Total&#39;</span><span class="p">,</span> <span class="s1">&#39;Fino_Grueso_Ratio&#39;</span><span class="p">,</span> <span class="s1">&#39;Pct_Reciclado&#39;</span><span class="p">]</span>
@@ -649,13 +665,18 @@ Fino_Grueso_Ratio        0.2057 0.000002                     Si    Debil
 <p>Los resultados confirman que la creación de variables técnicas ha enriquecido significativamente la capacidad informativa del dataset. Se destacan los siguientes hallazgos:</p>
 <ul class="simple">
 <li><p><strong>Validación de la Hipótesis Física:</strong> Las tres nuevas variables presentan <strong>p-valores extremadamente bajos (p &lt; 0.0001)</strong>, lo que indica que su relación con la elasticidad no es casual, sino estadísticamente robusta.</p></li>
-<li><p><strong>Optimización del Contenido de Agua/Cemento:</strong> El indicador <strong>WC_Ratio_Total</strong> (<span class="math notranslate nohighlight">\(\rho = -0.32\)</span>) demuestra ser un predictor más potente que el contenido de agua cruda (<span class="math notranslate nohighlight">\(\rho = -0.28\)</span>). Más importante aún, logra capturar la influencia del cemento, que de forma individual no presentaba significancia estadística (<span class="math notranslate nohighlight">\(p = 0.28\)</span>).</p></li>
+<li><p><strong>Optimización del Contenido de Agua/Cemento</strong>: El indicador WC_Ratio_Total (<span class="math notranslate nohighlight">\(\rho = -0.32\)</span>) demuestra ser un predictor más potente que el contenido de agua cruda (<span class="math notranslate nohighlight">\(\rho = -0.28\)</span>). Más importante aún, sintetiza en una sola variable la relación agua/cementante, superando la limitación del cemento que, analizado de forma aislada, no mostraba asociación estadísticamente significativa con la elasticidad (<span class="math notranslate nohighlight">\(\rho = 0.046\)</span>, <span class="math notranslate nohighlight">\(\rho = 0.288\)</span>).</p></li>
 <li><p><strong>Relevancia de la Sostenibilidad:</strong> El <strong>Pct_Reciclado</strong> muestra la correlación más fuerte entre los nuevos indicadores (<span class="math notranslate nohighlight">\(\rho = -0.37\)</span>). Esto confirma que el modelo ahora puede distinguir y penalizar correctamente la pérdida de rigidez asociada al uso de materiales reciclados, una señal que estaba “oculta” en las variables originales.</p></li>
 <li><p><strong>Conclusión:</strong> El Feature Engineering ha logrado extraer una <strong>señal física más limpia y potente</strong>. Al proporcionar al modelo estos ratios, se reduce el “ruido” de las cantidades absolutas y se le guía hacia las leyes fundamentales de la ingeniería civil, lo que resultará en predicciones más precisos y estables.</p></li>
 </ul>
 </section>
 <section id="seccion-4-separacion-de-features-y-target">
-<h2>Seccion 4 — Separacion de features y target<a class="headerlink" href="#seccion-4-separacion-de-features-y-target" title="Permalink to this heading">#</a></h2>
+<h2>Sección 4 — Separación de features y target<a class="headerlink" href="#seccion-4-separacion-de-features-y-target" title="Permalink to this heading">#</a></h2>
+<p>Se separan las variables predictoras (<code class="docutils literal notranslate"><span class="pre">X</span></code>) de la variable objetivo (<code class="docutils literal notranslate"><span class="pre">y</span></code>).
+Con <code class="docutils literal notranslate"><span class="pre">EXCLUDE_DERIVED</span> <span class="pre">=</span> <span class="pre">True</span></code>, se excluyen las variables derivadas
+(<code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">SM</span></code>, <code class="docutils literal notranslate"><span class="pre">AM</span></code>) por redundancia estadística (correlaciones &gt; 0.95
+entre sí) y la variable <code class="docutils literal notranslate"><span class="pre">TC</span></code> por presentar VIF infinito. El conjunto final
+contiene <strong>15 features activas</strong>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">VARS_DERIVADAS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RM&#39;</span><span class="p">,</span> <span class="s1">&#39;HM&#39;</span><span class="p">,</span> <span class="s1">&#39;LM&#39;</span><span class="p">,</span> <span class="s1">&#39;SM&#39;</span><span class="p">,</span> <span class="s1">&#39;AM&#39;</span><span class="p">]</span>
@@ -709,18 +730,13 @@ Variables excluidas: [&#39;RM&#39;, &#39;HM&#39;, &#39;LM&#39;, &#39;SM&#39;, &#
 </div>
 </section>
 <section id="seccion-5-division-train-test">
-<h2>Seccion 5 — Division train/test<a class="headerlink" href="#seccion-5-division-train-test" title="Permalink to this heading">#</a></h2>
-<p>La particion entrenamiento/prueba se realiza <strong>antes de cualquier
-transformacion de los datos</strong>. Esta es la correccion del error mas
-critico del notebook original, donde el escalado se aplicaba sobre
-el dataset completo antes de la particion.</p>
-<p><strong>Error en el notebook original:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># INCORRECTO — el scaler vio los 550 registros antes del split</span>
-<span class="n">scaler</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">()</span>
-<span class="n">x_df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">])</span>
-<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="o">...</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">x_df</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
-</pre></div>
-</div>
+<h2>Sección 5 — División train/test<a class="headerlink" href="#seccion-5-division-train-test" title="Permalink to this heading">#</a></h2>
+<p>La partición entrenamiento/prueba se realiza <strong>antes de cualquier transformación</strong>
+de los datos, garantizando que el escalador y cualquier otro transformador aprendan
+exclusivamente a partir del conjunto de entrenamiento.</p>
+<p>Se aplica estratificación por cuantiles del target (<code class="docutils literal notranslate"><span class="pre">pd.qcut</span></code>, 5 grupos) para
+asegurar que la distribución del módulo de elasticidad sea representativa en ambas
+particiones. La proporción es <strong>80% entrenamiento / 20% prueba</strong>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_cuantiles_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">duplicates</span><span class="o">=</span><span class="s1">&#39;drop&#39;</span><span class="p">)</span>
@@ -839,14 +855,20 @@ Estratificacion activada.
 </div>
 </section>
 <section id="seccion-6-decision-sobre-outliers">
-<h2>Seccion 6 — Decisión sobre outliers<a class="headerlink" href="#seccion-6-decision-sobre-outliers" title="Permalink to this heading">#</a></h2>
+<h2>Sección 6 — Decisión sobre outliers<a class="headerlink" href="#seccion-6-decision-sobre-outliers" title="Permalink to this heading">#</a></h2>
 <p>Con base en el EDA, los valores atípicos detectados se clasificaron en dos categorías:</p>
 <ul class="simple">
-<li><p><strong>Categoría A — Ceros estructurales (NO son outliers reales):</strong> Variables como <code class="docutils literal notranslate"><span class="pre">AFR</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">Filler</span></code> presentan un alto porcentaje de ceros porque muchas mezclas simplemente no incorporan esos materiales. Se conservan como valores legítimos.</p></li>
-<li><p><strong>Categoría B — Variables continuas con valores extremos:</strong> Variables como <code class="docutils literal notranslate"><span class="pre">Agua</span></code>, <code class="docutils literal notranslate"><span class="pre">AFN</span></code> y <code class="docutils literal notranslate"><span class="pre">TMA</span></code> presentan outliers que corresponden a diseños de mezcla legítimos pero inusualmente extremos.</p></li>
+<li><p><strong>Categoría A — Ceros estructurales:</strong> variables como <code class="docutils literal notranslate"><span class="pre">AFR</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">Filler</span></code>
+presentan un alto porcentaje de ceros porque muchas mezclas simplemente no incorporan
+esos materiales. Se conservan como valores legítimos.</p></li>
+<li><p><strong>Categoría B — Variables continuas con valores extremos:</strong> variables como <code class="docutils literal notranslate"><span class="pre">Agua</span></code>,
+<code class="docutils literal notranslate"><span class="pre">AFN</span></code> y <code class="docutils literal notranslate"><span class="pre">TMA</span></code> presentan outliers que corresponden a diseños de mezcla legítimos
+pero inusualmente extremos.</p></li>
 </ul>
-<p><strong>Justificación formal:</strong>
-Los modelos basados en árboles son robustos a valores extremos. Para modelos sensibles a la escala (como SVR o RNA), la implementación del <strong>RobustScaler</strong> en lugar del MinMaxScaler asegura que estos valores extremos no compriman la distribución del resto de los datos, ya que el escalado se basa en la mediana y el rango intercuartílico (<span class="math notranslate nohighlight">\(IQR\)</span>), manteniendo la integridad de la varianza útil.</p>
+<p><strong>Justificación formal:</strong> los modelos basados en árboles son robustos a valores
+extremos. Para modelos sensibles a la escala (SVR, RNA), la implementación del
+<code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> asegura que los valores extremos no compriman la distribución del
+resto de los datos, basando el escalado en la mediana y el rango intercuartílico (IQR).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== DECISIÓN SOBRE OUTLIERS ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -913,15 +935,16 @@ Los modelos basados en árboles son robustos a valores extremos. Para modelos se
 </div>
 </section>
 <section id="seccion-7-escalado-de-variables">
-<h2>Seccion 7 — Escalado de variables<a class="headerlink" href="#seccion-7-escalado-de-variables" title="Permalink to this heading">#</a></h2>
-<p>Se aplica <strong>RobustScaler</strong> para normalizar las variables basándose en estadísticas robustas: la <strong>mediana</strong> y el <strong>rango intercuartílico (IQR)</strong>.</p>
-<p><strong>Justificación técnica:</strong>
-A diferencia del <em>MinMaxScaler</em>, este método es insensible a la presencia de valores atípicos (outliers). Al centrar los datos en la mediana y escalarlos según el IQR, garantizamos que los registros con composiciones extremas (como los encontrados en <code class="docutils literal notranslate"><span class="pre">AFR</span></code> o <code class="docutils literal notranslate"><span class="pre">Filler</span></code>) no compriman la información del resto de las mezclas, manteniendo un rango dinámico útil para el aprendizaje de los modelos.</p>
-<p><em>Error en el notebook original:</em></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># INCORRECTO — el scaler &quot;ve&quot; el test al hacer fit sobre el dataset COMPLETO</span>
-<span class="n">x_df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">numeric_columns</span><span class="p">])</span>
-</pre></div>
-</div>
+<h2>Sección 7 — Escalado de variables<a class="headerlink" href="#seccion-7-escalado-de-variables" title="Permalink to this heading">#</a></h2>
+<p>Se aplica <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> para normalizar las variables basándose en estadísticas
+robustas: la <strong>mediana</strong> y el <strong>rango intercuartílico (IQR)</strong>.</p>
+<p><strong>Justificación técnica:</strong> a diferencia del <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code>, este método es insensible
+a la presencia de valores atípicos. Al centrar los datos en la mediana y escalarlos
+según el IQR, se garantiza que los registros con composiciones extremas (como los
+encontrados en <code class="docutils literal notranslate"><span class="pre">AFR</span></code> o <code class="docutils literal notranslate"><span class="pre">Filler</span></code>) no compriman la información del resto de las mezclas,
+manteniendo un rango dinámico útil para el aprendizaje de los modelos.</p>
+<p>El escalador se ajusta <strong>exclusivamente sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code></strong> y se aplica sin re-ajuste
+sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>, preservando la independencia del conjunto de prueba.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">escalador</span> <span class="o">=</span> <span class="n">RobustScaler</span><span class="p">()</span>
@@ -997,7 +1020,12 @@ Superplastificante            1.8000        4.1000
 </div>
 </section>
 <section id="seccion-8-verificacion-del-escalado">
-<h2>Seccion 8 — Verificacion del escalado<a class="headerlink" href="#seccion-8-verificacion-del-escalado" title="Permalink to this heading">#</a></h2>
+<h2>Sección 8 — Verificación del escalado<a class="headerlink" href="#seccion-8-verificacion-del-escalado" title="Permalink to this heading">#</a></h2>
+<p>Se verifica visualmente que la forma de las distribuciones se conserva tras
+el escalado. El <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> no modifica la forma de la distribución — únicamente
+desplaza el centro hacia la mediana y ajusta la escala según el IQR.
+Se muestran histogramas antes y después del escalado para 5 variables representativas
+del conjunto de entrenamiento.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_verificar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Cemento&#39;</span><span class="p">,</span> <span class="s1">&#39;Agua&#39;</span><span class="p">,</span> <span class="s1">&#39;AFN&#39;</span><span class="p">,</span> <span class="s1">&#39;AGN&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">]</span>
@@ -1041,7 +1069,12 @@ La forma de las distribuciones se conserva tras el escalado.
 </div>
 </section>
 <section id="seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">
-<h2>Seccion 9 — Analisis del impacto del escalado en variables con ceros<a class="headerlink" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros" title="Permalink to this heading">#</a></h2>
+<h2>Sección 9 — Análisis del impacto del escalado en variables con ceros<a class="headerlink" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros" title="Permalink to this heading">#</a></h2>
+<p>Las variables <code class="docutils literal notranslate"><span class="pre">AFR</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">Filler</span></code> presentan una alta concentración de
+ceros estructurales (entre el 71% y el 89% de los registros). Se verifica que el
+<code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> maneja correctamente estas variables: el valor cero (ausencia del
+material) se mapea a <strong>0.0</strong> tras el escalado, y los valores no nulos se escalan
+según su distancia IQR respecto a la mediana.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_cero</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;AFR&#39;</span><span class="p">,</span> <span class="s1">&#39;HS&#39;</span><span class="p">,</span> <span class="s1">&#39;MCS&#39;</span><span class="p">,</span> <span class="s1">&#39;Filler&#39;</span><span class="p">]</span>
@@ -1082,7 +1115,10 @@ La forma de las distribuciones se conserva tras el escalado.
 </div>
 </section>
 <section id="seccion-10-resumen-comparativo-del-preprocesamiento">
-<h2>Seccion 10 — Resumen comparativo del preprocesamiento<a class="headerlink" href="#seccion-10-resumen-comparativo-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<h2>Sección 10 — Resumen comparativo del preprocesamiento<a class="headerlink" href="#seccion-10-resumen-comparativo-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<p>Se comparan las estadísticas descriptivas del dataset completo con las de cada
+partición para verificar que la división es representativa. Se calcula la diferencia
+relativa de medias entre train y test como indicador de balance.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== COMPARACION ESTADISTICA — DATASET COMPLETO VS PARTICIONES ===</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -1148,19 +1184,20 @@ Superplastificante        2.403        2.334       2.674          14.15
 </div>
 </div>
 </div>
+</section>
 <section id="seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">
-<h3>Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)<a class="headerlink" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u" title="Permalink to this heading">#</a></h3>
-<p>La comparacion de medias aritmeticas de la Seccion 9 muestra diferencias superiores
-al 10% en variables como HS, MCS, AM y Superplastificante. Sin embargo, la media
-aritmetica es una medida engañosa para variables con alta concentracion de ceros:
-una diferencia del 32% en la media de HS entre train y test puede deberse simplemente
-a que unos pocos registros con HS &gt; 0 cayeron en proporciones distintas en cada particion,
-sin que eso implique que las distribuciones sean estadisticamente diferentes.</p>
-<p>El test de Mann-Whitney U evalua si las distribuciones de una variable son equivalentes
-entre dos grupos independientes, sin asumir normalidad y sin ser sensible a la presencia
-de ceros. La hipotesis nula es que ambas distribuciones son equivalentes. Si p &gt;= 0.05,
-no hay evidencia estadistica de diferencia entre las particiones, lo cual valida
-metodologicamente el split aunque las medias aritmeticas difieran.</p>
+<h2>Sección 10.1 — Validación estadística de la partición (test de Mann-Whitney U)<a class="headerlink" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u" title="Permalink to this heading">#</a></h2>
+<p>La comparación de medias aritméticas de la Sección 10 muestra diferencias superiores
+al 10% en variables como <code class="docutils literal notranslate"><span class="pre">AGN</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">Superplastificante</span></code>. Sin embargo,
+la media aritmética es una medida engañosa para variables con alta concentración de
+ceros: una diferencia del 32% en la media de <code class="docutils literal notranslate"><span class="pre">HS</span></code> puede deberse simplemente a que
+unos pocos registros con <code class="docutils literal notranslate"><span class="pre">HS</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> cayeron en proporciones distintas en cada partición,
+sin implicar que las distribuciones sean estadísticamente diferentes.</p>
+<p>El <strong>test de Mann-Whitney U</strong> evalúa si las distribuciones de una variable son
+equivalentes entre dos grupos independientes, sin asumir normalidad y sin ser sensible
+a la presencia de ceros. La hipótesis nula es que ambas distribuciones son equivalentes.
+Si <span class="math notranslate nohighlight">\(p \geq 0.05\)</span>, no hay evidencia estadística de diferencia entre las particiones,
+lo cual <strong>valida metodológicamente el split</strong> aunque las medias aritméticas difieran.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">mannwhitneyu</span>
@@ -1256,13 +1293,15 @@ metodologicamente el split aunque las medias aritmeticas difieran.</p>
 </div>
 </div>
 </section>
-</section>
 <section id="seccion-11-exportacion-de-todos-los-artefactos">
-<h2>Seccion 11 — Exportacion de todos los artefactos<a class="headerlink" href="#seccion-11-exportacion-de-todos-los-artefactos" title="Permalink to this heading">#</a></h2>
-<p>Se exportan todas las particiones y el escalador. Estos archivos son
-las entradas de los notebooks de modelado (<code class="docutils literal notranslate"><span class="pre">03</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code> y <code class="docutils literal notranslate"><span class="pre">05</span></code>).</p>
-<p><strong>Todos los CSV se exportan con <code class="docutils literal notranslate"><span class="pre">index=True</span></code> y se cargan con <code class="docutils literal notranslate"><span class="pre">index_col=0</span></code>
-en los notebooks siguientes</strong> para preservar los indices originales del split.</p>
+<h2>Sección 11 — Exportación de todos los artefactos<a class="headerlink" href="#seccion-11-exportacion-de-todos-los-artefactos" title="Permalink to this heading">#</a></h2>
+<p>Se exportan todas las particiones y el escalador. Estos archivos constituyen
+las entradas de los notebooks de modelado (<code class="docutils literal notranslate"><span class="pre">03_Modelos_ML.ipynb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">04_Redes_Neuronales.ipynb</span></code> y <code class="docutils literal notranslate"><span class="pre">05_Ensemble.ipynb</span></code>).</p>
+<p>Todos los CSV se exportan con <code class="docutils literal notranslate"><span class="pre">index=True</span></code> y deben cargarse con <code class="docutils literal notranslate"><span class="pre">index_col=0</span></code>
+en los notebooks siguientes para preservar los índices originales del split.
+Para los targets (<code class="docutils literal notranslate"><span class="pre">y_train</span></code>, <code class="docutils literal notranslate"><span class="pre">y_test</span></code>), usar <code class="docutils literal notranslate"><span class="pre">.squeeze()</span></code> tras <code class="docutils literal notranslate"><span class="pre">pd.read_csv</span></code>
+para reconstruirlos como <code class="docutils literal notranslate"><span class="pre">Series</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1283,8 +1322,8 @@ en los notebooks siguientes</strong> para preservar los indices originales del s
 <span class="p">}</span> <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">carga</span><span class="p">,</span> <span class="n">desc</span> <span class="ow">in</span> <span class="p">[</span>
     <span class="p">(</span><span class="s1">&#39;X_train_raw.csv&#39;</span><span class="p">,</span>    <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features train sin escalar </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;X_test_raw.csv&#39;</span><span class="p">,</span>     <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features test sin escalar </span><span class="si">{</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;X_train_scaled.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features train escaladas [0,1] </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;X_test_scaled.csv&#39;</span><span class="p">,</span>  <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features test escaladas [0,1] </span><span class="si">{</span><span class="n">X_test_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;X_train_scaled.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features train escaladas (RobustScaler) </span><span class="si">{</span><span class="n">X_train_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;X_test_scaled.csv&#39;</span><span class="p">,</span>  <span class="s1">&#39;pd.read_csv(..., index_col=0)&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Features test escaladas (RobustScaler) </span><span class="si">{</span><span class="n">X_test_scaled</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;y_train.csv&#39;</span><span class="p">,</span>        <span class="s1">&#39;pd.read_csv(..., index_col=0).squeeze()&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Target train (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span><span class="si">}</span><span class="s1">,)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;y_test.csv&#39;</span><span class="p">,</span>         <span class="s1">&#39;pd.read_csv(..., index_col=0).squeeze()&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Target test (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="si">}</span><span class="s1">,)&#39;</span><span class="p">),</span>
     <span class="p">(</span><span class="s1">&#39;escalador.pkl&#39;</span><span class="p">,</span> <span class="s1">&#39;joblib.load(...)&#39;</span><span class="p">,</span> <span class="s1">&#39;RobustScaler ajustado sobre X_train&#39;</span><span class="p">),]])</span>
@@ -1327,7 +1366,9 @@ en los notebooks siguientes</strong> para preservar los indices originales del s
 </div>
 </section>
 <section id="seccion-12-reporte-final-del-preprocesamiento">
-<h2>Seccion 12 — Reporte final del preprocesamiento<a class="headerlink" href="#seccion-12-reporte-final-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<h2>Sección 12 — Reporte final del preprocesamiento<a class="headerlink" href="#seccion-12-reporte-final-del-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<p>Resumen ejecutivo de todas las decisiones y transformaciones aplicadas en este
+notebook. Sirve como referencia rápida antes de continuar con <code class="docutils literal notranslate"><span class="pre">03_Modelos_ML.ipynb</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">65</span><span class="p">)</span>
@@ -1357,9 +1398,9 @@ en los notebooks siguientes</strong> para preservar los indices originales del s
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Ajuste           : SOLO sobre X_train (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> muestras)&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Transformación   : X_test transformado sin re-ajuste&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  MÉTRICAS RECOMENDADAS&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Principal        : MAE (Error Absoluto Medio) en MPa&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span> <span class="s2">&quot;    Complementarias  : RMSE, R2, MAPE&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  MÉTRICAS&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    Validación (CV)  : MSE (Mean Squared Error) — optimización de hiperparámetros&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    Reporte final    : MAE, RMSE, R², MAPE&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  OUTPUTS GENERADOS (cargar con index_col=0)&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    X_train_raw.csv     -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -1383,8 +1424,8 @@ en los notebooks siguientes</strong> para preservar los indices originales del s
     <span class="s1">&#39;outliers_eliminados&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
     <span class="s1">&#39;exclude_derived&#39;</span><span class="p">:</span>    <span class="n">EXCLUDE_DERIVED</span><span class="p">,</span>
     <span class="s1">&#39;scaler&#39;</span><span class="p">:</span>             <span class="s1">&#39;RobustScaler&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;metrica_principal&#39;</span><span class="p">:</span>  <span class="s1">&#39;MAE&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;normalidad_target&#39;</span><span class="p">:</span>  <span class="s1">&#39;NO_RECHAZADA (p=0.061)&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;metrica_validacion&#39;</span><span class="p">:</span> <span class="s1">&#39;MSE&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;normalidad_target&#39;</span><span class="p">:</span>  <span class="s1">&#39;NO_RECHAZADA (p=0.066)&#39;</span><span class="p">,</span>
     <span class="s1">&#39;index_col_carga&#39;</span><span class="p">:</span>    <span class="mi">0</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
 
 <span class="n">reporte</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;04_reporte_preprocesamiento.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1420,9 +1461,9 @@ REPORTE FINAL DE PREPROCESAMIENTO
     Ajuste           : SOLO sobre X_train (430 muestras)
     Transformación   : X_test transformado sin re-ajuste
 
-  MÉTRICAS RECOMENDADAS
-    Principal        : MAE (Error Absoluto Medio) en MPa
-    Complementarias  : RMSE, R2, MAPE
+  MÉTRICAS
+    Validación (CV)  : MSE (Mean Squared Error) — optimización de hiperparámetros
+    Reporte final    : MAE, RMSE, R², MAPE
 
   OUTPUTS GENERADOS (cargar con index_col=0)
     X_train_raw.csv     -&gt; 430 x 15
@@ -1480,7 +1521,7 @@ Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">1. Analisis Exploratorio de Datos (EDA)</p>
+        <p class="prev-next-title">1. Análisis Exploratorio de Datos (EDA)</p>
       </div>
     </a>
     <a class="right-next"
@@ -1511,28 +1552,26 @@ Reporte guardado -&gt; 02_Preprocesamiento/04_reporte_preprocesamiento.csv
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda-y-revision-tecnica">Decisiones tomadas con base en el EDA y Revisión Técnica</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decisiones-tomadas-con-base-en-el-eda">Decisiones tomadas con base en el EDA</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Seccion 2 — Carga y verificacion de integridad</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Seccion 3 - Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-y-verificacion-de-integridad">Sección 2 — Carga y verificación de integridad</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering">Sección 3 — Ingeniería de Características (Feature Engineering)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#razon-de-la-inclusion">Razón de la inclusión</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Seccion 3.2 - Validación Estadística de la Ingeniería de Características</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Seccion 4 — Separacion de features y target</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Seccion 5 — Division train/test</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Seccion 6 — Decisión sobre outliers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Seccion 7 — Escalado de variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Seccion 8 — Verificacion del escalado</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Seccion 9 — Analisis del impacto del escalado en variables con ceros</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Seccion 10 — Resumen comparativo del preprocesamiento</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Seccion 10.1 — Validacion estadistica de la particion (test de Mann-Whitney U)</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Seccion 11 — Exportacion de todos los artefactos</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Seccion 12 — Reporte final del preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-2-validacion-estadistica-de-la-ingenieria-de-caracteristicas">Sección 3.2 — Validación Estadística de la Ingeniería de Características</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-separacion-de-features-y-target">Sección 4 — Separación de features y target</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-division-train-test">Sección 5 — División train/test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-decision-sobre-outliers">Sección 6 — Decisión sobre outliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-escalado-de-variables">Sección 7 — Escalado de variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-verificacion-del-escalado">Sección 8 — Verificación del escalado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-analisis-del-impacto-del-escalado-en-variables-con-ceros">Sección 9 — Análisis del impacto del escalado en variables con ceros</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-resumen-comparativo-del-preprocesamiento">Sección 10 — Resumen comparativo del preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-1-validacion-estadistica-de-la-particion-test-de-mann-whitney-u">Sección 10.1 — Validación estadística de la partición (test de Mann-Whitney U)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-de-todos-los-artefactos">Sección 11 — Exportación de todos los artefactos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-12-reporte-final-del-preprocesamiento">Sección 12 — Reporte final del preprocesamiento</a></li>
 </ul>
   </nav></div>
 

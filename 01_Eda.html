@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>1. Analisis Exploratorio de Datos (EDA) &#8212; My sample book</title>
+    <title>1. Análisis Exploratorio de Datos (EDA) &#8212; My sample book</title>
   
   
   
@@ -61,6 +61,8 @@ const thebe_selector_input = "pre"
 const thebe_selector_output = ".output, .cell_output"
 </script>
     <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '01_Eda';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -157,11 +159,11 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Analisis Exploratorio de Datos (EDA)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Análisis Exploratorio de Datos (EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_Preprocesamiento.html">2. Preprocesamiento</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_Modelos_ML.html">3. Modelos Clasicos de Machine Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04_Redes_Neuronales.html">4. Redes Neuronales Artificiales (ANN)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Metodos de Conjunto (Ensemble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_Ensemble.html">5. Métodos de Conjunto (Ensemble)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_Comparacion_final.html">6. Comparación Final de Modelos</a></li>
 </ul>
 
@@ -346,7 +348,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>1. Analisis Exploratorio de Datos (EDA)</h1>
+    <h1>1. Análisis Exploratorio de Datos (EDA)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -356,18 +358,30 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Prediccion del Modulo de Elasticidad del Concreto</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposito-y-alcance">Propósito y Alcance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relevancia-para-el-proyecto">Relevancia para el Proyecto</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-e-inspeccion-inicial">Seccion 2 — Carga e inspeccion inicial</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tratamiento-de-duplicados">Seccion 3 — Tratamiento de duplicados</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-estadisticas-descriptivas-extendidas">Seccion 4 — Estadisticas descriptivas extendidas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo">Seccion 5 — Analisis de normalidad de la variable objetivo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr">Seccion 6 — Deteccion de valores atipicos (criterio IQR)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-analisis-de-multicolinealidad-vif">Seccion 7 — Analisis de multicolinealidad (VIF)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores">Seccion 8 — Correlaciones con la variable objetivo (Spearman + p-valores)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am">Seccion 9 — Evaluacion de variables derivadas (RM, HM, LM, SM, AM)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento">Seccion 10 — Conclusiones del EDA y decisiones para el preprocesamiento</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-del-dataset-limpio">Seccion 11 — Exportacion del dataset limpio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-e-inspeccion-inicial">Sección 2 — Carga e inspección inicial</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tratamiento-de-duplicados">Sección 3 — Tratamiento de duplicados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-estadisticas-descriptivas-extendidas">Sección 4 — Estadísticas descriptivas extendidas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo">Sección 5 — Análisis de normalidad de la variable objetivo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr">Sección 6 — Detección de valores atípicos (criterio IQR)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-analisis-de-multicolinealidad-vif">Sección 7 — Análisis de multicolinealidad (VIF)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores">Sección 8 — Correlaciones con la variable objetivo (Spearman + p-valores)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am">Sección 9 — Evaluación de variables derivadas (RM, HM, LM, SM, AM)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento">Sección 10 — Conclusiones del EDA y decisiones para el preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-del-dataset-limpio">Sección 11 — Exportación del dataset limpio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sintesis-de-hallazgos-y-decisiones-preliminares">Síntesis de Hallazgos y Decisiones Preliminares</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-y-calidad-de-los-datos">Estructura y Calidad de los Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-la-variable-objetivo">Distribución de la Variable Objetivo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-atipicas">Observaciones Atípicas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencia-lineal-entre-predictores">Dependencia Lineal entre Predictores</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#asociacion-con-la-respuesta">Asociación con la Respuesta</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -380,25 +394,42 @@ document.write(`
                 <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio-de-datos-eda">
-<h1>1. Analisis Exploratorio de Datos (EDA)<a class="headerlink" href="#analisis-exploratorio-de-datos-eda" title="Permalink to this heading">#</a></h1>
+<h1>1. Análisis Exploratorio de Datos (EDA)<a class="headerlink" href="#analisis-exploratorio-de-datos-eda" title="Permalink to this heading">#</a></h1>
 <section id="prediccion-del-modulo-de-elasticidad-del-concreto">
-<h2>Prediccion del Modulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
-<p><strong>Johan Diaz</strong> - Bajo revision del Ph.D. Lihki Rubio</p>
+<h2>Predicción del Módulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
+<p><strong>Autor:</strong> Johan Diaz | <strong>Revisor:</strong> Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
-<p>Este notebook constituye la primera etapa del flujo de trabajo: el analisis exploratorio
-de datos (EDA). Su proposito es caracterizar estadisticamente el dataset antes de cualquier
-decision de modelado, respondiendo las siguientes preguntas:</p>
-<ol class="arabic simple">
-<li><p>Cual es la estructura y calidad del dataset?</p></li>
-<li><p>Existen registros duplicados o valores faltantes?</p></li>
-<li><p>Como se distribuye la variable objetivo?</p></li>
-<li><p>Que variables presentan outliers y en que magnitud?</p></li>
-<li><p>Que variables estan significativamente correlacionadas con el objetivo?</p></li>
-<li><p>Existe multicolinealidad severa entre predictores?</p></li>
-</ol>
-<p>Las conclusiones de este notebook alimentan directamente las decisiones del
-notebook <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
-<p><strong>Output principal:</strong> <code class="docutils literal notranslate"><span class="pre">outputs/01_EDA/df_limpio.csv</span></code></p>
+<section id="proposito-y-alcance">
+<h3>Propósito y Alcance<a class="headerlink" href="#proposito-y-alcance" title="Permalink to this heading">#</a></h3>
+<p>Este notebook constituye la fase inicial del flujo de trabajo, centrada en la
+caracterización estadística del conjunto de datos experimentales sobre mezclas
+de concreto. El análisis sigue una aproximación diagnóstica: antes de aplicar
+cualquier técnica de modelado, resulta necesario examinar la estructura, calidad
+y relaciones internas de las variables disponibles.</p>
+<p>El examen se organiza en torno a varias preguntas concretas: determinar si existen
+registros duplicados que pudieran comprometer la validez de una validación cruzada
+posterior; analizar la distribución de la variable objetivo <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> para
+orientar la selección de métricas de evaluación; cuantificar la presencia de valores
+atípicos; evaluar el grado de multicolinealidad entre predictores mediante el Factor
+de Inflación de la Varianza (VIF); y examinar la asociación estadística entre cada
+predictor y el módulo de elasticidad mediante correlaciones de Spearman acompañadas
+de pruebas de significancia.</p>
+</section>
+<section id="relevancia-para-el-proyecto">
+<h3>Relevancia para el Proyecto<a class="headerlink" href="#relevancia-para-el-proyecto" title="Permalink to this heading">#</a></h3>
+<p>Los hallazgos de esta etapa tienen implicaciones directas sobre las decisiones de
+preprocesamiento. La identificación de predictores altamente colineales influirá
+en la selección de variables para modelos lineales, mientras que la presencia de
+observaciones extremas motivará el uso de técnicas de escalado robusto. El dataset
+resultante servirá como entrada para <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
+<p><strong>Principales artefactos generados:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">outputs/01_EDA/df_limpio.csv</span></code>: Conjunto de datos sin registros duplicados.</p></li>
+<li><p>Reportes tabulares: Estadísticos descriptivos, resultados de pruebas de
+normalidad, resumen de valores atípicos (IQR), análisis VIF y correlaciones
+bivariadas.</p></li>
+</ul>
+</section>
 </section>
 <section id="seccion-1-configuracion-global">
 <h2>Seccion 1 — Configuracion global<a class="headerlink" href="#seccion-1-configuracion-global" title="Permalink to this heading">#</a></h2>
@@ -438,10 +469,11 @@ EXCLUDE_DERIVED = False
 </div>
 </section>
 <section id="seccion-2-carga-e-inspeccion-inicial">
-<h2>Seccion 2 — Carga e inspeccion inicial<a class="headerlink" href="#seccion-2-carga-e-inspeccion-inicial" title="Permalink to this heading">#</a></h2>
-<p>El dataset contiene 550 registros experimentales de mezclas de concreto con 18 variables
-de composicion y una variable objetivo (<code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> en MPa). Se realiza una inspeccion
-inicial de tipos de datos, completitud y presencia de duplicados.</p>
+<h2>Sección 2 — Carga e inspección inicial<a class="headerlink" href="#seccion-2-carga-e-inspeccion-inicial" title="Permalink to this heading">#</a></h2>
+<p>El dataset contiene <strong>550 registros experimentales</strong> de mezclas de concreto con
+<strong>18 variables de composición</strong> y una variable objetivo (<code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> en MPa).
+Se realiza una inspección inicial de tipos de datos, completitud y presencia
+de duplicados.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">RUTA_DATOS</span><span class="p">)</span>
@@ -652,27 +684,34 @@ Elasticidad           float64
 </div>
 </section>
 <section id="seccion-3-tratamiento-de-duplicados">
-<h2>Seccion 3 — Tratamiento de duplicados<a class="headerlink" href="#seccion-3-tratamiento-de-duplicados" title="Permalink to this heading">#</a></h2>
-<p>Los registros duplicados pueden representar replicas documentadas o errores de entrada.
-Cuando no existe metadato que los distinga, se eliminan para evitar que los mismos puntos
-aparezcan simultaneamente en los conjuntos de entrenamiento y prueba en etapas posteriores,
-lo que constituiria una forma de contaminacion de datos.</p>
-<blockquote>
-<div><p><strong>Error en el notebook original:</strong> Los duplicados nunca fueron verificados ni tratados.</p>
-</div></blockquote>
+<h2>Sección 3 — Tratamiento de duplicados<a class="headerlink" href="#seccion-3-tratamiento-de-duplicados" title="Permalink to this heading">#</a></h2>
+<p>Los registros duplicados pueden representar réplicas documentadas o errores de
+entrada. Cuando no existe metadato que los distinga, se eliminan para evitar que
+los mismos puntos aparezcan simultáneamente en los conjuntos de entrenamiento y
+prueba en etapas posteriores, lo que constituiría una forma de contaminación de datos.</p>
+<p>Se aplican dos pasadas de deduplicación:</p>
+<ol class="arabic simple">
+<li><p><strong>Primera pasada:</strong> eliminación de duplicados exactos mediante comparación directa
+de todas las columnas.</p></li>
+<li><p><strong>Segunda pasada:</strong> eliminación de duplicados por diferencias de precisión numérica
+(IEEE 754), redondeando a 10 decimales para eliminar diferencias residuales de
+punto flotante indistinguibles en términos prácticos.</p></li>
+</ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_antes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_raw</span><span class="p">)</span>
 
+<span class="c1"># Detección de duplicados exactos</span>
 <span class="n">mascara_dup</span>   <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span>
 <span class="n">df_duplicados</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="n">mascara_dup</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">n_dup_exactos</span> <span class="o">=</span> <span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registros totales    : </span><span class="si">{</span><span class="n">n_antes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registros duplicados : </span><span class="si">{</span><span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registros unicos     : </span><span class="si">{</span><span class="n">n_antes</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registros duplicados : </span><span class="si">{</span><span class="n">n_dup_exactos</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registros unicos     : </span><span class="si">{</span><span class="n">n_antes</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n_dup_exactos</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">REGISTROS DUPLICADOS (</span><span class="si">{</span><span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas):&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">n_dup_exactos</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">REGISTROS DUPLICADOS EXACTOS (</span><span class="si">{</span><span class="n">n_dup_exactos</span><span class="si">}</span><span class="s2"> filas):&quot;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">df_duplicados</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
 
     <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">df_duplicados</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
@@ -688,12 +727,23 @@ lo que constituiria una forma de contaminacion de datos.</p>
         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;00_registros_duplicados.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Registros duplicados guardados -&gt; 01_EDA/00_registros_duplicados.csv&quot;</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  No se detectaron duplicados.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  No se detectaron duplicados exactos.&quot;</span><span class="p">)</span>
 
-<span class="n">df</span> <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># Primera pasada: eliminar duplicados exactos</span>
+<span class="n">df_sin_dup_exactos</span> <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Segunda pasada: eliminar duplicados por diferencias de precisión numérica (IEEE 754)</span>
+<span class="c1"># El redondeo a 10 decimales elimina diferencias residuales de punto flotante</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df_sin_dup_exactos</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">n_dup_precision</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_sin_dup_exactos</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 <span class="n">n_despues</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="n">n_total_eliminados</span> <span class="o">=</span> <span class="n">n_dup_exactos</span> <span class="o">+</span> <span class="n">n_dup_precision</span>
+
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Dataset tras deduplicacion: </span><span class="si">{</span><span class="n">n_despues</span><span class="si">}</span><span class="s2"> registros&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - Duplicados exactos eliminados      : </span><span class="si">{</span><span class="n">n_dup_exactos</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - Duplicados por precision numerica  : </span><span class="si">{</span><span class="n">n_dup_precision</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - Total eliminados                   : </span><span class="si">{</span><span class="n">n_total_eliminados</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Duplicados residuales (verificacion): </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -703,7 +753,7 @@ lo que constituiria una forma de contaminacion de datos.</p>
 Registros duplicados : 11
 Registros unicos     : 539
 
-REGISTROS DUPLICADOS (11 filas):
+REGISTROS DUPLICADOS EXACTOS (11 filas):
      Cemento   Agua    AFN  AFR     AGN     AGR    wb  Superplastificante   HS    MCS   TMA     TC        RM        HM         LM        SM        AM  Filler  Elasticidad
 3      350.0  157.5  700.0  0.0   787.0   263.0  0.45                 1.4  0.0    0.0  10.0  350.0  3.546287  2.241715  99.437538  2.427160  1.354651     0.0      22320.0
 5      350.0  157.5  700.0  0.0   525.0   525.0  0.45                 1.4  0.0    0.0  10.0  350.0  3.546287  2.241715  99.437538  2.427160  1.354651     0.0      20880.0
@@ -742,6 +792,9 @@ REGISTROS DUPLICADOS (11 filas):
 Registros duplicados guardados -&gt; 01_EDA/00_registros_duplicados.csv
 
 Dataset tras deduplicacion: 538 registros
+  - Duplicados exactos eliminados      : 11
+  - Duplicados por precision numerica  : 1
+  - Total eliminados                   : 12
 Duplicados residuales (verificacion): 0
 </pre></div>
 </div>
@@ -749,10 +802,11 @@ Duplicados residuales (verificacion): 0
 </div>
 </section>
 <section id="seccion-4-estadisticas-descriptivas-extendidas">
-<h2>Seccion 4 — Estadisticas descriptivas extendidas<a class="headerlink" href="#seccion-4-estadisticas-descriptivas-extendidas" title="Permalink to this heading">#</a></h2>
-<p>Se reportan estadisticas descriptivas incluyendo asimetria, curtosis y coeficiente
-de variacion (CV). El CV normaliza la dispersion respecto a la media, permitiendo
-comparar variables medidas en unidades distintas.</p>
+<h2>Sección 4 — Estadísticas descriptivas extendidas<a class="headerlink" href="#seccion-4-estadisticas-descriptivas-extendidas" title="Permalink to this heading">#</a></h2>
+<p>Se reportan estadísticas descriptivas incluyendo <strong>asimetría</strong>, <strong>curtosis</strong> y
+<strong>coeficiente de variación (CV)</strong>. El CV normaliza la dispersión respecto a la
+media, permitiendo comparar variables medidas en unidades distintas y facilitando
+la identificación de variables con alta variabilidad relativa.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">desc</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -800,19 +854,19 @@ Tabla guardada -&gt; 01_EDA/01_estadisticas_descriptivas.csv
 </div>
 </section>
 <section id="seccion-5-analisis-de-normalidad-de-la-variable-objetivo">
-<h2>Seccion 5 — Analisis de normalidad de la variable objetivo<a class="headerlink" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo" title="Permalink to this heading">#</a></h2>
-<p>La distribucion de la variable objetivo determina la metrica de evaluacion
-mas apropiada para el modelado. Se aplican dos tests complementarios:</p>
+<h2>Sección 5 — Análisis de normalidad de la variable objetivo<a class="headerlink" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo" title="Permalink to this heading">#</a></h2>
+<p>La distribución de la variable objetivo determina la métrica de evaluación más
+apropiada para el modelado. Se aplican dos tests complementarios:</p>
 <ul class="simple">
-<li><p><strong>Shapiro-Wilk:</strong> disenado para n &lt; 5000, potente para detectar desviaciones de normalidad.</p></li>
-<li><p><strong>D’Agostino-Pearson:</strong> basado en asimetria y curtosis, robusto para muestras medianas.</p></li>
+<li><p><strong>Shapiro-Wilk:</strong> diseñado para <span class="math notranslate nohighlight">\(n &lt; 5000\)</span>, potente para detectar desviaciones
+de normalidad.</p></li>
+<li><p><strong>D’Agostino-Pearson:</strong> basado en asimetría y curtosis, robusto para muestras
+medianas.</p></li>
 </ul>
-<p>Las conclusiones de esta seccion justifican la eleccion de la metrica principal
-en el notebook <code class="docutils literal notranslate"><span class="pre">03_Modelos_ML.ipynb</span></code>.</p>
-<blockquote>
-<div><p><strong>Error en el notebook original:</strong> Solo se produjo un histograma con la media anotada.
-No se aplico ningun test estadistico ni se extrajo ninguna conclusion metodologica.</p>
-</div></blockquote>
+<p>Las conclusiones de esta sección justifican la elección de las métricas de
+evaluación en el notebook <code class="docutils literal notranslate"><span class="pre">03_Modelos_ML.ipynb</span></code>: <strong>MSE</strong> como métrica de
+optimización en validación cruzada, y <strong>MAE, RMSE, R², MAPE</strong> como métricas
+de reporte final.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objetivo</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">]</span>
@@ -936,16 +990,14 @@ Tabla guardada -&gt; 01_EDA/02_normalidad_objetivo.csv
 </div>
 </section>
 <section id="seccion-6-deteccion-de-valores-atipicos-criterio-iqr">
-<h2>Seccion 6 — Deteccion de valores atipicos (criterio IQR)<a class="headerlink" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr" title="Permalink to this heading">#</a></h2>
-<p>Los valores atipicos se identifican mediante el criterio del rango intercuartilico (IQR):
-un registro se considera atipico si cae fuera del intervalo [Q1 - 1.5<em>IQR, Q3 + 1.5</em>IQR].</p>
-<p>Los registros son <strong>senalados, no eliminados automaticamente</strong>. En investigacion experimental
-de concreto, los valores extremos pueden corresponder a disenos de mezcla genuinamente
-inusuales. La decision de exclusion debe tomarse con criterio de dominio.</p>
-<blockquote>
-<div><p><strong>Error en el notebook original:</strong> Se generaron diagramas de caja visualmente
-sin ningun criterio cuantitativo y sin conteo de observaciones senaladas.</p>
-</div></blockquote>
+<h2>Sección 6 — Detección de valores atípicos (criterio IQR)<a class="headerlink" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr" title="Permalink to this heading">#</a></h2>
+<p>Los valores atípicos se identifican mediante el criterio del rango intercuartílico
+(IQR): un registro se considera atípico si cae fuera del intervalo
+<span class="math notranslate nohighlight">\([Q_1 - 1.5 \cdot IQR, \; Q_3 + 1.5 \cdot IQR]\)</span>.</p>
+<p>Los registros son <strong>señalados, no eliminados automáticamente</strong>. En investigación
+experimental de concreto, los valores extremos pueden corresponder a diseños de
+mezcla genuinamente inusuales que forman parte legítima del espacio experimental.
+La decisión de exclusión debe tomarse con criterio de dominio.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_atipicos</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1050,18 +1102,18 @@ Tabla guardada -&gt; 01_EDA/03_atipicos_IQR.csv
 </div>
 </section>
 <section id="seccion-7-analisis-de-multicolinealidad-vif">
-<h2>Seccion 7 — Analisis de multicolinealidad (VIF)<a class="headerlink" href="#seccion-7-analisis-de-multicolinealidad-vif" title="Permalink to this heading">#</a></h2>
-<p>El Factor de Inflacion de la Varianza (VIF) cuantifica cuanto se infla la varianza de
-cada coeficiente estimado debido a la dependencia lineal con otros predictores.
-Convencionalmente, VIF &gt; 10 indica multicolinealidad severa.</p>
-<p>Este analisis estaba <strong>completamente ausente</strong> en el notebook original. La matriz de
-correlacion del dataset revela valores como r(AGN, AGR) = -0.87 y correlaciones
-superiores a 0.95 entre las variables derivadas RM, HM y LM.</p>
-<p><strong>Nota tecnica:</strong> Variables con varianza cercana a cero (columnas dominadas por ceros,
-como HS, MCS o Filler) producen VIF = inf porque su varianza es practicamente nula
-en el subconjunto usado para el calculo. Estas se reportan por separado como variables
-de baja varianza, ya que el concepto de multicolinealidad no aplica a ellas de la misma
-forma: son esparses por diseno del experimento, no por dependencia lineal con otras.</p>
+<h2>Sección 7 — Análisis de multicolinealidad (VIF)<a class="headerlink" href="#seccion-7-analisis-de-multicolinealidad-vif" title="Permalink to this heading">#</a></h2>
+<p>El Factor de Inflación de la Varianza (VIF) cuantifica cuánto se infla la varianza
+de cada coeficiente estimado debido a la dependencia lineal con otros predictores.
+Convencionalmente, <strong>VIF &gt; 10</strong> indica multicolinealidad severa.</p>
+<p><strong>Nota técnica:</strong> los valores VIF = <span class="math notranslate nohighlight">\(\infty\)</span> que aparecen para <code class="docutils literal notranslate"><span class="pre">Cemento</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Filler</span></code>, <code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">TC</span></code> indican multicolinealidad perfecta o dependencia lineal
+exacta con otras variables del conjunto. Esto significa que estos predictores pueden
+expresarse como combinación lineal de otros, haciéndolos redundantes desde el punto
+de vista algebraico. Para modelos lineales (Ridge, SVR), se recomienda evaluar su
+exclusión o aplicar regularización fuerte. Para modelos basados en árboles
+(Random Forest, XGBoost, LightGBM), esta redundancia no afecta la capacidad
+predictiva, aunque puede sesgar el análisis de importancia de variables.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_vif</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -1218,15 +1270,13 @@ Variables excluidas guardadas -&gt; 01_EDA/04b_variables_baja_varianza.csv
 </div>
 </section>
 <section id="seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores">
-<h2>Seccion 8 — Correlaciones con la variable objetivo (Spearman + p-valores)<a class="headerlink" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores" title="Permalink to this heading">#</a></h2>
+<h2>Sección 8 — Correlaciones con la variable objetivo (Spearman + p-valores)<a class="headerlink" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores" title="Permalink to this heading">#</a></h2>
 <p>Se reportan las correlaciones de Spearman entre cada predictor y <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code>,
-junto con sus p-valores asociados. Esto permite distinguir que variables tienen
-una asociacion estadisticamente significativa con el objetivo.</p>
-<blockquote>
-<div><p><strong>Error en el notebook original:</strong> Las matrices de correlacion se calcularon y
-visualizaron, pero sin p-valores. No se aplico ningun criterio de significancia
-estadistica.</p>
-</div></blockquote>
+junto con sus p-valores asociados. Esto permite distinguir qué variables tienen
+una asociación estadísticamente significativa con el objetivo, más allá de la
+magnitud del coeficiente.</p>
+<p>Se complementa el análisis con matrices de correlación de Spearman y Pearson
+para visualizar las relaciones entre todas las variables del dataset.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_corr</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Elasticidad&#39;</span><span class="p">])</span>
@@ -1322,10 +1372,13 @@ Tabla guardada -&gt; 01_EDA/05_correlaciones_spearman.csv
 </div>
 </section>
 <section id="seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am">
-<h2>Seccion 9 — Evaluacion de variables derivadas (RM, HM, LM, SM, AM)<a class="headerlink" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am" title="Permalink to this heading">#</a></h2>
-<p>Las variables <code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code>, <code class="docutils literal notranslate"><span class="pre">LM</span></code>, <code class="docutils literal notranslate"><span class="pre">SM</span></code> y <code class="docutils literal notranslate"><span class="pre">AM</span></code> presentan correlaciones superiores
-a r = 0.95 entre si, lo que indica con alta probabilidad que son calculadas a
-partir de una fuente comun.</p>
+<h2>Sección 9 — Evaluación de variables derivadas (RM, HM, LM, SM, AM)<a class="headerlink" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am" title="Permalink to this heading">#</a></h2>
+<p>Las variables <code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code> y <code class="docutils literal notranslate"><span class="pre">LM</span></code> presentan correlaciones de Pearson superiores
+a <span class="math notranslate nohighlight">\(r = 0.95\)</span> entre sí (3 pares), lo que indica con alta probabilidad que son
+calculadas a partir de una fuente común y son algebraicamente redundantes.
+Las variables <code class="docutils literal notranslate"><span class="pre">SM</span></code> y <code class="docutils literal notranslate"><span class="pre">AM</span></code>, en cambio, no muestran correlación elevada con el
+resto del grupo ni entre sí, por lo que no pueden considerarse parte del mismo
+bloque colineal.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vars_derivadas</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RM&#39;</span><span class="p">,</span> <span class="s1">&#39;HM&#39;</span><span class="p">,</span> <span class="s1">&#39;LM&#39;</span><span class="p">,</span> <span class="s1">&#39;SM&#39;</span><span class="p">,</span> <span class="s1">&#39;AM&#39;</span><span class="p">]</span>
@@ -1378,9 +1431,9 @@ Tabla guardada -&gt; 01_EDA/06_correlaciones_derivadas.csv
 </div>
 </section>
 <section id="seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento">
-<h2>Seccion 10 — Conclusiones del EDA y decisiones para el preprocesamiento<a class="headerlink" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento" title="Permalink to this heading">#</a></h2>
-<p>Esta seccion sintetiza los hallazgos del EDA y documenta las decisiones que
-se implementaran en <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
+<h2>Sección 10 — Conclusiones del EDA y decisiones para el preprocesamiento<a class="headerlink" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento" title="Permalink to this heading">#</a></h2>
+<p>Esta sección sintetiza los hallazgos del EDA y documenta las decisiones que
+se implementarán en <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
@@ -1388,7 +1441,7 @@ se implementaran en <code class="docutils literal notranslate"><span class="pre"
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Dataset original : </span><span class="si">{</span><span class="n">df_raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> registros x </span><span class="si">{</span><span class="n">df_raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> variables&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Duplicados elim. : </span><span class="si">{</span><span class="n">df_raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Duplicados elim. : </span><span class="si">{</span><span class="n">n_total_eliminados</span><span class="si">}</span><span class="s2"> (11 exactos + 1 por precision numerica)&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Dataset limpio   : </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> registros x </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> variables&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Valores faltantes: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
@@ -1396,7 +1449,8 @@ se implementaran en <code class="docutils literal notranslate"><span class="pre"
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Shapiro-Wilk p = </span><span class="si">{</span><span class="n">p_sw</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> -&gt; H0 </span><span class="si">{</span><span class="s1">&#39;RECHAZADA&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">p_sw</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.05</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;NO RECHAZADA&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Asimetria = </span><span class="si">{</span><span class="n">asim_val</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> -&gt; &quot;</span>
       <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;asimetrica&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">asim_val</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;aprox. simetrica&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Metrica principal recomendada: MAE&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Metrica de validacion a utilizar: MSE &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    Metricas de reporte final: MAE, RMSE, R²&quot;</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Atipicos (IQR):&quot;</span><span class="p">)</span>
 <span class="n">con_atip</span> <span class="o">=</span> <span class="n">df_atipicos</span><span class="p">[</span><span class="n">df_atipicos</span><span class="p">[</span><span class="s1">&#39;N atipicos&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
@@ -1424,14 +1478,15 @@ RESUMEN DE HALLAZGOS DEL EDA
 ============================================================
 
   Dataset original : 550 registros x 19 variables
-  Duplicados elim. : 12
+  Duplicados elim. : 12 (11 exactos + 1 por precision numerica)
   Dataset limpio   : 538 registros x 19 variables
   Valores faltantes: 0
 
   Normalidad target:
     Shapiro-Wilk p = 6.5725e-02 -&gt; H0 NO RECHAZADA
     Asimetria = 0.1874 -&gt; aprox. simetrica
-    Metrica principal recomendada: MAE
+    Metrica de validacion a utilizar: MSE 
+    Metricas de reporte final: MAE, RMSE, R²
 
   Atipicos (IQR):
     Cemento             : 3 registros (0.56%)
@@ -1478,11 +1533,13 @@ RESUMEN DE HALLAZGOS DEL EDA
 </div>
 </section>
 <section id="seccion-11-exportacion-del-dataset-limpio">
-<h2>Seccion 11 — Exportacion del dataset limpio<a class="headerlink" href="#seccion-11-exportacion-del-dataset-limpio" title="Permalink to this heading">#</a></h2>
-<p>Se exporta el dataset tras la eliminacion de duplicados. Este archivo es la entrada
-del notebook <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
-<p><strong>Nota:</strong> el archivo se guarda redondeado a 10 decimales para evitar diferencias
-de punto flotante que podrian generar duplicados residuales al leerlo con <code class="docutils literal notranslate"><span class="pre">pd.read_csv</span></code>.</p>
+<h2>Sección 11 — Exportación del dataset limpio<a class="headerlink" href="#seccion-11-exportacion-del-dataset-limpio" title="Permalink to this heading">#</a></h2>
+<p>Se exporta el dataset tras la eliminación de duplicados. Este archivo es la
+entrada del notebook <code class="docutils literal notranslate"><span class="pre">02_Preprocesamiento.ipynb</span></code>.</p>
+<p>El archivo se guarda redondeado a 10 decimales para evitar diferencias de punto
+flotante que podrían generar duplicados residuales al leerlo con <code class="docutils literal notranslate"><span class="pre">pd.read_csv</span></code>.
+Se realiza una verificación post-escritura para confirmar que el archivo no
+contiene duplicados.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ruta_salida</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;df_limpio.csv&#39;</span><span class="p">)</span>
@@ -1516,6 +1573,65 @@ de punto flotante que podrian generar duplicados residuales al leerlo con <code 
 </div>
 </div>
 </div>
+</section>
+<section id="sintesis-de-hallazgos-y-decisiones-preliminares">
+<h2>Síntesis de Hallazgos y Decisiones Preliminares<a class="headerlink" href="#sintesis-de-hallazgos-y-decisiones-preliminares" title="Permalink to this heading">#</a></h2>
+<p>El análisis exploratorio ha permitido caracterizar el conjunto de datos experimentales
+y ha puesto de manifiesto varios aspectos que condicionarán las etapas subsiguientes.</p>
+<section id="estructura-y-calidad-de-los-datos">
+<h3>Estructura y Calidad de los Datos<a class="headerlink" href="#estructura-y-calidad-de-los-datos" title="Permalink to this heading">#</a></h3>
+<p>El archivo original contenía 550 observaciones y 19 variables, sin valores ausentes.
+Se identificaron 11 registros exactamente duplicados. Un examen adicional, considerando
+el redondeo de las variables numéricas a diez decimales, reveló una duodécima
+observación indistinguible de otra en términos prácticos. Tras eliminar estos casos,
+el conjunto de trabajo quedó conformado por <strong>538 registros únicos</strong>. Este paso
+previene que futuras particiones aleatorias asignen puntos cuasi-idénticos tanto al
+entrenamiento como a la validación, evitando una fuente potencial de sesgo en la
+estimación del error predictivo.</p>
+</section>
+<section id="distribucion-de-la-variable-objetivo">
+<h3>Distribución de la Variable Objetivo<a class="headerlink" href="#distribucion-de-la-variable-objetivo" title="Permalink to this heading">#</a></h3>
+<p>La variable <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> presenta una asimetría baja (0.19) y una curtosis cercana
+a cero. Las pruebas formales de normalidad — Shapiro-Wilk y D’Agostino-Pearson — no
+proporcionan evidencia suficiente para rechazar la hipótesis nula a un nivel de
+significancia del 5%. En términos prácticos, la distribución se desvía solo
+ligeramente de una campana gaussiana. Por consiguiente, <strong>MAE y RMSE constituyen
+métricas razonables para el reporte final</strong>, y <strong>MSE se adopta como métrica de
+optimización</strong> en la validación cruzada. No se considera imperativo aplicar
+transformaciones estabilizadoras de varianza a la variable respuesta.</p>
+</section>
+<section id="observaciones-atipicas">
+<h3>Observaciones Atípicas<a class="headerlink" href="#observaciones-atipicas" title="Permalink to this heading">#</a></h3>
+<p>Aplicando el criterio del rango intercuartílico (<span class="math notranslate nohighlight">\(1.5 \times IQR\)</span>), se detectaron
+valores atípicos en 16 de las 19 variables analizadas. La proporción varía
+considerablemente: <code class="docutils literal notranslate"><span class="pre">Filler</span></code> y <code class="docutils literal notranslate"><span class="pre">HS</span></code> presentan tasas cercanas al 18%, mientras que
+en <code class="docutils literal notranslate"><span class="pre">Elasticidad</span></code> la incidencia es inferior al 0.2%. Dada la naturaleza del estudio
+— diseños de mezcla deliberadamente contrastantes — estos puntos extremos no se
+interpretan como errores de medición, sino como formulaciones poco convencionales
+(e.g., sustituciones completas de agregado natural por material reciclado). Se opta
+por <strong>conservarlos</strong> y gestionar su influencia mediante <strong>escalado robusto</strong> durante
+el preprocesamiento.</p>
+</section>
+<section id="dependencia-lineal-entre-predictores">
+<h3>Dependencia Lineal entre Predictores<a class="headerlink" href="#dependencia-lineal-entre-predictores" title="Permalink to this heading">#</a></h3>
+<p>El análisis VIF reveló un panorama de multicolinealidad considerable. Catorce
+predictores superan el umbral de VIF = 10. Las variables <code class="docutils literal notranslate"><span class="pre">Cemento</span></code>, <code class="docutils literal notranslate"><span class="pre">HS</span></code>, <code class="docutils literal notranslate"><span class="pre">Filler</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MCS</span></code> y <code class="docutils literal notranslate"><span class="pre">TC</span></code> presentan valores no acotados (VIF = <span class="math notranslate nohighlight">\(\infty\)</span>), apuntando a relaciones
+lineales exactas con otras columnas. El grupo <code class="docutils literal notranslate"><span class="pre">RM</span></code>, <code class="docutils literal notranslate"><span class="pre">HM</span></code> y <code class="docutils literal notranslate"><span class="pre">LM</span></code> exhibe correlaciones
+de Pearson superiores a 0.95 entre sí, confirmando su redundancia algebraica. En el
+contexto de modelos como Ridge o SVR, será necesario aplicar criterios de selección
+o regularización fuerte para evitar problemas numéricos.</p>
+</section>
+<section id="asociacion-con-la-respuesta">
+<h3>Asociación con la Respuesta<a class="headerlink" href="#asociacion-con-la-respuesta" title="Permalink to this heading">#</a></h3>
+<p>El análisis de correlación de Spearman muestra que <strong>10 predictores</strong> mantienen
+una asociación estadísticamente significativa con el módulo de elasticidad. Destacan
+<code class="docutils literal notranslate"><span class="pre">AFN</span></code> (<span class="math notranslate nohighlight">\(\rho = 0.44\)</span>), <code class="docutils literal notranslate"><span class="pre">wb</span></code> (<span class="math notranslate nohighlight">\(\rho = -0.35\)</span>) y <code class="docutils literal notranslate"><span class="pre">AGR</span></code> (<span class="math notranslate nohighlight">\(\rho = -0.33\)</span>). La dirección
+de estas correlaciones es coherente con el conocimiento del dominio: un mayor contenido
+de agregado fino natural se asocia con un módulo más alto, mientras que incrementos en
+la relación agua/cementante o en la proporción de agregado grueso reciclado se vinculan
+con una rigidez menor.</p>
+</section>
 </section>
 </section>
 
@@ -1586,18 +1702,30 @@ de punto flotante que podrian generar duplicados residuales al leerlo con <code 
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Prediccion del Modulo de Elasticidad del Concreto</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediccion-del-modulo-de-elasticidad-del-concreto">Predicción del Módulo de Elasticidad del Concreto</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposito-y-alcance">Propósito y Alcance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relevancia-para-el-proyecto">Relevancia para el Proyecto</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-1-configuracion-global">Seccion 1 — Configuracion global</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-e-inspeccion-inicial">Seccion 2 — Carga e inspeccion inicial</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tratamiento-de-duplicados">Seccion 3 — Tratamiento de duplicados</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-estadisticas-descriptivas-extendidas">Seccion 4 — Estadisticas descriptivas extendidas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo">Seccion 5 — Analisis de normalidad de la variable objetivo</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr">Seccion 6 — Deteccion de valores atipicos (criterio IQR)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-analisis-de-multicolinealidad-vif">Seccion 7 — Analisis de multicolinealidad (VIF)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores">Seccion 8 — Correlaciones con la variable objetivo (Spearman + p-valores)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am">Seccion 9 — Evaluacion de variables derivadas (RM, HM, LM, SM, AM)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento">Seccion 10 — Conclusiones del EDA y decisiones para el preprocesamiento</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-del-dataset-limpio">Seccion 11 — Exportacion del dataset limpio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-2-carga-e-inspeccion-inicial">Sección 2 — Carga e inspección inicial</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-3-tratamiento-de-duplicados">Sección 3 — Tratamiento de duplicados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-4-estadisticas-descriptivas-extendidas">Sección 4 — Estadísticas descriptivas extendidas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-analisis-de-normalidad-de-la-variable-objetivo">Sección 5 — Análisis de normalidad de la variable objetivo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-deteccion-de-valores-atipicos-criterio-iqr">Sección 6 — Detección de valores atípicos (criterio IQR)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-analisis-de-multicolinealidad-vif">Sección 7 — Análisis de multicolinealidad (VIF)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-correlaciones-con-la-variable-objetivo-spearman-p-valores">Sección 8 — Correlaciones con la variable objetivo (Spearman + p-valores)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-evaluacion-de-variables-derivadas-rm-hm-lm-sm-am">Sección 9 — Evaluación de variables derivadas (RM, HM, LM, SM, AM)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-conclusiones-del-eda-y-decisiones-para-el-preprocesamiento">Sección 10 — Conclusiones del EDA y decisiones para el preprocesamiento</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-exportacion-del-dataset-limpio">Sección 11 — Exportación del dataset limpio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sintesis-de-hallazgos-y-decisiones-preliminares">Síntesis de Hallazgos y Decisiones Preliminares</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estructura-y-calidad-de-los-datos">Estructura y Calidad de los Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-la-variable-objetivo">Distribución de la Variable Objetivo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-atipicas">Observaciones Atípicas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencia-lineal-entre-predictores">Dependencia Lineal entre Predictores</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#asociacion-con-la-respuesta">Asociación con la Respuesta</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
